@@ -292,6 +292,72 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--panel-2);border:
 .tk-door{fill:#C9CDD2;stroke:var(--van-edge);stroke-width:.05}
 .sim-env{fill:#F6F3EA;stroke:#7A7F86;stroke-width:.03}
 .sim-cage .gc-tag{cursor:default}
+.sim-clock #sim-tod{font-family:var(--f-mono);font-size:11px;letter-spacing:0;text-transform:none}
+.sim-badge.endq.stop rect{fill:#E5484D}
+.sim-scn{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:12px 0;font-size:12.5px;line-height:1.95}
+.sim-scn h3,.sim-plan h3{margin:0 0 4px;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sim-scn h3 small,.sim-plan h3 small{font-weight:400;color:var(--ink-3);font-size:11px}
+.sim-scn p{margin:0 0 3px}
+.sc-n{height:22px;padding:0 2px;border:1px solid var(--accent);border-radius:5px;background:var(--panel);color:var(--accent);font-family:var(--f-mono);font-size:12px;font-weight:600;text-align:center;-moz-appearance:textfield;appearance:textfield}
+.sc-n::-webkit-inner-spin-button,.sc-n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sc-n.sc-t{width:auto;padding:0 3px}
+.sim-plan{border:1px solid var(--line);border-radius:9px;padding:10px 11px;margin-bottom:12px}
+.sim-plan table{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 6px}
+.sim-plan th{font-size:10.5px;font-weight:600;color:var(--ink-3);text-align:left;text-transform:uppercase;letter-spacing:.05em}
+.sim-plan td,.sim-plan th{padding:3px 4px;border-bottom:1px solid var(--line)}
+.sim-plan td b{font-family:var(--f-mono);font-size:14px}
+.sim-plan > small{display:block;font-size:11.5px;color:var(--ink-3);margin-bottom:6px}
+.pt-ok{color:var(--ok);font-weight:600} .pt-bad{color:var(--warn);font-weight:600} .pt-more{color:var(--ink-3)}
+.ptab{position:fixed;inset:0;z-index:70;background:rgba(8,10,12,.5);display:grid;place-items:center;padding:16px}
+.ptab[hidden]{display:none}
+.pt-win{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);width:min(1320px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.pt-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pt-head h2{margin:0;font-family:var(--f-cond);font-weight:700;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
+.pt-sub{font-size:12.5px;color:var(--ink-3)}
+.pt-body{display:grid;grid-template-columns:minmax(360px,1fr) minmax(0,1.15fr);overflow:auto;min-height:0}
+.pt-col{padding:12px 16px 16px;min-width:0}
+.pt-col + .pt-col{border-left:1px solid var(--line)}
+.pt-col h3{margin:4px 0 8px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pt-col h3 small{font-weight:400;color:var(--ink-3);font-size:11.5px}
+table.pt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.pt th{font-size:10.5px;font-weight:600;color:var(--ink-3);text-align:left;text-transform:uppercase;letter-spacing:.05em;padding:5px 6px;border-bottom:2px solid var(--line)}
+table.pt td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.pt .num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.pt input{width:84px;height:28px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);padding:0 6px;font-family:var(--f-mono);font-size:12.5px;text-align:right;color:var(--ink)}
+table.pt input:focus{border-color:var(--accent);outline:none}
+table.pt label{font-weight:500}
+.pt-unit{color:var(--ink-3);font-size:11.5px;white-space:nowrap}
+.pt-grp td{background:var(--panel-2);font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.07em;color:var(--ink-2);padding-top:7px}
+.pt-note{color:var(--ink-3);font-size:11.5px;line-height:1.4}
+.pt-rec{font-weight:700;font-size:14px}
+.pt-tot td{background:var(--panel-2);font-weight:600}
+.pt-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.pt-kpis div{border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.pt-kpis b{display:block;font-family:var(--f-mono);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.pt-kpis span{font-size:11px;color:var(--ink-3)}
+.pt-check{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6}
+.pt-tabs{display:flex;gap:2px;background:var(--panel-2);border-radius:9px;padding:3px;margin:0 0 10px}
+.pt-tabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:7px 6px;font-weight:600;font-size:12.5px;color:var(--ink-2)}
+.pt-tabs button[aria-selected="true"]{background:var(--panel);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pt-src{display:flex;flex-direction:column;gap:4px;font-size:12.5px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.pt-src label{display:flex;gap:7px;align-items:center}
+.pt-col h4{margin:14px 0 6px;font-size:12.5px;font-weight:600} .pt-col h4 small{font-weight:400;color:var(--ink-3);font-size:11.5px}
+table.pt-week td{padding:3px 3px;white-space:nowrap} table.pt-week input.pt-n{width:58px} table.pt-week input.pt-tm{width:54px;text-align:center}
+table.pt-week th{white-space:nowrap} table.pt-week input[type=radio]{margin:0 2px 0 0;vertical-align:middle}
+.pt-col{overflow-x:auto}
+.pt-selrow td{background:rgba(61,142,240,.07)} .pt-selc{box-shadow:inset 0 0 0 2px var(--accent);border-radius:6px}
+table.pt-rates input.pt-n{width:64px} table.pt-rates td:first-child{min-width:190px}
+table.pt input.pt-over{border-color:var(--yellow);background:rgba(242,194,0,.14)}
+.pt-rs{border:0;background:none;color:var(--accent);cursor:pointer;padding:0 3px;font-size:14px}
+.pt-off td{opacity:.6}
+.pt-example{padding:7px 14px;background:rgba(242,194,0,.16);font-size:12.5px;border-bottom:1px solid var(--line)}
+.sc-n.sc-s{width:auto;padding:0 2px;font-family:var(--f-ui);font-weight:600}
+.ptab.dock{inset:auto 0 0 0;height:min(52vh,560px);background:transparent;padding:0;display:flex;pointer-events:none}
+.ptab.dock .pt-win{width:100%;height:100%;max-height:none;border-radius:12px 12px 0 0;border-bottom:0;pointer-events:auto;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+.pt-live{font-size:12px;color:var(--ink-3)} .pt-live.on{color:var(--ok);font-weight:600}
+.pt-speed{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2)}
+.pt-speed select{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);color:var(--ink);padding:0 6px}
+@media (max-width: 900px){ .pt-body{grid-template-columns:1fr} .pt-col + .pt-col{border-left:0;border-top:1px solid var(--line)} .pt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .ptab{padding:6px} }
 .sim-sh{margin:18px 0 8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .it.sim-away{opacity:.45}
 .zn-body{fill:var(--zone);stroke:var(--zone-edge);stroke-width:.1;stroke-dasharray:.5 .3} .zn-t{fill:var(--zone-edge);text-anchor:start;dominant-baseline:hanging}
@@ -1382,8 +1448,14 @@ Use empty arrays for anything unused. If the request can't be done safely, expla
 
 /* ───────── Process simulation (export: drivers → belt → operation agents → G-cans; import: the other way) ───────── */
 const SIM_DEF = {speed:5, belt:.6, perVan:60, drvTime:6, agTime:3, cap:150};
-const IMP_DEF = {speed:6, belt:.6, offN:2, agTime:4, drvTime:8, trucks:2, gap:20, cansPer:3, doxPer:1, canBoxes:140, doxItems:50, perCover:4, miss:2, back:0};
-const sim = {active:false, running:false, t:0, mode:"import", cfgs:{export:Object.assign({}, SIM_DEF), import:Object.assign({}, IMP_DEF)}, cfg:null, raf:0, last:0, lastUi:0, S:null, away:null};
+const IMP_DEF = {speed:6, belt:.6, offN:2, agTime:4, drvTime:8, trucks:2, gap:20, cansPer:4, doxPer:1, canBoxes:120, doxItems:150, perCover:4, miss:2, back:0,
+  winStart:"05:00", winEnd:"07:30", eff:85, canMin:9, canMax:12, doxMin:9, doxMax:12, cansPerAgent:5, truckMin:10, stopAt:15, clearN:2, forks:2,
+  // DOP sheet (inbound): weekly volume and sort windows, volume mix, packing and the standard rates; all editable in the Planning table
+  src:"dop", day:0, cyc:"a", example:true, vary:12, doxCap:1, sncyCage:6, flyBag:22, debag:.1, multi:5.91, mpPal:10, empties:0, canTotal:0, doxTotal:0, coyTotal:0, flyTotal:0, canBoxesAvg:0, doxItemsAvg:0,
+  week:[[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[0,"05:00","07:30",0,"11:00","13:00"],[3000,"06:00","11:00",0,"11:30","13:00"]],
+  mix:{coy:67, fly:30, sncy:1, lncy:1, pal:1}, vol:{},
+  rates:{ar:1000, unl:60, repN:80, repG:100, sncy:60, sclose:90, srep:100, flyT:70, flyE:65, mpE:100, mpW:30, mpT:90, eT:110, eL:140, open:90, coy:1000, close:90, repE:120, fOpen:90, fSort:650, fDebag:150, fBags:280, fClose:90, route:4}};
+const sim = {active:false, running:false, t:0, mode:"import", cfgs:{export:Object.assign({}, SIM_DEF), import:JSON.parse(JSON.stringify(IMP_DEF))}, cfg:null, raf:0, last:0, lastUi:0, S:null, away:null};
 sim.cfg = sim.cfgs[sim.mode];
 const L_sim = $("#L-sim");
 const WALK = 1.2, GAP = .55; // walking speed (m/s) and spacing between boxes on the belt (m)
@@ -1588,8 +1660,9 @@ function follow(q, dist){
 }
 
 function impSetup(){
-  const c = sim.cfg, midY = BELT.y + BELT.h/2, R = BELT_R();
-  const S = {mode:"import", rnd:rng(4711), boxes:[], byDest:[], endQ:[], outN:0, missed:0, opsMat:0, loadedN:0, offLog:[], onLog:[], blocked:0, uncovered:[], done:false};
+  const c = sim.cfg, midY = BELT.y + BELT.h/2, R = BELT_R(); impSyncDop(c);
+  const S = {mode:"import", rnd:rng(4711), boxes:[], byDest:[], endQ:[], outN:0, missed:0, opsMat:0, loadedN:0, offLog:[], onLog:[], blocked:0, uncovered:[], done:false,
+    stopped:false, stops:0, stopTime:0, stop0:0, stopX:0, beltPos:0, clearers:new Set(), canLog:[]};
   // every van beside the belt is a destination: north side left → right, then south side
   const vs = items.filter(i => i.type === "van").map(v => ({it:v, c:ctr(v)})).filter(v => Math.abs(v.c.y - midY) < 14 && v.c.x > BELT.x - 2 && v.c.x < R - 4);
   vs.forEach(v => v.north = v.c.y < midY);
@@ -1622,11 +1695,12 @@ function impSetup(){
   const cage = (kind, n, tk, i) => { const t = T[kind === "dox" ? "doxcage" : "gcan"], q = [];
     for (let j = 0; j < n && S.vans.length; j++){ const k = dest(); q.push(k); S.vans[k].total++; }
     return {kind, w:t.w, h:t.h, q, n0:Math.max(1, q.length), users:0, state:"truck", pos:{x:0, y:0}, ang:0, sc:1, place:null, truck:tk, label: kind === "dox" ? "DOX" : "G" + (i + 1)}; };
-  S.cans = []; S.trucks = []; S.stack = [];
-  for (let t = 0; t < c.trucks; t++){
+  S.cans = []; S.trucks = []; S.stack = []; S.mkCage = cage; // kept, so trucks still to come can be loaded again when the freight changes
+  const cargo = impCargoPlan(c);
+  for (let t = 0; t < cargo.length; t++){
     const slots = []; // slot 0 is at the rear doors, so it comes out first
-    for (let i = 0; i < c.cansPer; i++) slots.push(cage("gcan", c.canBoxes, t, i));
-    for (let i = 0; i < c.doxPer; i++) slots.push(cage("dox", c.doxItems, t, i));
+    cargo[t][0].forEach((n, i) => slots.push(cage("gcan", n, t, i)));
+    cargo[t][1].forEach((n, i) => slots.push(cage("dox", n, t, i)));
     const tr = {k:t, slots, arrive:t*c.gap*60, state:"wait", pos:{x:0, y:0}, ang:0, path:[], doors:0, timer:0, lock:null};
     slots.forEach(g => g.truck = tr); tr.n0 = slots.reduce((n, g) => n + g.q.length, 0);
     S.cans.push(...slots); S.trucks.push(tr);
@@ -1643,9 +1717,9 @@ function impSetup(){
   impStands(S, "dox", c.doxPer - S.places.filter(p => p.kind === "dox").length);
   // forklifts: the ones on the plan nearest the truck bay, or two parked behind the truck
   if (S.dock){ const D = S.dock, rd = {x:-D.cab.x, y:-D.cab.y}, pp = {x:-D.cab.y, y:D.cab.x}, fl = T.forklift || {w:4.4, h:1.7};
-    const plan = items.filter(i => i.type === "forklift").map(it => ({it, c:ctr(it)})).sort((a, b) => Math.hypot(a.c.x - D.rear.x, a.c.y - D.rear.y) - Math.hypot(b.c.x - D.rear.x, b.c.y - D.rear.y)).slice(0, 3);
+    const plan = items.filter(i => i.type === "forklift").map(it => ({it, c:ctr(it)})).sort((a, b) => Math.hypot(a.c.x - D.rear.x, a.c.y - D.rear.y) - Math.hypot(b.c.x - D.rear.x, b.c.y - D.rear.y)).slice(0, 6);
     const spots = plan.length ? plan.map(p => ({it:p.it, x:p.c.x, y:p.c.y, ang:((p.it.r || 0) + 180)*Math.PI/180}))
-      : [1, -1].map(s => { const x = D.rear.x + rd.x*7 + pp.x*s*3.2, y = D.rear.y + rd.y*7 + pp.y*s*3.2; return {it:null, x, y, ang:Math.atan2(D.rear.y - y, D.rear.x - x)}; });
+      : Array.from({length:Math.max(1, c.forks)}, (_, i) => { const s = i % 2 ? -1 : 1, row = Math.floor(i/2), x = D.rear.x + rd.x*(7 + row*3) + pp.x*s*3.2, y = D.rear.y + rd.y*(7 + row*3) + pp.y*s*3.2; return {it:null, x, y, ang:Math.atan2(D.rear.y - y, D.rear.x - x)}; });
     S.forks = spots.map((p, i) => ({it:p.it, idx:i, w:fl.w, h:fl.h, label: p.it ? p.it.label : "Forklift " + (i + 1), pos:{x:p.x, y:p.y}, ang:p.ang, park:{x:p.x, y:p.y, ang:p.ang}, path:[], state:"idle", task:null, timer:0}));
     plan.forEach(p => S.hidden.add(p.it.id));
   } else S.forks = [];
@@ -1748,8 +1822,9 @@ function impTrucks(S, dt){ // one truck at a time: back in, open up, wait while 
   const drive = (v, rev) => { const p = t.path[0]; if (p && Math.hypot(p.x - t.pos.x, p.y - t.pos.y) > .05){ const a = Math.atan2(p.y - t.pos.y, p.x - t.pos.x); turn(rev ? a + Math.PI : a, .9); } return follow(t, v*dt); };
   switch (t.state){
     case "in": if (drive(1.8, true)){ t.pos = {x:D.x, y:D.y}; t.ang = D.ang; t.state = "opening"; t.timer = 4; } return;
-    case "opening": t.timer -= dt; t.doors = clamp(1 - t.timer/4, 0, 1); if (t.timer <= 0){ t.doors = 1; t.state = "open"; } return;
+    case "opening": t.timer -= dt; t.doors = clamp(1 - t.timer/4, 0, 1); if (t.timer <= 0){ t.doors = 1; t.state = "open"; t.openAt = sim.t; } return;
     case "open": { const full = t.slots.some(g => g && (g.state === "truck" || g.state === "booked")), room = t.slots.some(x => !x);
+      if (!full && t.doneAt == null) t.doneAt = sim.t; // every cage is out
       if (!full && !t.lock && !S.forks.some(F => F.task && F.task.truck === t) && !(room && S.stack.length)){ t.state = "closing"; t.timer = 4; } return; } // full: wait to be unloaded; room and empties: take them
     case "closing": t.timer -= dt; t.doors = clamp(t.timer/4, 0, 1); if (t.timer <= 0){ t.doors = 0; t.state = "out"; t.path = S.route.slice(1).map(p => ({x:p.x, y:p.y})); } return;
     case "out": if (drive(2.4, false)){ t.state = "gone"; S.truck = null; t.slots.forEach(g => { if (g && g.state === "back") g.state = "gone"; }); } return;
@@ -1819,6 +1894,7 @@ function forkStep(S, F, dt){
   const T_ = F.task;
   switch (F.state){
     case "idle": {
+      if (F.retire){ F.el.remove(); S.forks = S.forks.filter(x => x !== F); return; } // this forklift was taken off the floor
       const task = impForkTask(S, F);
       if (task){ F.task = task; const g = task.cage;
         if (task.kind === "unload"){ task.truck.lock = F; task.place.res = g; g.state = "booked"; g.off = offFor(away(task.place)); route(impSlot(task.truck, task.slot, D), tdir(task.truck), g); F.state = "toTruck"; }
@@ -1833,12 +1909,12 @@ function forkStep(S, F, dt){
       return;
     }
     // a full cage: truck → its place at the belt
-    case "toTruck": if (drive(false)){ F.state = "liftT"; F.timer = 6; T_.from = {x:T_.cage.pos.x, y:T_.cage.pos.y}; T_.sc0 = T_.cage.sc; } return;
-    case "liftT": { turn(T_.truck.ang); F.timer -= dt; const g = T_.cage, k = 1 - Math.max(0, F.timer)/6, h = hold(g);
+    case "toTruck": if (drive(false)){ F.state = "liftT"; F.timer = F.t0 = Math.max(6, impCageMin(S)*.45); T_.from = {x:T_.cage.pos.x, y:T_.cage.pos.y}; T_.sc0 = T_.cage.sc; } return;
+    case "liftT": { turn(T_.truck.ang); F.timer -= dt; const g = T_.cage, k = 1 - Math.max(0, F.timer)/F.t0, h = hold(g);
       g.state = "lift"; g.pos.x = T_.from.x + (h.x - T_.from.x)*k; g.pos.y = T_.from.y + (h.y - T_.from.y)*k; g.sc = T_.sc0 + (1 - T_.sc0)*k; g.ang = F.ang + g.off;
       if (F.timer <= 0){ g.sc = 1; g.state = "carried"; T_.truck.slots[T_.slot] = null; backOff(impSlot(T_.truck, T_.slot, D), tdir(T_.truck), g); F.state = "backT"; } return; }
     case "backT": carry(T_.cage, 1); if (drive(true)){ T_.truck.lock = null; route(T_.place, away(T_.place), T_.cage); F.state = "toPlaceF"; } return;
-    case "toPlaceF": carry(T_.cage, 1); if (drive(false)){ F.state = "dropP"; F.timer = 5; } return;
+    case "toPlaceF": carry(T_.cage, 1); if (drive(false)){ F.state = "dropP"; F.timer = Math.max(5, impCageMin(S)*.2); } return;
     case "dropP": { const p = T_.place, g = T_.cage; face(away(p)); F.timer -= dt; settle(g, p, Math.min(1, dt*1.4));
       if (F.timer <= 0){ g.pos = {x:p.x, y:p.y}; g.ang = 0; g.state = "ready"; g.place = p; p.cage = g; p.res = null; backOff(p, away(p), g); F.state = "back"; } return; }
     // an empty cage: its place → the empties stack
@@ -1913,9 +1989,8 @@ function impSetAway(S, v, away){ // someone leaves the floor or comes back, also
 function impEstimate(S){ // planning numbers from the current layout and settings
   const c = sim.cfg, ready = S.places.map(p => ({pos:{x:p.x, y:p.y}, w:p.w, h:p.h}));
   S.off = S.agents.filter(a => a.role === "off").length;
-  const gap = g => { const t = impPlaces(S, g, 0); return Math.hypot(t.pick.x - t.drop.x, t.pick.y - t.drop.y); };
-  const walk = ready.length ? ready.reduce((t, g) => t + gap(g), 0)/ready.length : 2;
-  S.perOff = 3600/(c.agTime*1.05 + 2*walk/WALK + .4); S.offRate = S.off*S.perOff;
+  const avgCan = (c.canMin + c.canMax)/2, avgDox = (c.doxMin + c.doxMax)/2, nG = S.cans.filter(g => g.kind === "gcan").length, offMin = nG*avgCan + (S.cans.length - nG)*avgDox;
+  S.offRate = S.off && offMin ? S.total/(offMin/S.off)*60 : 0; // pieces an hour with the agents offloading
   S.beltCap = c.belt*3600/GAP; S.flow = Math.min(S.offRate, S.beltCap);
   S.perBay = S.vans.length ? S.flow/S.vans.length : 0;
   const toMat = v => Math.hypot(v.spot.x - (v.lane.x + v.lane.w/2), v.spot.y - (v.north ? v.lane.y + v.lane.h - 1 : v.lane.y + 1));
@@ -1924,7 +1999,7 @@ function impEstimate(S){ // planning numbers from the current layout and setting
   S.baysPer = S.perBay ? Math.max(1, Math.floor(S.coverCap/S.perBay)) : 0;
   S.drvCap = 3600/(.8 + c.drvTime + (2*avg + 4)/WALK);
   let fin = 0; // each truck: about 80 s to back in and get the first cage to the belt, then its boxes at the offloading pace
-  for (const t of S.trucks) fin = Math.max(fin, S.noTruck ? 0 : t.arrive + 80) + t.n0/Math.max(1, S.flow)*3600;
+  for (const t of S.trucks) fin = Math.max(fin, S.noTruck ? 0 : t.arrive + 30 + impCageMin(S)) + t.n0/Math.max(1, S.flow)*3600;
   S.eta = S.flow > 0 && S.trucks.length ? fin : Infinity;
 }
 function impPlaces(S, g, slot){ // where an agent stands to take a box out of G-can g and to put it on the belt
@@ -1971,10 +2046,16 @@ function impStep(S, dt){
   if (c.back && !S.cameBack && sim.t >= c.back*60){ S.cameBack = true; S.vans.filter(v => v.away && v.drivers).forEach(v => impSetAway(S, v, false)); }
   // the belt runs left; boxes nobody takes stop at the left end and queue there
   S.boxes.sort((a, b) => a.x - b.x);
-  let limit = ENDX(), chain = true; S.endQ = []; S.byDest = S.vans.map(() => []);
-  for (const b of S.boxes){ const x0 = b.x; if (b.x > limit) b.x = Math.max(limit, b.x - c.belt*dt); b.moving = x0 - b.x > 1e-4;
-    if (chain && !b.moving && b.x <= limit + .02){ S.endQ.push(b); if (!b.missed){ b.missed = true; S.missed++; b.stood = 0; } if (b.skip && (b.stood += dt) > 20) b.skip = false; } else chain = false; // a box standing still gets noticed in the end
+  const run = !S.stopped; let limit = ENDX(), chain = true; S.endQ = []; S.byDest = S.vans.map(() => []);
+  for (const b of S.boxes){ const x0 = b.x; if (run && b.x > limit) b.x = Math.max(limit, b.x - c.belt*dt); b.moving = x0 - b.x > 1e-4;
+    if (S.stopped ? b.x <= S.stopX : chain && !b.moving && b.x <= limit + .02){ S.endQ.push(b); if (!b.missed){ b.missed = true; S.missed++; b.stood = 0; } if (b.skip && (b.stood += dt) > 20) b.skip = false; } else chain = false; // a box standing still gets noticed in the end
     limit = b.x + GAP; S.byDest[b.k].push(b); }
+  if (run) S.beltPos += c.belt*dt;
+  S.jamT = S.blocked && S.endQ.length ? (S.jamT || 0) + dt : 0; // so full that nobody can put a box on it
+  if (S.agents.length){ // too many boxes at the end (or a full belt): stop it until the nearest agents have cleared them
+    if (!S.stopped && ((c.stopAt > 0 && S.endQ.length >= c.stopAt) || S.jamT > 45)){ S.stopped = true; S.stops++; S.stop0 = sim.t; S.stopX = ENDX() + S.endQ.length*GAP + .3; impPickClearers(S); }
+    else if (S.stopped && !S.endQ.length){ S.stopped = false; S.stopTime += sim.t - S.stop0; S.clearers = new Set(); }
+  }
   if (S.noTruck) impNoTruck(S, dt); else { impTrucks(S, dt); impTruckCargo(S); for (const F of S.forks) forkStep(S, F, dt); }
   for (const d of S.drivers) if (d.van && !d.van.away) impDriver(S, d, dt);
   S.blocked = 0; for (const a of S.agents) impAgent(S, a, dt);
@@ -2024,19 +2105,20 @@ function impAgent(S, a, dt){
     case "free":
       if (a.role !== "off") return impHelpNext(S, a, dt);
       // the far end is filling up and nobody is free: one offloader goes and clears it
-      if (a.jam ? S.endQ.length <= 4 && !a.load.length : impJam(S, a)){ a.jam = !a.jam; a.path = []; } // back to the cages once the far end is nearly clear
+      if (a.jam ? !S.stopped && !a.load.length : impJam(S, a)){ a.jam = !a.jam; a.path = []; } // back to the cages once the belt runs again
       return a.jam ? impHelpNext(S, a, dt) : impOffNext(S, a, dt);
     // offloading: G-can → belt
-    case "oGo": if (follow(a, walk)){ if (a.can.state === "ready" && a.can.q.length){ a.state = "oTake"; a.timer = vary(S, c.agTime*.55); } else impLeaveCan(a); } return;
+    case "oGo": if (follow(a, walk)){ if (a.can.state === "ready" && a.can.q.length){ a.state = "oTake"; const g = a.can; a.bud = Math.max(.3, (g.t0 + g.dur - sim.t)/g.q.length); a.timer = Math.max(.2, (a.bud - a.walkT)*.6*(.9 + .2*S.rnd())); } else impLeaveCan(a); } return;
     case "oTake": a.timer -= dt; if (a.timer <= 0){ if (!a.can.q.length){ impLeaveCan(a); return; }
       a.carry = newBox(S, a.can.q.pop(), a.can.kind); S.top.appendChild(a.carry.el); a.state = "oBelt"; go(S, a, a.drop); } return;
-    case "oBelt": if (follow(a, walk)){ a.state = "oPlace"; a.timer = vary(S, c.agTime*.45); a.wait = 0; } return;
+    case "oBelt": if (follow(a, walk)){ a.state = "oPlace"; a.timer = Math.max(.15, (a.bud - a.walkT)*.4); a.wait = 0; } return;
     case "oPlace": a.timer -= dt; if (a.timer > 0) return;
       { const way = S.boxes.find(b => Math.abs(b.x - a.bx) < GAP);
         if (way){ if (!way.moving){ S.blocked++; a.wait += dt; // wait for a gap; a standing queue means the belt is jammed
-          if (a.wait > 25 && impJam(S, a)){ a.can.q.push(a.carry.k); a.carry.el.remove(); a.carry = null; impLeaveCan(a); a.jam = true; } } return; } // put it back and go and clear the far end
+          if (a.wait > 3 && impJam(S, a)){ a.can.q.push(a.carry.k); a.carry.el.remove(); a.carry = null; impLeaveCan(a); a.jam = true; } } return; } // put it back and go and clear the far end
         const b = a.carry; b.x = a.bx; b.y = clamp(a.by + (S.rnd() - .5)*BELT.h*.28, BELT.y + .3, BELT.y + BELT.h - .3); S.low.appendChild(b.el); S.boxes.push(b); a.carry = null;
         S.onN = (S.onN || 0) + 1; S.onLog.push(sim.t);
+        if (!a.can.q.length){ S.canLog.push({k:a.can.kind, min:(sim.t - a.can.t0)/60}); a.cans = (a.cans || 0) + 1; } // that cage is done
         if (a.can.q.length && a.can.state === "ready" && !impJam(S, a)){ a.state = "oGo"; go(S, a, a.pick); } else impLeaveCan(a); }
       return;
     // covering empty bays and walking missed boxes back
@@ -2062,11 +2144,19 @@ function impDeliver(S, a){ // walk the boxes in hand (or on the trolley) to thei
   const v = S.vans[a.load[0].k]; a.state = "toMat"; go(S, a, pileStand(v, v.pile.length));
 }
 function impLeaveCan(a){ if (a.can){ a.can.users--; a.can = null; } a.state = "free"; a.path = []; }
-const impJam = (S, a) => S.endQ.length > 12 && S.agents.filter(x => x.jam || x.cart || (x.role === "help" && !x.group)).length < 1 + Math.floor(S.endQ.length/50);
+const impJam = (S, a) => S.stopped && S.clearers.has(a);
+function impPickClearers(S){ // the agents nearest the belt end (not the ones offloading, unless nobody else is there)
+  const d = a => Math.hypot(a.pos.x - BELT.x, a.pos.y - (BELT.y + BELT.h/2));
+  let pool = S.agents.filter(a => a.role !== "off").sort((p, q) => d(p) - d(q)); if (!pool.length) pool = S.agents.slice().sort((p, q) => d(p) - d(q));
+  S.clearers = new Set(pool.slice(0, Math.max(1, sim.cfg.clearN)));
+}
 function impOffNext(S, a, dt){
   let best = null, bs = Infinity;
-  for (const g of S.cans){ if (g.state !== "ready" || !g.q.length) continue; const s = g.users*8 + Math.hypot(g.pos.x - a.pos.x, g.pos.y - a.pos.y); if (s < bs){ bs = s; best = g; } }
-  if (best){ a.can = best; const p = impPlaces(S, best, best.users++); a.pick = p.pick; a.drop = p.drop; a.bx = p.bx; a.by = p.by; a.state = "oGo"; go(S, a, a.pick); return; }
+  for (const g of S.cans){ if (g.state !== "ready" || !g.q.length || g.users) continue; const s = Math.hypot(g.pos.x - a.pos.x, g.pos.y - a.pos.y); if (s < bs){ bs = s; best = g; } } // one agent to a cage
+  if (best){ const c = sim.cfg, dox = best.kind === "dox", lo = dox ? c.doxMin : c.canMin, hi = dox ? c.doxMax : c.canMax;
+    if (best.dur == null){ best.dur = 60*(lo + S.rnd()*Math.max(0, hi - lo)); best.t0 = sim.t; } // this cage takes between the two times
+    a.can = best; const p = impPlaces(S, best, best.users++); a.pick = p.pick; a.drop = p.drop; a.bx = p.bx; a.by = p.by;
+    a.cyc = best.dur/best.n0; a.walkT = 2*Math.hypot(p.pick.x - p.drop.x, p.pick.y - p.drop.y)/WALK; a.state = "oGo"; go(S, a, a.pick); return; }
   if (S.cans.some(g => g.q.length)){ // the forklifts are bringing the next cage: wait by its place
     const d = S.places[a.idx % Math.max(1, S.places.length)]; if (d){ const w = {x:d.x + (a.idx % 2 ? .7 : -.7), y: d.north ? BELT.y - .55 : BELT.y + BELT.h + .55}; if (Math.hypot(a.pos.x - w.x, a.pos.y - w.y) > .2 && !a.path.length) go(S, a, w); follow(a, WALK*dt); }
     return;
@@ -2076,7 +2166,7 @@ function impOffNext(S, a, dt){
 function impHelpNext(S, a, dt){
   const g = a.group, fast = HURRY*dt;
   let near = false;
-  if (g){
+  if (g && !(S.stopped && S.clearers.has(a) && S.endQ.length)){
     let best = null, bv = null, bk = 22;
     for (const v of g.vans) for (const b of S.byDest[v.k]){ if (b.skip) continue; const rel = b.x - v.spot.x; if (rel < (b.moving ? -CHASE : -FETCH)) continue; if (rel < bk){ bk = rel; best = b; bv = v; } else if (b.moving && rel < 34) near = true; }
     if (best){
@@ -2086,6 +2176,8 @@ function impHelpNext(S, a, dt){
       return;
     }
   }
+  const clear = S.stopped && S.clearers.has(a);
+  if (clear && S.endQ.length){ a.state = "toEnd"; go(S, a, {x:BELT.x - .55, y:BELT.y + BELT.h/2 + (a.idx % 3 - 1)*.8}); return; } // the belt has stopped: clear its end
   const going = S.agents.some(x => x !== a && x.state === "toEnd"), spare = S.agents.some(x => x !== a && x.role === "help" && !x.group);
   // an agent looking after bays stays with them while freight is still coming
   const quiet = !near && S.cans.every(c => !c.q.length) && !(g && g.vans.some(v => S.byDest[v.k].some(b => b.moving)));
@@ -2095,6 +2187,7 @@ function impHelpNext(S, a, dt){
   const base = g ? {x:g.baseX, y:g.edge} : {x:BELT.x - 1.3, y:BELT.y + BELT.h/2 + (a.idx % 3 - 1)*1.2};
   if (Math.hypot(a.pos.x - base.x, a.pos.y - base.y) > .25){ if (!a.path.length) go(S, a, base); follow(a, WALK*dt); } else a.path = [];
 }
+const impCageMin = S => sim.cfg.truckMin*60/Math.max(1, sim.cfg.cansPer + sim.cfg.doxPer); // forklift seconds for each cage
 function impTruckCargo(S){ // cages still in the truck ride along with it
   const t = S.truck; if (!t) return;
   t.slots.forEach((g, i) => { if (!g || !(g.state === "truck" || g.state === "booked" || g.state === "back")) return;
@@ -2111,7 +2204,7 @@ function impDraw(S){
     S.mark = L_items.firstElementChild;
   }
   L_sim.classList.toggle("near", view.w < 48);
-  S.chev.setAttribute("transform", `translate(${r2(-((sim.t*sim.cfg.belt) % 4))} 0)`);
+  S.chev.setAttribute("transform", `translate(${r2(-(S.beltPos % 4))} 0)`);
   for (const b of S.boxes) boxXf(b, b.x, b.y);
   for (const q of [...S.drivers, ...S.agents]){
     const away = q.van && q.van.away, still = q.state === "watch" && !q.path.length, x = q.pos.x + (still ? Math.sin(sim.t*.7 + q.ph)*.07 : 0), y = q.pos.y;
@@ -2143,7 +2236,8 @@ function impDraw(S){
     if (atP){ g.badge.setAttribute("transform", `translate(${r2(g.pos.x)} ${r2(g.pos.y + (g.pos.y < BELT.y ? -1 : 1)*(g.h/2 + .65))})`); const s = n ? `${n} left` : "EMPTY"; if (g.txt.textContent !== s) g.txt.textContent = s; }
   }
   for (const F of S.forks) F.el.setAttribute("transform", `translate(${r2(F.pos.x)} ${r2(F.pos.y)}) rotate(${Math.round(F.ang*180/Math.PI + 180)}) translate(${r2(-F.w/2)} ${r2(-F.h/2)})`);
-  S.endTag.style.display = S.endQ.length ? "" : "none"; if (S.endQ.length) S.endTag.querySelector("text").textContent = `${S.endQ.length} NOT TAKEN`;
+  S.endTag.style.display = S.endQ.length || S.stopped ? "" : "none"; S.endTag.classList.toggle("stop", S.stopped);
+  if (S.endQ.length || S.stopped) S.endTag.querySelector("text").textContent = S.stopped ? `BELT STOPPED · ${S.endQ.length}` : `${S.endQ.length} NOT TAKEN`;
 }
 function impUI(S){ // status, tiles and estimate for the panel
   const n = S.vans.length, awayV = S.vans.filter(v => v.away), here = n - awayV.length, left = S.cans.reduce((t, g) => t + g.q.length, 0), c = sim.cfg, nT = S.trucks.length, tk = S.truck;
@@ -2151,14 +2245,15 @@ function impUI(S){ // status, tiles and estimate for the panel
   const list = a => codeList(a.slice().sort((x, y) => +x.code - +y.code)), pl = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
   let cls = "ok", msg;
   if (!n){ cls = "bad"; msg = "There are no vans beside the belt. Park vans in the bays to give the boxes somewhere to go."; }
+  else if (!S.total){ cls = "warn"; msg = "This shift has no inbound volume. Pick another day or shift in the Planning table, or type in a volume."; }
   else if (!S.places.length){ cls = "bad"; msg = "There is no clear space beside the right end of the belt for the G-cans. Put a G-can there on the plan, or make some room, then press Reset."; }
   else if (!S.agents.length){ cls = "bad"; msg = "There are no operation agents, so nobody can offload the G-cans. Add two from the left panel."; }
-  else if (S.done) msg = `<b>Finished</b> after ${fmtClock(sim.t)} of shift time. ${fmtN(S.loadedN)} boxes are in the vans` + (mat ? ` and <b>${fmtN(mat)} are waiting on the mats</b> for ${pl(awayV.length, "driver")} who ${awayV.length === 1 ? "is" : "are"} away.` : ".") + (S.missed ? ` ${fmtN(S.missed)} reached the end of the belt and were walked back.` : "");
+  else if (S.done) msg = `<b>Finished at ${hhmm(impWindow(c).start + sim.t/60)}</b> after ${fmtClock(sim.t)} of shift time` + (sim.t > impWindow(c).raw*3600 ? ` — <b>${fmtClock(sim.t - impWindow(c).raw*3600)} after the sort window ends</b>.` : `, inside the sort window.`) + ` ${fmtN(S.loadedN)} boxes are in the vans` + (mat ? ` and <b>${fmtN(mat)} are waiting on the mats</b> for ${pl(awayV.length, "driver")} who ${awayV.length === 1 ? "is" : "are"} away.` : ".") + (S.missed ? ` ${fmtN(S.missed)} reached the end of the belt and were walked back.` : "");
+  else if (S.stopped){ cls = "warn"; msg = `<b>Belt stopped:</b> ${S.endQ.length} boxes at its end. The ${S.clearers.size} nearest agent${S.clearers.size === 1 ? " is" : "s are"} taking them to the drivers; the belt starts again when the end is clear.`; }
   else if (S.blocked && S.endQ.length > 20){ cls = "bad"; msg = `<b>The belt is full.</b> Boxes nobody took have backed up from the left end. Put an agent on the empty bays.`; }
   else if (S.uncovered.length){ cls = "bad"; const u = S.uncovered.reduce((t, g) => t.concat(g.vans), []); msg = `<b>Nobody is covering bay${u.length === 1 ? "" : "s"} ${list(u)}.</b> Their boxes ride to the end of the belt. Add ${pl(S.uncovered.length, "operation agent")}, or raise “Empty bays one agent covers”.`; }
   else if (S.endQ.length >= 10){ cls = "warn"; msg = `<b>${S.endQ.length} boxes are waiting at the end of the belt</b> to be walked back to their bays.`; }
-  else if (!sim.active){ cls = ""; msg = `Press <b>Start</b>: ${S.noTruck ? `${pl(c.cansPer, "G-can")}${c.doxPer ? ` and ${pl(c.doxPer, "dox cage")}` : ""} are waiting at the belt` : `${pl(nT, "truck")} bring${nT === 1 ? "s" : ""} ${pl(c.cansPer, "G-can")}${c.doxPer ? ` and ${pl(c.doxPer, "dox cage")}` : ""}${nT > 1 ? " each" : ""}; ${pl(S.forks.length, "forklift")} take them to the belt`}, ${pl(S.off, "agent")} offload, ${pl(here, "driver")} watch for their own boxes` + (awayV.length ? `, and ${cover ? pl(cover, "agent") + (cover === 1 ? " looks" : " look") + " after" : "nobody looks after"} ${pl(awayV.length, "empty bay")}.` : ".")
-    + (S.noTruck ? " <br>There's no truck on the plan, so the cages start at the belt. Add a truck to watch it arrive and be unloaded." : ""); }
+  else if (!sim.active){ cls = ""; msg = `Press <b>Start</b> to run this scenario.` + (S.noTruck ? " There's no truck on the plan, so the cages start at the belt. Add a truck to watch it arrive and be unloaded." : ""); }
   else if (tk && tk.state === "in") msg = `<b>Truck ${tk.k + 1} of ${nT}</b> is backing in${S.dock.door ? ` through the ${esc(S.dock.door.name.toLowerCase())}` : ""}.`;
   else if (tk && (tk.state === "closing" || tk.state === "out")) msg = `<b>Truck ${tk.k + 1}</b> is unloaded and driving out.` + (S.cans.some(g => g.state === "ready" && g.q.length) ? " The agents keep offloading the cages at the belt." : "");
   else if (tk && tk.state === "opening") msg = `<b>Truck ${tk.k + 1}</b> is opening its doors.`;
@@ -2173,8 +2268,8 @@ function impUI(S){ // status, tiles and estimate for the panel
   const win = Math.min(sim.t, 300), rate = win > 5 ? S.onLog.length/win*3600 : 0;
   const unl = S.trucks.filter(t => t.state === "out" || t.state === "gone" || (t.state === "closing")).length, atBelt = S.cans.filter(g => g.state === "ready" && g.q.length).length;
   const tiles = [[S.noTruck ? "—" : `${unl} / ${nT}`, "Trucks unloaded"], [`${atBelt} / ${S.places.length}`, "Full cages at the belt"], [fmtN(left), "Boxes still in cages"], [fmtN(S.boxes.length), "Boxes on the belt"], [fmtN(S.loadedN), "Boxes in the vans"], [fmtN(mat), "Boxes on the mats"],
-    [fmtN(S.opsMat), "Put on mats by agents"], [fmtN(S.missed), "Rode to the end of the belt"], [fmtN(rate), "Boxes per hour onto the belt"], [`${here} / ${n}`, "Drivers in the warehouse"]];
-  const est = `Freight: ${pl(nT, "truck")} × (${pl(c.cansPer, "G-can")} × ${c.canBoxes}${c.doxPer ? ` + ${pl(c.doxPer, "dox cage")} × ${c.doxItems}` : ""}) = <b>${fmtN(S.total)}</b> items.<br>${pl(S.off, "agent")} can offload about <b>${fmtN(S.offRate)}</b> boxes/h · that is about <b>${fmtN(S.perBay)}</b> an hour for each bay.<br>At this pace one agent can comfortably look after <b>${S.baysPer}</b> empty bay${S.baysPer === 1 ? "" : "s"}` +
+    [fmtN(S.opsMat), "Put on mats by agents"], [fmtN(S.missed), "Rode to the end of the belt"], [S.stops ? `${S.stops} · ${fmtClock(S.stopTime + (S.stopped ? sim.t - S.stop0 : 0))}` : "0", "Belt stops · time stopped"], [`${here} / ${n}`, "Drivers in the warehouse"]];
+  const est = impPlanCard(S);
     (S.baysPer < sim.cfg.perCover && awayV.length ? ` — <b>fewer than the ${sim.cfg.perCover} you set</b>.` : ".") + `<br>Agents: <b>${S.off}</b> offloading · <b>${cover}</b> covering bays · <b>${help}</b> helping.<br>Best-case time to finish (nothing missed): <b>${isFinite(S.eta) ? fmtClock(S.eta) : "—"}</b>`;
   return {cls, msg, tiles, est};
 }
@@ -2188,6 +2283,508 @@ function impToggle(k){ // k: position of the van in the list
   const S = sim.S || simSetupPreview(), v = S.vans[k]; if (!v || !v.drivers) return;
   if (sim.S) impSetAway(S, v, !v.away); else sim.away.has(v.it.id) ? sim.away.delete(v.it.id) : sim.away.add(v.it.id);
   if (sim.S) impDraw(S); updateSimUI();
+}
+
+/* ───────── Planning (DOP method): every setting in one table, and the staff it needs ───────── */
+const IMP_PARAMS = [
+  ["#", "Shift — sort window"],
+  ["winStart", "Sort window starts", "time", "", "The first truck arrives at this time"],
+  ["winEnd", "Sort window ends", "time", "", "Windows of 4 h or more lose a 30 min break (DOP)"],
+  ["eff", "Efficiency", 50, 100, 1, "%", "Typical: 85%"],
+  ["#", "Freight — volume"],
+  ["trucks", "Inbound trucks", 1, 8, 1, "", ""],
+  ["gap", "Time between trucks", 0, 180, 5, "min", ""],
+  ["cansPer", "G-cans on each truck", 0, 8, 1, "", "G-cans hold COY (conveyable) boxes"],
+  ["canBoxes", "COY boxes in each G-can", 10, 400, 5, "pcs", ""],
+  ["doxPer", "Flyer (Dox) cages on each truck", 0, 4, 1, "", ""],
+  ["doxItems", "Flyers in each Dox cage", 10, 400, 10, "pcs", ""],
+  ["#", "Work standards"],
+  ["canMin", "One agent offloads a G-can in: at least", 1, 60, 1, "min", ""],
+  ["canMax", "…at most", 1, 60, 1, "min", "Each G-can takes a time between these two"],
+  ["doxMin", "One agent offloads a Dox cage in: at least", 1, 60, 1, "min", ""],
+  ["doxMax", "…at most", 1, 60, 1, "min", ""],
+  ["cansPerAgent", "Cages one agent offloads in a shift", 1, 20, 1, "cages", ""],
+  ["perCover", "Empty bays one agent covers (most)", 1, 8, 1, "bays", ""],
+  ["truckMin", "Forklift time to unload one truck", 1, 60, 1, "min", "One forklift, all its G-cans and Dox cages"],
+  ["stopAt", "Belt stops when its end holds", 0, 100, 1, "boxes", "0 = it never stops"],
+  ["clearN", "Agents who clear the belt end", 1, 6, 1, "agents", "The nearest ones go"],
+  ["drvTime", "Driver time per box (sort and load)", 2, 60, 1, "s", ""],
+  ["miss", "Boxes nobody notices going past", 0, 30, 1, "%", ""],
+  ["belt", "Belt speed", .1, 2, .1, "m/s", ""],
+  ["back", "Away drivers come back after", 0, 480, 5, "min", "0 = not this shift"],
+  ["#", "People on the floor"],
+  ["agents", "Operation agents on the plan", 0, 40, 1, "", "Adds or removes them on the plan"],
+  ["offN", "…of them offloading cages", 0, 20, 1, "", "The rest cover empty bays and the belt end"],
+  ["forks", "Forklifts", 1, 6, 1, "", "On the plan, or parked by the truck if none are drawn"],
+].map(p => p[0] === "#" ? {k:"#", label:p[1]} : p[2] === "time" ? {k:p[0], label:p[1], type:"time", unit:p[3], note:p[4]}
+  : {k:p[0], label:p[1], type:"num", min:p[2], max:p[3], step:p[4], unit:p[5], note:p[6]});
+const IMP_PARAM = Object.fromEntries(IMP_PARAMS.filter(p => p.k !== "#").map(p => [p.k, p]));
+const SIMCFG_KEY = LS_KEY + "-simcfg";
+/* ───────── DOP model: the inbound part of the site's Daily Operating Plan, every number editable ───────── */
+const DOP_STEPS = [ // id, activity, step, what drives its volume
+  ["ar",     "IB Forklift Operator", "AR scan on truck HU",                              "trucks"],
+  ["unl",    "IB Forklift Operator", "Unload L-NCY, pallets and cages from truck",       "unloadUnits"],
+  ["repN",   "IB Forklift Operator", "Reposition L-NCY and pallets to staging (39 m)",   "nl"],
+  ["repG",   "IB Forklift Operator", "Reposition G-can / cage to unloading area (20 m)", "gcans"],
+  ["sncy",   "IB Forklift Operator", "Unload S-NCY from cage and take to bays (71 m)",   "sncy"],
+  ["sclose", "IB Forklift Operator", "Close S-NCY cage",                                 "sncyCages"],
+  ["srep",   "IB Forklift Operator", "Reposition empty S-NCY cage to staging (21 m)",    "sncyCages"],
+  ["flyT",   "IB Forklift Operator", "Transfer flyer cage to flyer area (53.8 m)",       "dox"],
+  ["flyE",   "IB Forklift Operator", "Transfer empty flyer cage to staging (60.8 m)",    "dox"],
+  ["mpE",    "IB Forklift Operator", "Transfer empty pallets for multi-piece (20 m)",    "mp"],
+  ["mpW",    "IB Forklift Operator", "Wrap the multi-piece pallet",                      "mp"],
+  ["mpT",    "IB Forklift Operator", "Transfer pallet to NCY area (25 m)",               "mp"],
+  ["eT",     "IB Forklift Operator", "Transfer empty cage to truck (11 m)",              "empties"],
+  ["eL",     "IB Forklift Operator", "Load empty cage into truck",                       "empties"],
+  ["open",   "Unload Cage",          "Open G-can / cage",                                "gcans"],
+  ["coy",    "Unload Cage",          "Unload COY from cage to roller conveyor",          "coy"],
+  ["close",  "Unload Cage",          "Close empty G-can / cage",                         "gcans"],
+  ["repE",   "Unload Cage",          "Reposition empty cage to staging (5 m)",           "gcans"],
+  ["fOpen",  "Flyer Sort",           "Open flyer cage",                                  "dox"],
+  ["fSort",  "Flyer Sort",           "Sort flyers from cage to bags",                    "flyers"],
+  ["fDebag", "Flyer Sort",           "Flyers debag processing to cage",                  "debag"],
+  ["fBags",  "Flyer Sort",           "Transfer bags to bays and place on belt",          "bags"],
+  ["fClose", "Flyer Sort",           "Close empty flyer cage",                           "dox"],
+  ["route",  "COY Sort (Route)",     "Sort COY to route position (routes a person)",     "routes"],
+];
+const DOP_ACTS = ["IB Forklift Operator", "Unload Cage", "Flyer Sort", "COY Sort (Route)"];
+const DOP_DRIVERS = {trucks:"trucks", unloadUnits:"cages + NCY off trucks", nl:"L-NCY + pallets", gcans:"G-cans", sncy:"S-NCY pieces", sncyCages:"S-NCY cages", dox:"Dox / flyer cages",
+  mp:"multi-piece pallets", empties:"empty cages back on trucks", coy:"COY boxes", flyers:"flyers", debag:"flyers to debag", bags:"flyer bags", routes:"routes (bays) to sort"};
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const CYC = {a:"IB AM (A-cycle)", b:"IB AM (B-cycle)"};
+function impCfgLoad(){ // saved settings, merged over the standard ones so new settings get their default
+  try { const s = JSON.parse(localStorage.getItem(SIMCFG_KEY) || "null"); if (!s) return; const c = sim.cfgs.import;
+    for (const k in IMP_DEF){ if (s[k] == null || typeof s[k] !== typeof IMP_DEF[k]) continue;
+      if (IMP_DEF[k] && typeof IMP_DEF[k] === "object" && !Array.isArray(IMP_DEF[k])) c[k] = Object.assign({}, IMP_DEF[k], s[k]);
+      else if (Array.isArray(IMP_DEF[k])) c[k] = Array.isArray(s[k]) && s[k].length === IMP_DEF[k].length ? s[k] : c[k];
+      else c[k] = s[k]; } } catch(_){}
+}
+function impDop(c, away){ // the DOP sheet for the chosen shift: volumes from the forecast and mix, hours from the standard rates
+  const row = c.week[c.day] || [], o = c.cyc === "b" ? 3 : 0, vol = Math.max(0, +row[o] || 0), m = c.mix, pc = v => Math.round(vol*(+v || 0)/100);
+  const coy = pc(m.coy), flyers = pc(m.fly), sncy = pc(m.sncy), lncy = pc(m.lncy), pal = pc(m.pal);
+  const gcans = coy ? Math.ceil(coy/Math.max(1, c.canBoxes)) : 0, dox = flyers ? Math.ceil(flyers/Math.max(1, c.doxItems)) : 0;
+  const trucks = gcans + dox ? Math.max(1, Math.ceil(gcans/Math.max(1, c.cansPer)), Math.ceil(dox/Math.max(1, c.doxCap))) : 0;
+  const D = {vol, coy, flyers, sncy, lncy, pal, nl:lncy + pal, gcans, dox, sncyCages: sncy ? Math.ceil(sncy/Math.max(1, c.sncyCage)) : 0, mp:Math.round(vol*c.multi/100/Math.max(1, c.mpPal)),
+    empties:c.empties, debag:Math.round(flyers*c.debag/100), bags: flyers ? Math.ceil(flyers/Math.max(1, c.flyBag)) : 0, routes: away == null ? 0 : away, trucks, unloadUnits:gcans + dox + lncy + pal};
+  const W = impWindow({winStart:row[o + 1], winEnd:row[o + 2]}), eff = clamp(c.eff, 10, 100)/100;
+  const steps = DOP_STEPS.map(([id, act, name, drv]) => { const auto = D[drv] || 0, ov = c.vol[id], v = ov != null && ov !== "" ? +ov : auto, rate = +c.rates[id] || 0;
+    const hrs = rate ? v/rate : 0, staff = id === "route" ? hrs : W.h ? hrs/(W.h*eff) : 0; return {id, act, name, drv, auto, v, over: ov != null && ov !== "", rate, hrs, staff}; });
+  const acts = Object.fromEntries(DOP_ACTS.map(a => [a, steps.filter(s => s.act === a).reduce((t, s) => t + s.staff, 0)]));
+  const total = Object.values(acts).reduce((t, v) => t + v, 0), sortHrs = total*W.h;
+  return {D, W, eff, steps, acts, total, sortHrs, pph: sortHrs ? vol/sortHrs : 0, agents: acts["Unload Cage"] + acts["Flyer Sort"] + acts["COY Sort (Route)"], forks: acts["IB Forklift Operator"]};
+}
+function impSyncDop(c){ // DOP mode: the simulation's freight, window and times come from the DOP sheet
+  if (c.src !== "dop") { c.canTotal = 0; c.doxTotal = 0; return; }
+  const P = impDop(c, 0), D = P.D, r = c.rates, eff = clamp(c.eff, 10, 100)/100, row = c.week[c.day] || [], o = c.cyc === "b" ? 3 : 0, vary = clamp(c.vary, 0, 50)/100;
+  c.winStart = row[o + 1] || c.winStart; c.winEnd = row[o + 2] || c.winEnd;
+  c.trucks = D.trucks; c.canTotal = D.gcans; c.doxTotal = D.dox; c.coyTotal = D.coy; c.flyTotal = D.flyers;
+  c.doxPer = D.trucks ? Math.max(D.dox ? 1 : 0, Math.ceil(D.dox/D.trucks)) : 0;
+  const perCan = D.gcans ? D.coy/D.gcans : c.canBoxes, perDox = D.dox ? D.flyers/D.dox : c.doxItems, h = (x, y) => (+y ? 1/+y : 0)*x;
+  const canMin = 60*(h(1, r.open) + h(perCan, r.coy) + h(1, r.close) + h(1, r.repE))/eff;                      // one agent, one G-can
+  const doxMin = 60*(h(1, r.fOpen) + h(perDox, r.fSort) + h(perDox/Math.max(1, c.flyBag), r.fBags) + h(1, r.fClose))/eff; // one agent, one Dox cage
+  const cageFk = g => 60*(h(1, r.unl) + h(1, g ? r.repG : r.flyT))/eff;                                       // forklift, one cage off the truck to its place
+  c.canMin = r2(Math.max(1, canMin*(1 - vary))); c.canMax = r2(Math.max(c.canMin, canMin*(1 + vary)));
+  c.doxMin = r2(Math.max(1, doxMin*(1 - vary))); c.doxMax = r2(Math.max(c.doxMin, doxMin*(1 + vary)));
+  c.truckMin = r2(Math.max(1, c.cansPer*cageFk(true) + c.doxPer*cageFk(false)));
+  c.perCover = Math.max(1, Math.floor(+r.route || 4));
+  c.canBoxesAvg = Math.round(perCan); c.doxItemsAvg = Math.round(perDox);
+}
+function impCargoPlan(c){ // what each truck carries: [[boxes in each G-can], [flyers in each Dox cage]]
+  if (c.src !== "dop" || !(c.canTotal + c.doxTotal)) return Array.from({length:c.trucks}, () => [Array(c.cansPer).fill(c.canBoxes), Array(c.doxPer).fill(c.doxItems)]);
+  const T = Math.max(1, c.trucks), out = Array.from({length:T}, () => [[], []]), split = (tot, n) => Array.from({length:n}, (_, i) => Math.floor(tot/n) + (i < tot % n ? 1 : 0));
+  const cans = split(c.coyTotal, c.canTotal), dox = split(c.flyTotal, c.doxTotal);
+  let t = 0; cans.forEach(n => { while (out[t][0].length >= c.cansPer && t < T - 1) t++; out[t][0].push(n); });
+  dox.forEach((n, i) => out[i % T][1].push(n));
+  return out;
+}
+const impTotals = c => c.src === "dop" ? {cans:c.canTotal, dox:c.doxTotal} : {cans:c.trucks*c.cansPer, dox:c.trucks*c.doxPer};
+function impSetPath(path, raw){ // a cell of the DOP tables changed
+  const c = sim.cfgs.import, ks = path.split("."); let o = c; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]];
+  const last = ks[ks.length - 1];
+  if (raw === "" && ks[0] === "vol") delete o[last];
+  else if (/^\d{1,2}:\d{2}$/.test(String(raw).trim())) o[last] = String(raw).trim();
+  else { const v = +raw; if (!isFinite(v) || v < 0) return; o[last] = v; }
+  impAfterChange(["trucks"]);
+}
+function impAfterChange(keys){ // re-derive, remember, and let a running simulation carry on with the new numbers
+  const c = sim.cfgs.import; impSyncDop(c); saveSimCfg();
+  if (sim.active && sim.S){ if (sim.S.noTruck) { simExit(); return; } keys.forEach(k => impLive(sim.S, k)); impRegroup(sim.S); }
+}
+
+impCfgLoad(); impSyncDop(sim.cfgs.import);
+const saveSimCfg = () => { try { localStorage.setItem(SIMCFG_KEY, JSON.stringify(sim.cfgs.import)); } catch(_){} };
+const hhmm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+function impWindow(c){ // sort window in hours, the DOP way
+  const p = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s).trim()); return m ? +m[1]*60 + +m[2] : null; }, a = p(c.winStart), b = p(c.winEnd);
+  if (a == null || b == null) return {start:300, raw:2.5, h:2.5};
+  const raw = ((b - a + 1440) % 1440 || 1440)/60; return {start:a, raw, h: raw >= 4 ? raw - .5 : raw};
+}
+const planForks = () => items.filter(i => i.type === "forklift").length;
+function impParamVal(k){ return k === "agents" ? items.filter(i => i.type === "agent").length : k === "forks" ? (planForks() || sim.cfg.forks) : sim.cfg[k]; }
+function impSetParam(k, raw){ // one setting changed, from the table or from the scenario text
+  const p = IMP_PARAM[k], c = sim.cfgs.import; if (!p) return;
+  if (p.type === "time"){ if (!/^\d{1,2}:\d{2}$/.test(String(raw).trim())) return; c[k] = String(raw).trim(); }
+  else {
+    let v = +raw; if (!isFinite(v)) return; v = clamp(v, p.min, p.max); v = p.step >= 1 ? Math.round(v) : Math.round(v*10)/10;
+    if (k === "agents"){ impSetCount("agent", v); return; }
+    if (k === "forks"){ if (planForks()){ impSetCount("forklift", Math.max(1, v)); return; } c.forks = v; }
+    else c[k] = v;
+    if (k === "canMin" && c.canMax < v) c.canMax = v; if (k === "canMax" && c.canMin > v) c.canMin = v;
+    if (k === "doxMin" && c.doxMax < v) c.doxMax = v; if (k === "doxMax" && c.doxMin > v) c.doxMin = v;
+  }
+  impSyncDop(c); saveSimCfg();
+  if (sim.active && sim.S){ if (sim.S.noTruck && FREIGHT_KEYS.includes(k)) simExit(); else impLive(sim.S, k); } // running: carry on from here with the new value
+}
+function impSetCount(type, n){ // the plan gets exactly n operation agents (or forklifts)
+  const list = items.filter(i => i.type === type), num = i => { const m = (i.label || "").match(/(\d+)\s*$/); return m ? +m[1] : 0; };
+  if (n === list.length) return;
+  const S = sim.active && sim.mode === "import" ? sim.S : null, added = [];
+  let drop = new Set();
+  if (n < list.length){ drop = new Set(list.slice().sort((a, b) => num(b) - num(a)).slice(0, list.length - n)); items = items.filter(i => !drop.has(i)); }
+  else { const base = type === "agent" ? "Agent" : T[type].name; let next = Math.max(0, ...items.filter(i => i.type === type).map(num)) + 1; // same names as the ones already there
+    for (let k = list.length; k < n; k++){ const t = T[type], p = impSpotFor(type);
+      const it = {id:newId(), type, x:r2(p.x - t.w/2), y:r2(p.y - t.h/2), w:t.w, h:t.h, r:0, label:`${base} ${next++}`, locked:false, note:"", group:""}; items.push(it); added.push(it); } }
+  if (!S){ commit(); return; }
+  // the simulation is running: people join or leave without starting it again
+  if (type === "agent"){ S.agents.filter(a => drop.has(a.it)).forEach(a => impDropAgent(S, a)); added.forEach(it => impNewAgent(S, it)); impRoles(S); }
+  else if (S.dock){ S.forks.filter(F => drop.has(F.it)).forEach(F => F.retire = true); added.forEach(it => impNewFork(S, it)); }
+  commitLive(); impEstimate(S);
+}
+function impSpotFor(type){ // a clear place for a new agent (by the start of the belt) or forklift (behind the truck bay)
+  const t = T[type], D = type === "forklift" ? impDock(null) : null;
+  const c = D ? {x:D.rear.x - D.cab.x*8, y:D.rear.y - D.cab.y*8} : {x:BELT_R() - 4, y:BELT.y - 2.4};
+  for (let r = 0; r <= 16; r += .7) for (let i = 0, n = Math.max(1, Math.round(r*3)); i < n; i++){
+    const a = i/n*2*Math.PI, x = c.x + Math.cos(a)*r, y = c.y + Math.sin(a)*r, b = {x:x - t.w/2, y:y - t.h/2, w:t.w, h:t.h};
+    if (inside(b) && !hitRR(b, BELT) && !items.some(it => T[it.type] && T[it.type].solid && hitRR(aabb(it), b))) return {x, y};
+  }
+  return c;
+}
+function impGroupCount(S, K){ // how many agents the empty bays need: runs of up to K neighbouring bays on each side
+  let n = 0;
+  for (const north of [true, false]){ let g = null;
+    for (const v of S.vans.filter(v => v.north === north && v.away)){ if (!g || g.n >= K || v.spot.x - g.x0 > 26){ g = {n:0, x0:v.spot.x}; n++; } g.n++; } }
+  return n;
+}
+function impPlan(S){ // staffing the DOP way: workload ÷ standard ÷ (window × efficiency), rounded up for each activity
+  const c = sim.cfg, W = impWindow(c), eff = clamp(c.eff, 10, 100)/100, cap = W.h*eff, up = v => Math.ceil(v - 1e-9);
+  const {cans, dox} = impTotals(c), cages = cans + dox, avgCan = (c.canMin + c.canMax)/2, avgDox = (c.doxMin + c.doxMax)/2;
+  const ran = sim.S === S && sim.t > 0, stopT = S.stopTime + (S.stopped ? sim.t - S.stop0 : 0), stopShare = ran ? stopT/Math.max(1, sim.t) : 0;
+  const fkHrs = c.trucks*c.truckMin/60, fkTheo = fkHrs/cap, fkRec = c.trucks && cages ? Math.max(1, up(fkTheo)) : 0;
+  const offHrs = (cans*avgCan + dox*avgDox)/60, offTheo = Math.max(offHrs/cap, cages/Math.max(1, c.cansPerAgent)), offRec = cages ? Math.max(1, up(offTheo)) : 0;
+  const away = S.vans.filter(v => v.away).length, coverRec = impGroupCount(S, c.perCover), coverTheo = away/Math.max(1, c.perCover);
+  const runRec = stopShare > .1 ? 1 : 0, agentsRec = offRec + coverRec + runRec;
+  const haveAg = items.filter(i => i.type === "agent").length, haveOff = Math.min(c.offN, haveAg), haveFk = S.dock ? S.forks.length : planForks();
+  const rows = [
+    {zone:"Truck dock", act:"IB Forklift Operator", work:`${c.trucks} truck${c.trucks === 1 ? "" : "s"} × ${(+c.truckMin).toFixed(1)} min = ${fmtN(fkHrs*60)} min`, std:`1 truck (${c.cansPer} G-cans + ${c.doxPer} Dox) in ${(+c.truckMin).toFixed(1)} min`, theo:fkTheo, rec:fkRec, have:haveFk},
+    {zone:"Cage offload", act:"Unload Cage (G-cans and Dox cages)", work:`${cages} cages · ${fmtN(offHrs*60)} agent-min`, std:`${(+c.canMin).toFixed(1)}–${(+c.canMax).toFixed(1)} min a G-can · up to ${c.cansPerAgent} cages each`, theo:offTheo, rec:offRec, have:haveOff},
+    {zone:"Van bays", act:"Bay cover (COY sort to route)", work:`${away} bay${away === 1 ? "" : "s"} without a driver`, std:`up to ${c.perCover} neighbouring bays each`, theo:coverTheo, rec:coverRec, have:Math.min(coverRec, Math.max(0, haveAg - haveOff))},
+    {zone:"Belt end", act:"Belt-end clearing", work: ran ? `belt stopped ${S.stops}× · ${fmtClock(stopT)}` : "shown after a run", std: c.stopAt ? `belt stops at ${c.stopAt} boxes · ${c.clearN} nearest clear it` : "belt never stops", theo:runRec, rec:runRec, have:Math.max(0, haveAg - haveOff - Math.min(coverRec, Math.max(0, haveAg - haveOff)))},
+  ];
+  const staff = agentsRec + fkRec, staffHrs = staff*W.raw, haveStaff = haveAg + haveFk, haveHrs = haveStaff*W.raw;
+  return {W, rows, agentsRec, fkRec, haveAg, haveFk, cans, dox, cages, total:S.total, staff, staffHrs, haveStaff, haveHrs,
+    pph: staffHrs ? S.total/staffHrs : 0, pphHave: haveHrs ? S.total/haveHrs : 0, fte: staffHrs/7.6, mdf: staffHrs ? S.total/(staffHrs/7.6) : 0, ran, stopT};
+}
+function impApplyPlan(kind){ // the plan gets the staff the DOP sheet (or the floor rules) say
+  const c = sim.cfgs.import, S = sim.S || simSetupPreview(); kind = typeof kind === "string" ? kind : c.src === "dop" ? "dop" : "rules";
+  let ag, off, fk;
+  if (kind === "dop"){ const Q = impDop(c, S.vans.filter(v => v.away).length); ag = Math.ceil(Q.agents - 1e-9); off = Math.max(1, Math.ceil(Q.acts["Unload Cage"] + Q.acts["Flyer Sort"] - 1e-9)); fk = Math.max(1, Math.ceil(Q.forks - 1e-9)); }
+  else { const P = impPlan(S); ag = P.agentsRec; off = P.rows[1].rec; fk = Math.max(1, P.fkRec); }
+  c.offN = Math.min(off, ag); if (planForks()) impSetCount("forklift", fk); else { c.forks = fk; if (sim.active && sim.S) impLive(sim.S, "forks"); }
+  saveSimCfg(); impSetCount("agent", ag); if (sim.active && sim.S) impLive(sim.S, "offN");
+  renderSimPanel(); impTabRender(); toastBanner(`The plan now has <b>${ag}</b> operation agent${ag === 1 ? "" : "s"} (${c.offN} offloading) and <b>${fk}</b> forklift${fk === 1 ? "" : "s"}, from the ${kind === "dop" ? "DOP rates" : "floor rules"}. ${sim.running ? "The simulation carries on with them." : "Press <b>Start</b> to check it."} Undo puts it back.`, "info");
+}
+function impPtButtons(){ // the table's own play button and live note
+  const D = $("#ptab"); if (!D || D.hidden || !$("#pt-play")) return;
+  $("#pt-play").textContent = sim.running ? "Pause" : sim.active && sim.t > 0 && !(sim.S && sim.S.done) ? "Resume" : "Start";
+  $("#pt-dock").textContent = D.classList.contains("dock") ? "Full window" : "Under the plan";
+  const L = $("#pt-live"); L.className = "pt-live" + (sim.running ? " on" : "");
+  L.textContent = sim.running ? "● Live: changes apply now" : sim.active && sim.t > 0 && !(sim.S && sim.S.done) ? "Paused: changes apply when you resume" : "";
+}
+function impTableClose(){ const D = $("#ptab"); if (D) D.hidden = true; }
+function impCheckHTML(S, P){ // what the simulation showed
+  if (!(sim.S === S && sim.t > 0)) return `<h3>Simulation check</h3><p class="pt-note">Run the simulation to see whether this staffing finishes inside the sort window, how long each G-can and truck really took, and how often the belt stopped.</p>`;
+  const c = sim.cfg, W = P.W, endAt = W.raw*3600, late = sim.t - endAt, logs = S.canLog, avg = a => a.length ? a.reduce((t, x) => t + x, 0)/a.length : 0;
+  const gc = logs.filter(x => x.k === "gcan").map(x => x.min), dx = logs.filter(x => x.k === "dox").map(x => x.min), tr = S.trucks.filter(t => t.doneAt != null).map(t => (t.doneAt - t.openAt)/60);
+  const per = S.agents.filter(a => a.cans).map(a => `${esc(a.it.label || "Agent")}: ${a.cans}${a.cans > c.cansPerAgent ? " ⚠" : ""}`);
+  const li = [
+    S.done ? (late <= 0 ? `<b>Finished at ${hhmm(W.start + sim.t/60)}</b>, ${fmtClock(-late)} before the window ends (${hhmm(W.start + W.raw*60)}). <span class="pt-ok">✓</span>` : `<b>Finished at ${hhmm(W.start + sim.t/60)}</b>, <span class="pt-bad">${fmtClock(late)} after the window ends</span> (${hhmm(W.start + W.raw*60)}).`)
+      : `Running: ${fmtClock(sim.t)} of shift time (${hhmm(W.start + sim.t/60)}).`,
+    gc.length ? `G-cans offloaded: ${gc.length}, ${avg(gc).toFixed(1)} min each on average (${Math.min(...gc).toFixed(1)}–${Math.max(...gc).toFixed(1)}).` : "",
+    dx.length ? `Dox cages offloaded: ${dx.length}, ${avg(dx).toFixed(1)} min each.` : "",
+    per.length ? `Cages per offloading agent: ${per.join(" · ")}${per.some(s => s.includes("⚠")) ? ` (⚠ more than the ${c.cansPerAgent} standard)` : ""}.` : "",
+    tr.length ? `Trucks unloaded in ${tr.map(m => m.toFixed(1) + " min").join(", ")}.` : "",
+    `Belt stopped ${S.stops} time${S.stops === 1 ? "" : "s"}${S.stops ? `, ${fmtClock(P.stopT)} in total` : ""}. ${fmtN(S.missed)} boxes reached its end.`,
+  ].filter(Boolean);
+  return `<h3>Simulation check</h3><ul class="pt-check">${li.map(s => `<li>${s}</li>`).join("")}</ul>`;
+}
+/* ───────── Live control: settings changed while the simulation runs apply from that moment ───────── */
+const FREIGHT_KEYS = ["trucks", "gap", "cansPer", "doxPer", "canBoxes", "doxItems", "doxCap", "eff"];
+function impLive(S, k){
+  const c = sim.cfg;
+  if (k === "perCover") impRegroup(S);
+  else if (k === "offN") impRoles(S);
+  else if (FREIGHT_KEYS.includes(k)) impRefreight(S);
+  else if (k === "forks" && !planForks()) impForksTo(S, c.forks);
+  else if (k === "stopAt" && S.stopped && (!c.stopAt || S.endQ.length < c.stopAt/2)){ S.stopped = false; S.stopTime += sim.t - S.stop0; S.clearers = new Set(); }
+  else if (k === "clearN" && S.stopped) impPickClearers(S);
+  else if (k === "back") S.cameBack = !c.back || sim.t >= c.back*60 ? S.cameBack : false;
+  impEstimate(S); impDraw(S);
+}
+function impRoles(S){ // as many agents offloading as the setting says
+  const want = Math.min(sim.cfg.offN, S.agents.length), offs = S.agents.filter(a => a.role === "off");
+  const pl = S.places[0] || {x:BELT_R(), y:BELT.y}, d = a => Math.hypot(a.pos.x - pl.x, a.pos.y - pl.y);
+  if (offs.length < want) S.agents.filter(a => a.role !== "off").sort((p, q) => d(p) - d(q)).slice(0, want - offs.length)
+    .forEach(a => { a.role = "off"; a.group = null; a.jam = false; if (a.state === "free") a.path = []; });
+  else if (offs.length > want) offs.sort((p, q) => (p.can ? 1 : 0) - (q.can ? 1 : 0) || d(q) - d(p)).slice(0, offs.length - want).forEach(a => impStopOffload(S, a));
+  impRegroup(S);
+}
+function impStopOffload(S, a){ // an offloading agent puts the box back in its cage and goes to help
+  if (a.carry && a.can){ a.can.q.push(a.carry.k); a.carry.el.remove(); a.carry = null; }
+  if (a.can) impLeaveCan(a);
+  a.role = "help"; a.jam = false; if (!a.load.length && !a.carry){ a.state = "free"; a.path = []; }
+}
+function impDropAgent(S, a){ // an agent leaves the floor: whatever it holds goes where it was going
+  if (a.carry && a.can){ a.can.q.push(a.carry.k); a.carry.el.remove(); a.carry = null; }
+  else if (a.carry){ impPut(S, S.vans[a.carry.k], a.carry, true); a.carry = null; }
+  a.load.forEach(b => impPut(S, S.vans[b.k], b, true)); a.load = [];
+  if (a.can){ a.can.users--; a.can = null; }
+  [a.cartEl, a.tag].forEach(e => e && e.remove()); S.clearers.delete(a);
+  S.agents = S.agents.filter(x => x !== a);
+}
+function impNewAgent(S, it){ // an agent joins the floor and starts helping
+  const p = ctr(it), a = {it, home:{x:p.x, y:p.y}, pos:{x:p.x, y:p.y}, path:[], state:"free", role:"help", group:null, timer:0, carry:null, load:[], cart:false, can:null, drop:null, wait:0, ph:S.rnd()*6.28, idx:S.agents.length};
+  a.cartEl = svgG(`<rect class="sim-cart" x="-.62" y="-.45" width="1.24" height=".95" rx=".12"/>`); S.top.appendChild(a.cartEl);
+  a.tag = svgG(`<rect y="-.33" height=".66" rx=".33"/><text y="0"></text>`); a.tag.setAttribute("class", "sim-role"); S.top.appendChild(a.tag);
+  a.tagR = a.tag.querySelector("rect"); a.tagT = a.tag.querySelector("text");
+  S.agents.push(a); return a;
+}
+function impNewFork(S, it){ // a forklift joins: the one drawn on the plan, or one parked behind the truck bay
+  const D = S.dock, fl = T.forklift || {w:4.4, h:1.7}, i = S.forks.length; let x, y, ang;
+  if (it){ const c = ctr(it); x = c.x; y = c.y; ang = ((it.r || 0) + 180)*Math.PI/180; S.hidden.add(it.id); }
+  else { const rd = {x:-D.cab.x, y:-D.cab.y}, pp = {x:-D.cab.y, y:D.cab.x}, s = i % 2 ? -1 : 1, row = Math.floor(i/2);
+    x = D.rear.x + rd.x*(7 + row*3) + pp.x*s*3.2; y = D.rear.y + rd.y*(7 + row*3) + pp.y*s*3.2; ang = Math.atan2(D.rear.y - y, D.rear.x - x); }
+  const F = {it, idx:i, w:fl.w, h:fl.h, label: it ? it.label : "Forklift " + (i + 1), pos:{x, y}, ang, park:{x, y, ang}, path:[], state:"idle", task:null, timer:0};
+  F.el = svgG(DRAW.forklift({type:"forklift", w:F.w, h:F.h, r:0, label:F.label})); F.el.setAttribute("class", "sim-fork"); S.veh.appendChild(F.el); S.forks.push(F);
+}
+function impForksTo(S, n){ // forklifts join, or leave once they have finished the job in hand
+  if (!S.dock) return;
+  while (S.forks.filter(F => !F.retire).length < n) impNewFork(S, null);
+  let extra = S.forks.filter(F => !F.retire).length - n;
+  for (const F of S.forks.slice().reverse()) if (extra > 0 && !F.retire){ F.retire = true; extra--; }
+}
+function impRefreight(S){ // trucks that have not arrived yet take the new freight settings, and trucks are added or taken off the schedule
+  const c = sim.cfg, here = S.trucks.filter(t => t.state !== "wait"), waiting = S.trucks.filter(t => t.state === "wait");
+  for (const t of waiting){ t.slots.forEach(g => { if (!g) return; g.q.forEach(k => S.vans[k].total--); g.state = "gone"; g.el && g.el.remove(); g.badge && g.badge.remove(); }); t.el && t.el.remove(); }
+  const gone = new Set(waiting); S.cans = S.cans.filter(g => !gone.has(g.truck)); S.trucks = here.slice();
+  const f0 = S.forks[0] && S.forks[0].el;
+  const cargo = impCargoPlan(c);
+  for (let k = here.length; k < Math.max(cargo.length, here.length); k++){
+    const plan = cargo[k] || [[], []], slots = []; plan[0].forEach((n, i) => slots.push(S.mkCage("gcan", n, null, i))); plan[1].forEach((n, i) => slots.push(S.mkCage("dox", n, null, i)));
+    const tr = {k, slots, arrive:k*c.gap*60, state:"wait", pos:{x:0, y:0}, ang:0, path:[], doors:0, timer:0, lock:null};
+    slots.forEach(g => { g.truck = tr; impCageEl(S, g); if (f0) S.veh.insertBefore(g.el, f0); }); tr.n0 = slots.reduce((n, g) => n + g.q.length, 0);
+    S.cans.push(...slots); S.trucks.push(tr); if (S.dock){ impTruckEl(S, tr); S.veh.insertBefore(tr.el, S.veh.firstChild); }
+  }
+  S.total = S.trucks.reduce((n, t) => n + t.n0, 0);
+}
+function commitLive(){ // like commit(), but the simulation keeps running
+  const j = JSON.stringify(items); if (j === hist[hIdx]) return;
+  hist = hist.slice(0, hIdx+1); hist.push(j); if (hist.length > 120) hist.shift(); hIdx = hist.length-1;
+  renderItems(); saveLocalDraft();
+}
+function impPlanCard(S){ // the short version for the side panel
+  const c = sim.cfg, P = impPlan(S), away = S.vans.filter(v => v.away).length, Q = c.src === "dop" ? impDop(c, away) : null;
+  const d = (need, have) => need === have ? `<span class="pt-ok">✓</span>` : need > have ? `<span class="pt-bad">add ${need - have}</span>` : `<span class="pt-more">${have - need} spare</span>`;
+  const ag = Q ? Math.ceil(Q.agents - 1e-9) : P.agentsRec, fk = Q ? Math.max(Q.D.trucks ? 1 : 0, Math.ceil(Q.forks - 1e-9)) : P.fkRec;
+  return `<div class="sim-plan"><h3>Staff for this shift <small>${Q ? "DOP rates" : "floor rules"}</small></h3>
+    <table><tr><th></th><th>Needed</th><th>On plan</th><th></th></tr>
+    <tr><td>Operation agents</td><td><b>${ag}</b></td><td>${P.haveAg}</td><td>${d(ag, P.haveAg)}</td></tr>
+    <tr><td>Forklift drivers</td><td><b>${fk}</b></td><td>${P.haveFk}</td><td>${d(fk, P.haveFk)}</td></tr></table>
+    <small>${Q ? `${DAYS[c.day]} ${CYC[c.cyc]} · ${fmtN(Q.D.vol)} pcs · theoretical ${Q.total.toFixed(2)} staff · PPH ${fmtN(Q.pph)}. Floor rules say ${P.agentsRec} agents.` : P.rows.filter(r => r.rec).map(r => `${r.zone}: ${r.rec}`).join(" · ") + ` · PPH ${fmtN(P.pph)}`}</small>
+    <div class="sim-bayq"><button class="btn outline" id="pt-open">Planning table</button><button class="btn outline" id="pt-apply" title="Put the needed number of agents and forklifts on the plan">Apply to the plan</button></div></div>`;
+}
+function impScenarioHTML(S){ // the scenario as a sentence; the blue numbers can be changed
+  const c = sim.cfg, n = (k, w = 3) => { const p = IMP_PARAM[k], v = impParamVal(k);
+    return p.type === "time" ? `<input class="sc-n sc-t" data-k="${k}" type="time" value="${esc(v)}" aria-label="${esc(p.label)}">`
+      : `<input class="sc-n" data-k="${k}" type="number" inputmode="decimal" min="${p.min}" max="${p.max}" step="${p.step}" value="${v}" style="width:${w + 2}ch" aria-label="${esc(p.label)}" title="${esc(p.label)}">`; };
+  const blue = (path, v, w = 4, type = "number") => type === "time" ? `<input class="sc-n" data-p="${path}" type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" style="width:7ch" value="${esc(v)}">`
+    : `<input class="sc-n" data-p="${path}" type="number" min="0" style="width:${w + 2}ch" value="${esc(v)}">`;
+  if (c.src === "dop"){
+    const row = c.week[c.day] || [], o = c.cyc === "b" ? 3 : 0, Q = impDop(c, 0), D = Q.D, mid = (a, b) => ((a + b)/2).toFixed(1);
+    return `<div class="sim-scn"><h3>Scenario <small>from the DOP sheet · change the blue numbers</small></h3>
+      <p><select class="sc-n sc-s" data-sel="day">${DAYS.map((d, i) => `<option value="${i}"${i === c.day ? " selected" : ""}>${d}</option>`).join("")}</select>
+        <select class="sc-n sc-s" data-sel="cyc">${Object.entries(CYC).map(([k, v]) => `<option value="${k}"${k === c.cyc ? " selected" : ""}>${v}</option>`).join("")}</select>:
+        ${blue(`week.${c.day}.${o}`, row[o], 5)} pieces from ${blue(`week.${c.day}.${o + 1}`, row[o + 1], 0, "time")} to ${blue(`week.${c.day}.${o + 2}`, row[o + 2], 0, "time")}.
+        That is <b>${D.gcans}</b> G-cans (about ${c.canBoxesAvg || c.canBoxes} COY boxes each) and <b>${D.dox}</b> Dox cages on <b>${D.trucks}</b> trucks, ${n("gap")} min apart, ${n("cansPer", 1)} G-cans a truck.</p>
+      <p>${n("forks", 1)} forklift(s) unload each truck (about ${(+c.truckMin).toFixed(1)} min with one, from the DOP rates) and put each cage at its place by the belt. Agents start as soon as the first G-can is down.</p>
+      <p>${n("agents", 2)} operation agents work the floor: ${n("offN", 1)} offload (about ${mid(c.canMin, c.canMax)} min a G-can, ${mid(c.doxMin, c.doxMax)} min a Dox cage) and the rest cover empty bays, up to ${c.perCover} bays each.</p>
+      <p>The belt stops when ${n("stopAt", 2)} boxes wait at its end. The ${n("clearN", 1)} nearest agents take them to the drivers, then it starts again.</p></div>`;
+  }
+  return `<div class="sim-scn"><h3>Scenario <small>change the blue numbers</small></h3>
+    <p>${n("trucks", 1)} truck(s) arrive ${n("gap")} min apart, from ${n("winStart")}. Each brings ${n("cansPer", 1)} G-cans of ${n("canBoxes")} COY boxes and ${n("doxPer", 1)} Dox cage(s) of ${n("doxItems")} flyers.</p>
+    <p>${n("forks", 1)} forklift(s) unload a truck in about ${n("truckMin", 2)} min and put each cage at its place by the belt. Agents start as soon as the first G-can is down.</p>
+    <p>${n("agents", 2)} operation agents work the floor: ${n("offN", 1)} offload (one G-can takes ${n("canMin", 2)}–${n("canMax", 2)} min, up to ${n("cansPerAgent", 2)} cages each) and the rest cover empty bays, up to ${n("perCover", 1)} bays each.</p>
+    <p>The belt stops when ${n("stopAt", 2)} boxes wait at its end. The ${n("clearN", 1)} nearest agents take them to the drivers, then it starts again.</p></div>`;
+}
+function impBindScenario(root){
+  const done = () => { renderSimPanel(); impTableRefresh(true); };
+  root.querySelectorAll(".sc-n[data-k]").forEach(x => x.addEventListener("change", () => { impSetParam(x.dataset.k, x.value); done(); }));
+  root.querySelectorAll(".sc-n[data-p]").forEach(x => x.addEventListener("change", () => { impSetPath(x.dataset.p, x.value); done(); }));
+  root.querySelectorAll(".sc-n[data-sel]").forEach(x => x.addEventListener("change", () => { const c = sim.cfgs.import; if (x.dataset.sel === "day") c.day = +x.value; else c.cyc = x.value; impAfterChange(["trucks"]); done(); }));
+}
+const DERIVED = ["winStart", "winEnd", "trucks", "doxPer", "canMin", "canMax", "doxMin", "doxMax", "truckMin", "perCover"];
+function impTableOpen(){
+  let D = $("#ptab"); if (!D){ D = document.createElement("div"); D.id = "ptab"; D.className = "ptab"; document.body.appendChild(D);
+    D.addEventListener("pointerdown", e => { if (e.target === D) impTableClose(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#ptab").hidden) impTableClose(); }); }
+  const title = (document.title || "").replace(/ Floor Planner$/, "");
+  D.innerHTML = `<div class="pt-win" role="dialog" aria-modal="true" aria-labelledby="pt-title">
+    <div class="pt-head"><h2 id="pt-title">Shift plan and staffing</h2><span class="pt-sub">${esc(title)} · inbound · DOP method</span><span class="spacer"></span>
+      <span class="pt-live" id="pt-live"></span>
+      <button class="btn primary" id="pt-play"></button><button class="btn outline" id="pt-restart" title="Start again from the first truck">Restart</button>
+      <label class="pt-speed">Speed <select id="pt-speed">${[1, 2, 5, 10, 20, 30].map(v => `<option value="${v}"${sim.cfgs.import.speed === v ? " selected" : ""}>${v}×</option>`).join("")}</select></label>
+      <button class="btn outline" id="pt-dock" title="Show the table under the plan, or full window"></button>
+      <button class="btn outline" id="pt-reset" title="Back to the standard values (starts again)">Standard values</button><button class="btn icon" id="pt-close" aria-label="Close" title="Close (Esc)">✕</button></div>
+    ${sim.cfg.example ? `<div class="pt-example">These are example numbers. Type in your site's own DOP figures; they are saved in this browser only.</div>` : ""}
+    <div class="pt-body">
+      <div class="pt-col"><div class="pt-tabs" role="tablist">${[["shift", "Shift and volume"], ["rates", "DOP work rates"], ["floor", "Floor and simulation"]].map(([k, l]) => `<button type="button" role="tab" data-t="${k}">${l}</button>`).join("")}</div>
+        <div id="pt-left"></div></div>
+      <div class="pt-col" id="pt-out"></div>
+    </div></div>`;
+  D.hidden = false; D.classList.toggle("dock", sim.ptDock !== false);
+  D.querySelectorAll(".pt-tabs button").forEach(b => b.onclick = () => { sim.ptTab = b.dataset.t; impTabRender(); });
+  $("#pt-close").onclick = impTableClose;
+  $("#pt-play").onclick = () => { if (tab !== "sim") setTab("sim"); sim.running ? simPause() : simPlay(); impPtButtons(); };
+  $("#pt-restart").onclick = () => { if (tab !== "sim") setTab("sim"); simPause(); simPrepare(); simPlay(); impPtButtons(); };
+  $("#pt-speed").onchange = e => { sim.cfgs.import.speed = +e.target.value; saveSimCfg(); const s = $("#sl-speed"); if (s){ s.value = sim.cfg.speed; $("#o-speed").textContent = sim.cfg.speed + "×"; } };
+  $("#pt-dock").onclick = () => { sim.ptDock = !D.classList.contains("dock"); D.classList.toggle("dock", sim.ptDock); impPtButtons(); };
+  $("#pt-reset").onclick = () => { const keep = sim.cfgs.import.speed, ex = sim.cfgs.import.example; Object.assign(sim.cfgs.import, JSON.parse(JSON.stringify(IMP_DEF)), {speed:keep, example:ex}); impSyncDop(sim.cfgs.import); saveSimCfg(); if (sim.active) simExit(); impTableOpen(); renderSimPanel(); };
+  impPtButtons(); impTabRender();
+}
+function impTabRender(){
+  const L = $("#pt-left"); if (!L) return; const t = sim.ptTab || "shift";
+  document.querySelectorAll(".pt-tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.t === t)));
+  L.innerHTML = t === "shift" ? impShiftHTML() : t === "rates" ? impRatesHTML() : impFloorHTML();
+  const after = () => { impTabRender(); impTableRefresh(); renderSimPanel(); };
+  L.querySelectorAll("input[data-p]").forEach(x => x.addEventListener("change", () => { impSetPath(x.dataset.p, x.value); after(); }));
+  L.querySelectorAll("input[data-k]").forEach(x => x.addEventListener("change", () => { impSetParam(x.dataset.k, x.value); after(); }));
+  L.querySelectorAll("button[data-reset]").forEach(x => x.onclick = () => { delete sim.cfgs.import.vol[x.dataset.reset]; impAfterChange(["trucks"]); after(); });
+  L.querySelectorAll("input[name=pt-src]").forEach(x => x.onchange = () => { sim.cfgs.import.src = x.value; impAfterChange(["trucks"]); after(); });
+  L.querySelectorAll("input[name=pt-shift]").forEach(x => x.onchange = () => { const c = sim.cfgs.import; c.day = +x.dataset.d; c.cyc = x.dataset.c; impAfterChange(["trucks"]); after(); });
+  impTableRefresh();
+}
+const ptNum = (path, v, step = 1, cls = "") => `<input class="pt-n ${cls}" data-p="${path}" type="number" min="0" step="${step}" value="${v}">`;
+const ptTime = (path, v) => `<input class="pt-n pt-tm" data-p="${path}" type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" pattern="\d{1,2}:\d{2}" value="${esc(v || "")}">`;
+function impSrcHTML(){ const c = sim.cfg;
+  return `<div class="pt-src"><label><input type="radio" name="pt-src" value="dop"${c.src === "dop" ? " checked" : ""}> Freight, times and staffing from the <b>DOP sheet</b></label>
+    <label><input type="radio" name="pt-src" value="manual"${c.src !== "dop" ? " checked" : ""}> My own numbers (Floor and simulation tab)</label></div>`; }
+function impShiftHTML(){
+  const c = sim.cfg, S = sim.S || simSetupPreview(), Q = impDop(c, S.vans.filter(v => v.away).length), D = Q.D, sel = (i, k) => i === c.day && k === c.cyc;
+  const wk = c.week.map((r, i) => `<tr class="${i === c.day ? "pt-selrow" : ""}"><td>${DAYS[i]}</td>
+      <td class="${sel(i, "a") ? "pt-selc" : ""}"><input type="radio" name="pt-shift" data-d="${i}" data-c="a"${sel(i, "a") ? " checked" : ""} aria-label="Simulate ${DAYS[i]} A-cycle"> ${ptNum(`week.${i}.0`, r[0])}</td><td>${ptTime(`week.${i}.1`, r[1])}</td><td>${ptTime(`week.${i}.2`, r[2])}</td>
+      <td class="${sel(i, "b") ? "pt-selc" : ""}"><input type="radio" name="pt-shift" data-d="${i}" data-c="b"${sel(i, "b") ? " checked" : ""} aria-label="Simulate ${DAYS[i]} B-cycle"> ${ptNum(`week.${i}.3`, r[3])}</td><td>${ptTime(`week.${i}.4`, r[4])}</td><td>${ptTime(`week.${i}.5`, r[5])}</td></tr>`).join("");
+  const row = (label, input, unit, note) => `<tr><td>${label}${note ? `<div class="pt-note">${note}</div>` : ""}</td><td>${input}</td><td class="pt-unit">${unit}</td></tr>`;
+  const mixSum = ["coy", "fly", "sncy", "lncy", "pal"].reduce((t, k) => t + (+c.mix[k] || 0), 0);
+  return `${impSrcHTML()}
+    <h4>Inbound volume and sort windows <small>tick the shift to simulate</small></h4>
+    <table class="pt pt-week"><thead><tr><th>Day</th><th>A-cycle pieces</th><th>Sort from</th><th>to</th><th>B-cycle pieces</th><th>Sort from</th><th>to</th></tr></thead><tbody>${wk}</tbody></table>
+    <h4>Volume mix <small>share of the pieces · total ${mixSum.toFixed(1)}%${Math.abs(mixSum - 100) > .05 ? ` <span class="pt-bad">(should be 100%)</span>` : ""}</small></h4>
+    <table class="pt pt-in"><tbody>
+      ${row("COY (conveyable boxes)", ptNum("mix.coy", c.mix.coy, .01), "%", `= ${fmtN(D.coy)} boxes, on the belt`)}
+      ${row("Flyers (Dox)", ptNum("mix.fly", c.mix.fly, .01), "%", `= ${fmtN(D.flyers)} flyers, in Dox cages`)}
+      ${row("S-NCY", ptNum("mix.sncy", c.mix.sncy, .01), "%", `= ${fmtN(D.sncy)} pieces, handled by forklift`)}
+      ${row("L-NCY", ptNum("mix.lncy", c.mix.lncy, .01), "%", `= ${fmtN(D.lncy)} pieces, handled by forklift`)}
+      ${row("Pallets", ptNum("mix.pal", c.mix.pal, .01), "%", `= ${fmtN(D.pal)} pallets, handled by forklift`)}
+      <tr class="pt-grp"><td colspan="3">Packing and trucks</td></tr>
+      ${row("COY boxes in a G-can", ptNum("canBoxes", c.canBoxes), "pcs", `= ${D.gcans} G-cans`)}
+      ${row("Flyers in a Dox cage", ptNum("doxItems", c.doxItems), "pcs", `= ${D.dox} Dox cages`)}
+      ${row("G-cans a truck carries", ptNum("cansPer", c.cansPer), "", "")}
+      ${row("Dox cages a truck carries", ptNum("doxCap", c.doxCap), "", `= ${D.trucks} trucks`)}
+      ${row("Time between trucks", ptNum("gap", c.gap, 5), "min", "")}
+      ${row("S-NCY pieces in a cage", ptNum("sncyCage", c.sncyCage), "pcs", `= ${D.sncyCages} S-NCY cages`)}
+      ${row("Flyers in a bag", ptNum("flyBag", c.flyBag), "pcs", `= ${D.bags} bags`)}
+      ${row("Flyers to debag", ptNum("debag", c.debag, .1), "%", `= ${D.debag}`)}
+      ${row("Multi-piece share", ptNum("multi", c.multi, .01), "%", "")}
+      ${row("Pieces on a multi-piece pallet", ptNum("mpPal", c.mpPal), "pcs", `= ${D.mp} pallets`)}
+      ${row("Empty cages loaded back on trucks", ptNum("empties", c.empties), "cages", "")}
+      <tr class="pt-grp"><td colspan="3">Productivity</td></tr>
+      ${row("Efficiency", ptNum("eff", c.eff), "%", "Typical: 85%")}
+    </tbody></table>`;
+}
+function impRatesHTML(){
+  const c = sim.cfg, S = sim.S || simSetupPreview(), Q = impDop(c, S.vans.filter(v => v.away).length), f2 = v => (Math.round(v*100)/100).toFixed(2);
+  let body = "";
+  for (const a of DOP_ACTS){
+    const st = Q.steps.filter(s => s.act === a);
+    body += `<tr class="pt-grp"><td colspan="4">${a}</td><td class="num">${f2(st.reduce((t, s) => t + s.hrs, 0))}</td><td class="num">${f2(Q.acts[a])}</td></tr>`;
+    body += st.map(s => `<tr><td>${esc(s.name)}<div class="pt-note">${esc(DOP_DRIVERS[s.drv] || s.drv)}${s.id === "route" ? " · auto = bays without a driver; the DOP file plans all routes" : ""}</div></td>
+      <td class="num"><input class="pt-n${s.over ? " pt-over" : ""}" data-p="vol.${s.id}" type="number" min="0" step="1" value="${Math.round(s.v*100)/100}" title="${s.over ? `Typed in (auto: ${s.auto})` : "Worked out from the shift"}">${s.over ? `<button type="button" class="pt-rs" data-reset="${s.id}" title="Back to the worked-out volume (${s.auto})">↺</button>` : ""}</td>
+      <td class="num"><input class="pt-n" data-p="rates.${s.id}" type="number" min="0" step="0.01" value="${s.rate}"></td><td class="pt-unit">${s.id === "route" ? "routes/person" : "/h"}</td>
+      <td class="num">${f2(s.hrs)}</td><td class="num">${f2(s.staff)}</td></tr>`).join("");
+  }
+  const mid = (a, b) => ((a + b)/2).toFixed(1);
+  return `${impSrcHTML()}<h4>DOP work rates <small>${DAYS[c.day]} ${CYC[c.cyc]} · staff = volume ÷ rate ÷ (window ${f2(Q.W.h)} h × ${c.eff}%)</small></h4>
+    <table class="pt pt-rates"><thead><tr><th>Step</th><th class="num">Volume</th><th class="num">Standard rate</th><th></th><th class="num">Hours</th><th class="num">Staff</th></tr></thead><tbody>${body}
+    <tr class="pt-tot"><td colspan="4">Total theoretical staff · ${fmtN(Q.sortHrs)} sort hours · PPH ${fmtN(Q.pph)}</td><td></td><td class="num pt-rec">${f2(Q.total)}</td></tr></tbody></table>
+    <h4>What the simulation takes from these rates</h4>
+    <table class="pt pt-in"><tbody>
+      <tr><td>One agent offloads a G-can in<div class="pt-note">open + COY boxes + close + move the empty, ÷ efficiency</div></td><td class="num">${mid(c.canMin, c.canMax)}</td><td class="pt-unit">min</td></tr>
+      <tr><td>One agent offloads a Dox cage in<div class="pt-note">open + sort flyers + bags + close, ÷ efficiency</div></td><td class="num">${mid(c.doxMin, c.doxMax)}</td><td class="pt-unit">min</td></tr>
+      <tr><td>One forklift unloads a truck in<div class="pt-note">each cage: unload from truck + reposition</div></td><td class="num">${(+c.truckMin).toFixed(1)}</td><td class="pt-unit">min</td></tr>
+      <tr><td>Empty bays one agent covers</td><td class="num">${c.perCover}</td><td class="pt-unit">bays</td></tr>
+      <tr><td>Each cage varies by up to<div class="pt-note">so no two cages take exactly the same time</div></td><td>${ptNum("vary", c.vary)}</td><td class="pt-unit">± %</td></tr>
+    </tbody></table>${c.src !== "dop" ? `<p class="pt-note">The simulation is using your own numbers. Choose “DOP sheet” above to use these rates.</p>` : ""}`;
+}
+function impFloorHTML(){
+  const c = sim.cfg, dop = c.src === "dop";
+  const row = p => { if (p.k === "#") return `<tr class="pt-grp"><td colspan="3">${esc(p.label)}</td></tr>`;
+    const off = dop && DERIVED.includes(p.k), v = impParamVal(p.k);
+    return `<tr${off ? ` class="pt-off"` : ""}><td><label for="pt-${p.k}">${esc(p.label)}</label>${off ? `<div class="pt-note">from the DOP sheet</div>` : p.note ? `<div class="pt-note">${esc(p.note)}</div>` : ""}</td>
+      <td>${p.type === "time" ? `<input id="pt-${p.k}" data-k="${p.k}" type="time" value="${esc(v)}"${off ? " disabled" : ""}>` : `<input id="pt-${p.k}" data-k="${p.k}" type="number" inputmode="decimal" min="${p.min}" max="${p.max}" step="${p.step}" value="${typeof v === "number" ? Math.round(v*100)/100 : v}"${off ? " disabled" : ""}>`}</td><td class="pt-unit">${esc(p.unit || "")}</td></tr>`; };
+  const S = sim.S || simSetupPreview(), awayN = S.vans.filter(v => v.away).length;
+  return `${impSrcHTML()}<table class="pt pt-in"><tbody>${IMP_PARAMS.map(row).join("")}</tbody></table>
+    <p class="pt-note">Drivers away: ${awayN} of ${S.vans.length} bays. Set them with the bay buttons in the Simulate panel, or tap vans on the plan.</p>`;
+}
+function impTableRefresh(syncInputs){
+  const D = $("#ptab"); if (!D || D.hidden) return;
+  if (syncInputs && (sim.ptTab || "shift") === "floor") D.querySelectorAll("#pt-left input[data-k]").forEach(x => { if (document.activeElement !== x){ const v = impParamVal(x.dataset.k); x.value = typeof v === "number" ? Math.round(v*100)/100 : v; } });
+  const c = sim.cfg, S = sim.S || simSetupPreview(), P = impPlan(S), away = S.vans.filter(v => v.away).length, Q = c.src === "dop" ? impDop(c, away) : null, f2 = v => (Math.round(v*100)/100).toFixed(2);
+  const gap = (need, have) => need === have ? `<span class="pt-ok">✓</span>` : need > have ? `<span class="pt-bad">+${need - have}</span>` : `<span class="pt-more">−${have - need}</span>`;
+  let out = "";
+  if (Q){
+    const fk = Math.max(Q.D.trucks ? 1 : 0, Math.ceil(Q.forks - 1e-9)), ag = Math.ceil(Q.agents - 1e-9), offA = Math.ceil(Q.acts["Unload Cage"] + Q.acts["Flyer Sort"] - 1e-9);
+    out += `<h3>Staffing — DOP method <small>${DAYS[c.day]} ${CYC[c.cyc]} · ${fmtN(Q.D.vol)} pieces · ${hhmm(Q.W.start)}–${hhmm(Q.W.start + Q.W.raw*60)} (${f2(Q.W.h)} h × ${c.eff}%)</small></h3>
+      <table class="pt pt-res"><thead><tr><th>Activity</th><th class="num">Hours</th><th class="num">Theoretical</th><th class="num">Needed</th><th class="num">On plan</th><th></th></tr></thead><tbody>
+      ${DOP_ACTS.map(a => `<tr><td>${a}</td><td class="num">${f2(Q.steps.filter(s => s.act === a).reduce((t, s) => t + s.hrs, 0))}</td><td class="num">${f2(Q.acts[a])}</td><td class="num">${a === "IB Forklift Operator" ? fk : ""}</td><td class="num">${a === "IB Forklift Operator" ? P.haveFk : ""}</td><td>${a === "IB Forklift Operator" ? gap(fk, P.haveFk) : ""}</td></tr>`).join("")}
+      <tr class="pt-tot"><td>Operation agents (Unload Cage + Flyer Sort + COY Sort)</td><td></td><td class="num">${f2(Q.agents)}</td><td class="num pt-rec">${ag}</td><td class="num">${P.haveAg}</td><td>${gap(ag, P.haveAg)}</td></tr>
+      <tr class="pt-tot"><td>Forklift drivers (IB Forklift Operator)</td><td></td><td class="num">${f2(Q.forks)}</td><td class="num pt-rec">${fk}</td><td class="num">${P.haveFk}</td><td>${gap(fk, P.haveFk)}</td></tr></tbody></table>
+      <div class="pt-kpis">
+        <div><b>${fmtN(Q.D.vol)}</b><span>pieces: ${Q.D.gcans} G-cans, ${Q.D.dox} Dox cages, ${fmtN(Q.D.sncy + Q.D.nl)} NCY · ${Q.D.trucks} trucks</span></div>
+        <div><b>${f2(Q.total)}</b><span>theoretical staff · ${fmtN(Q.sortHrs)} sort hours</span></div>
+        <div><b>${fmtN(Q.pph)}</b><span>theoretical PPH${P.haveStaff ? ` · ${fmtN(Q.D.vol/(P.haveStaff*Q.W.h || 1))} with the plan's ${P.haveStaff}` : ""}</span></div>
+        <div><b>${f2(Q.total*Q.W.raw/7.6)}</b><span>FTE for this shift (38 h week = 7.6 h a day)</span></div>
+        <div><b>${fmtN(Q.total ? Q.D.vol/(Q.total*Q.W.raw/7.6) : 0)}</b><span>MDF, movements a day per FTE</span></div>
+        <div><b>${ag + fk}</b><span>people needed (${ag} agents, ${fk} forklift)</span></div>
+      </div>
+      <div class="sim-bayq"><button class="btn primary" id="pt-apply-dop">Apply DOP staffing to the plan</button></div>
+      <p class="pt-note">Puts ${ag} operation agent${ag === 1 ? "" : "s"} (${offA} offloading) and ${fk} forklift${fk === 1 ? "" : "s"} on the plan.${sim.running ? " The simulation carries on with them." : " Then press Start to check it works inside the sort window."}</p>`;
+  }
+  out += `<h3>${Q ? "Floor rules check" : "Staffing needed"} <small>${Q ? "your standards: cages per agent, bays per agent, forklift time a truck" : `workload ÷ standard ÷ (window ${f2(P.W.h)} h × efficiency ${c.eff}%)`}</small></h3>
+    <table class="pt pt-res"><thead><tr><th>Zone</th><th>Activity</th><th>Workload</th><th>Standard</th><th class="num">Theo.</th><th class="num">Needed</th><th class="num">On plan</th><th></th></tr></thead><tbody>
+    ${P.rows.map(r => `<tr><td>${esc(r.zone)}</td><td>${esc(r.act)}</td><td>${esc(r.work)}</td><td class="pt-note">${esc(r.std)}</td><td class="num">${f2(r.theo)}</td><td class="num pt-rec">${r.rec}</td><td class="num">${r.have}</td><td>${gap(r.rec, r.have)}</td></tr>`).join("")}
+    <tr class="pt-tot"><td colspan="5">Operation agents</td><td class="num pt-rec">${P.agentsRec}</td><td class="num">${P.haveAg}</td><td>${gap(P.agentsRec, P.haveAg)}</td></tr>
+    <tr class="pt-tot"><td colspan="5">Forklift drivers</td><td class="num pt-rec">${P.fkRec}</td><td class="num">${P.haveFk}</td><td>${gap(P.fkRec, P.haveFk)}</td></tr></tbody></table>
+    ${Q ? "" : `<div class="pt-kpis">
+      <div><b>${fmtN(P.total)}</b><span>pieces: ${P.cans} G-cans + ${P.dox} Dox cages</span></div>
+      <div><b>${hhmm(P.W.start)}–${hhmm(P.W.start + P.W.raw*60)}</b><span>sort window · ${f2(P.W.h)} h to plan</span></div>
+      <div><b>${fmtN(P.staffHrs)}</b><span>staff hours (${P.staff} people)</span></div>
+      <div><b>${fmtN(P.pph)}</b><span>PPH, pieces per staff hour</span></div>
+      <div><b>${f2(P.fte)}</b><span>FTE for this shift (38 h week = 7.6 h a day)</span></div>
+      <div><b>${fmtN(P.mdf)}</b><span>MDF, movements a day per FTE</span></div></div>`}
+    <div class="sim-bayq"><button class="btn ${Q ? "outline" : "primary"}" id="pt-apply2">Apply floor-rule staffing to the plan</button></div>`;
+  out += impCheckHTML(S, P);
+  $("#pt-out").innerHTML = out;
+  $("#pt-apply2").onclick = () => impApplyPlan("rules");
+  if ($("#pt-apply-dop")) $("#pt-apply-dop").onclick = () => impApplyPlan("dop");
 }
 
 const simSetup = () => sim.mode === "import" ? impSetup() : expSetup();
@@ -2226,27 +2823,11 @@ const SIM_SLIDERS = {
     ["cap",     "G-can capacity",       50, 400, 10, v => v + " boxes",             false],
   ],
   import: [
-    ["speed",    "Simulation speed",                    1,  30, 1,  v => v + "×",                  true],
-    ["#", "Trucks and freight"],
-    ["trucks",   "Trucks this shift",                   1,   4, 1,  v => v,                        false],
-    ["gap",      "Time between trucks",                 5,  90, 5,  v => v + " min",               false],
-    ["cansPer",  "G-cans on each truck",                1,   4, 1,  v => v,                        false],
-    ["doxPer",   "Dox cages on each truck",             0,   2, 1,  v => v,                        false],
-    ["canBoxes", "Boxes in each G-can",                20, 300, 10, v => v,                        false],
-    ["doxItems", "Items in each dox cage",             10, 200, 10, v => v,                        false],
-    ["#", "People"],
-    ["offN",     "Agents offloading the cages",         1,   6, 1,  v => v,                        false],
-    ["perCover", "Empty bays one agent covers",         1,   6, 1,  v => v,                        true],
-    ["agTime",   "Agent time per box",                  2,  15, 1,  v => v + " s",                 true],
-    ["drvTime",  "Driver time per box (sort and load)", 3,  30, 1,  v => v + " s",                 true],
-    ["miss",     "Boxes nobody notices going past",     0,  20, 1,  v => v + "%",                  true],
-    ["back",     "Away drivers come back after",        0, 240, 10, v => +v ? v + " min" : "not this shift", true],
-    ["#", "Belt"],
-    ["belt",     "Belt speed",                         .2, 1.5, .1, v => (+v).toFixed(1) + " m/s", true],
+    ["speed",    "Simulation speed (playback)",                    1,  30, 1,  v => v + "×",                  true],
   ]};
 const SIM_HINT = {
   export: "The animation follows your layout: each driver unloads the nearest van, boxes ride the belt to the right end, and each operation agent stacks them into the nearest G-can with room. Move people, vans or G-cans, then Reset to compare layouts.",
-  import: "The truck backs into the truck bay and forklifts take its cages out one by one, rear first, to their places beside the belt. Each colour is one bay. Agents take the mixed boxes out of the cages and the belt carries them left. A driver lifts off only the boxes for their own bay, sorts them on the mat and loads the van; everyone else’s boxes ride on. When a driver is away, an agent puts that bay’s boxes on the mat beside the van. Green tags are offloading, purple tags look after empty bays, grey tags help. Zoom in to read the bay number on each box. Move people, vans or G-cans, then Reset to compare layouts."};
+  import: "Open the Planning table to change every setting and see the staff it needs (DOP method). The truck backs into the truck bay and forklifts take its cages out one by one, rear first, to their places beside the belt. Each colour is one bay. Agents take the mixed boxes out of the cages and the belt carries them left. A driver lifts off only the boxes for their own bay, sorts them on the mat and loads the van; everyone else’s boxes ride on. When a driver is away, an agent puts that bay’s boxes on the mat beside the van. Green tags are offloading, purple tags look after empty bays, grey tags help. When too many boxes reach the end of the belt it stops, and the nearest agents take them to the drivers. Zoom in to read the bay number on each box. Move people, vans or G-cans, then Reset to compare layouts."};
 function simZoom(){ // the belt and the vans beside it fill the screen
   const S = sim.S || simSetupPreview(), cw = stage.clientWidth || 800, ch = stage.clientHeight || 600; let x0 = BELT.x - 2, x1 = BELT.x + BELT.w + 2, y0 = BELT.y - 4, y1 = BELT.y + BELT.h + 4;
   S.vans.forEach(v => { y0 = Math.min(y0, v.c.b.y - 1); y1 = Math.max(y1, v.c.b.y + v.c.b.h + 1); });
@@ -2260,18 +2841,20 @@ function renderSimPanel(){
       <button class="btn primary" id="sim-play"></button>
       <button class="btn outline" id="sim-reset" title="Back to the start">Reset</button>
       <button class="btn outline" id="sim-exit" title="Stop and go back to editing">Exit</button>
-      <div class="sim-clock"><small>Shift time</small><span id="sim-clock">0:00</span></div>
+      <div class="sim-clock"><small>Shift time</small><span id="sim-clock">0:00</span><small id="sim-tod"></small></div>
     </div>
     <div class="sim-bayq"><button class="btn outline" id="sim-zoom">Zoom to the belt</button><button class="btn outline" id="sim-fit">Whole floor</button></div>
+    ${imp ? impScenarioHTML(sim.S || simSetupPreview()) : ""}
     <div class="sim-status" id="sim-status"></div>
-    <div class="sim-tiles" id="sim-tiles"></div>
     <div class="sim-est" id="sim-est"></div>
+    <div class="sim-tiles" id="sim-tiles"></div>
     ${imp ? impBaysHTML(sim.S || simSetupPreview()) : ""}
     ${sliders.map(([k, label, mn, mx, st, f, live]) => k === "#" ? `<h3 class="sim-sh">${label}</h3>` : `<div class="sim-sl"><label for="sl-${k}">${label}</label><output id="o-${k}">${f(sim.cfg[k])}</output>
       <input type="range" id="sl-${k}" min="${mn}" max="${mx}" step="${st}" value="${sim.cfg[k]}">${live ? "" : `<small>Applies when you press Reset</small>`}</div>`).join("")}
     <p class="hint">${SIM_HINT[sim.mode]}</p>`;
   P.querySelectorAll(".sim-mode button").forEach(x => x.onclick = () => setSimMode(x.dataset.m));
   P.querySelectorAll(".sim-bay").forEach(x => x.onclick = () => impToggle(+x.dataset.k));
+  if (imp) impBindScenario(P); sim.lastEst = null;
   P.querySelectorAll(".sim-bayq button").forEach(x => x.onclick = () => { const S = sim.S || simSetupPreview(), was = new Set(sim.away); impDefaultAway(S, +x.dataset.n);
     if (sim.S){ const now = new Set(sim.away); sim.away = was; S.vans.forEach(v => impSetAway(S, v, now.has(v.it.id))); impDraw(S); } updateSimUI(); });
   $("#sim-play").onclick = () => sim.running ? simPause() : simPlay();
@@ -2288,13 +2871,17 @@ function renderSimPanel(){
 function updateSimUI(){
   const btn = $("#t-sim"); btn.classList.toggle("on", sim.running); btn.textContent = sim.running ? "❚❚ Pause" : (sim.active ? "▶ Resume" : "▶ Simulate");
   const P = $("#pane-sim"); if (!P || P.hidden || !$("#sim-play")) return;
+  if (sim.mode === "import") impPtButtons();
   $("#sim-play").textContent = sim.running ? "Pause" : (sim.active && sim.t > 0 && !(sim.S && sim.S.done) ? "Resume" : "Start");
   $("#sim-reset").disabled = !sim.active; $("#sim-exit").disabled = !sim.active;
   $("#sim-clock").textContent = fmtClock(sim.t);
   const S = sim.S || simSetupPreview();
   if (sim.mode === "import"){
     const u = impUI(S), st = $("#sim-status"); st.className = "sim-status " + u.cls; st.innerHTML = u.msg;
-    $("#sim-tiles").innerHTML = u.tiles.map(([v, l]) => `<div class="sim-tile"><b>${v}</b><span>${l}</span></div>`).join(""); $("#sim-est").innerHTML = u.est;
+    $("#sim-tiles").innerHTML = u.tiles.map(([v, l]) => `<div class="sim-tile"><b>${v}</b><span>${l}</span></div>`).join(""); if (sim.lastEst !== u.est){ sim.lastEst = u.est; $("#sim-est").innerHTML = u.est; } // only when it changes, so its buttons stay clickable
+    $("#sim-tod").textContent = hhmm(impWindow(sim.cfg).start + sim.t/60);
+    if ($("#pt-open")){ $("#pt-open").onclick = impTableOpen; $("#pt-apply").onclick = impApplyPlan; }
+    if (sim.active && $("#ptab") && !$("#ptab").hidden && (!sim.running || performance.now() - (sim.ptUi || 0) > 1000)){ sim.ptUi = performance.now(); impTableRefresh(); }
     P.querySelectorAll(".sim-bay").forEach(x => { const v = S.vans[+x.dataset.k]; if (!v) return; const away = !v.drivers || sim.away.has(v.it.id);
       x.classList.toggle("away", away); x.disabled = !v.drivers; x.setAttribute("aria-pressed", String(!away)); x.title = `${v.it.label || "Van"} — ${v.drivers ? (away ? "driver away" : "driver here") : "no driver on the plan"}`; });
     return;
