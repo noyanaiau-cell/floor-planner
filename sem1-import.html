@@ -1407,7 +1407,8 @@ async function resolveSavedBy(){
   if (userApi && savedMeta?.savedBy){ try { const p = await userApi.profiles([savedMeta.savedBy]); const n = p[savedMeta.savedBy]?.name; savedByName = n ? (p[savedMeta.savedBy].isMe ? "you" : n) : ""; } catch(_){} }
 }
 
-const VKEY = "mel-import-offline-versions", SKEY = "mel-import-offline-saved";
+const START_V = 1, START_ID = ""; // SEM1 keeps its traced layout: no starting-layout switch
+const VKEY = "mel-import-offline-versions", SKEY = "mel-import-offline-saved", BKEY = "mel-offline-base";
 function storeVersions(){ try { localStorage.setItem(VKEY, JSON.stringify(versions.slice(0, 40))); } catch(_){ toastBanner("This computer's browser storage is full. Delete a few old entries in History."); } }
 async function save(opts={}){
   const payload = {items: clone(items), v: LAYOUT_V, savedAt: new Date().toISOString(), count: items.length};
@@ -1426,15 +1427,26 @@ async function save(opts={}){
 
 async function initRuntime(){
   mode = "local"; canSave = true;
-  const draft = loadLocalDraft();
+  let draft = loadLocalDraft();
   try { versions = (JSON.parse(localStorage.getItem(VKEY) || "[]") || []).filter(v => v && Array.isArray(v.items)); } catch(_){ versions = []; }
   let saved = null; try { saved = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch(_){}
+  let base = null; try { base = localStorage.getItem(BKEY); if (START_ID) localStorage.setItem(BKEY, START_ID); } catch(_){}
+  let moved = false;
+  if (START_ID && base !== START_ID){ // a new starting layout came with this copy: switch to it once, keeping what this browser had in History
+    const start = JSON.stringify(migrate(baseline(), START_V)), keep = [];
+    for (const [p, name] of [[saved, "Your layout before the update"], [draft, "Your unsaved changes before the update"]]){
+      const its = p && fromPayload(p); if (!its || !its.length) continue; const js = JSON.stringify(its);
+      if (js === start || keep.some(k => k.js === js)) continue;
+      keep.push({js}); versions.unshift({items:its, v:LAYOUT_V, savedAt:new Date().toISOString(), count:its.length, kind:"proposal", name}); }
+    if (keep.length){ storeVersions(); moved = true; }
+    saved = null; draft = null; try { localStorage.removeItem(SKEY); localStorage.removeItem(LS_KEY); } catch(_){} }
   const sv = saved && fromPayload(saved);
   if (sv && sv.length){ items = sv; savedJSON = JSON.stringify(items); savedMeta = {savedAt: saved.savedAt}; }
-  else { items = migrate(baseline()); savedJSON = JSON.stringify(items); savedMeta = null; }
+  else { items = migrate(baseline(), START_V); savedJSON = JSON.stringify(items); savedMeta = null; }
   resetHistory();
   const d = draft && fromPayload(draft);
-  if (d && JSON.stringify(d) !== savedJSON){ items = d; hist.push(JSON.stringify(items)); hIdx = hist.length-1; toastBanner("Restored your unsaved changes from last time. Press <b>Save layout</b> to keep them, or Undo to discard.", "info"); }
+  if (moved) toastBanner("This copy comes with the <b>updated SEM2 layout</b>. Your previous layout is kept in the <b>History</b> tab, so you can open it again.", "info");
+  else if (d && JSON.stringify(d) !== savedJSON){ items = d; hist.push(JSON.stringify(items)); hIdx = hist.length-1; toastBanner("Restored your unsaved changes from last time. Press <b>Save layout</b> to keep them, or Undo to discard.", "info"); }
   else { let seen = null; try { seen = localStorage.getItem("mel-import-offline-welcome"); localStorage.setItem("mel-import-offline-welcome", "1"); } catch(_){}
     if (!seen) toastBanner("Welcome to the import (inbound) planner. Press <b>Simulate</b> to watch the G-cans being sorted to the drivers, or drag items to rearrange the floor. <b>Save layout</b> keeps your changes on this computer. To share a layout with others, use <b>More → Save layout file to share</b> (or download the plan image).", "info"); }
   renderItems(); renderSide();
@@ -1791,15 +1803,16 @@ function impSetup(){
     S.cans.push(...slots); S.trucks.push(tr);
   }
   S.total = S.cans.reduce((n, g) => n + g.q.length, 0);
-  // permanent places beside the belt: G-cans and dox cages already standing there on the plan, plus clear spots near the belt's right end
+  // permanent places beside the belt: the G-cans and Dox cages drawn there on the plan, exactly where they stand (move one and press Start: that is its new place).
+  // Only if none of a kind is drawn by the belt does the simulation find clear spots for that kind near the belt's right end.
   S.places = []; S.hidden = new Set();
   const nearBelt = b => Math.hypot(Math.max(0, b.x - R, BELT.x - (b.x + b.w)), Math.max(0, BELT.y - (b.y + b.h), b.y - (BELT.y + BELT.h))) <= 6;
   for (const it of items){ if (it.type !== "gcan" && it.type !== "doxcage") continue; const b = aabb(it);
-    if (!nearBelt(b) || (it.type === "gcan" && b.x + b.w <= S.maxSpot + 1)) continue;
+    if (!nearBelt(b)) continue;
     S.places.push({kind: it.type === "gcan" ? "gcan" : "dox", x:b.x + b.w/2, y:b.y + b.h/2, w:b.w, h:b.h, north: b.y + b.h/2 < midY, it, label:it.label || "", cage:null, res:null}); S.hidden.add(it.id); }
   S.dock = impDock(S); if (S.dock) S.hidden.add(S.dock.it.id);
-  impStands(S, "gcan", c.cansPer - S.places.filter(p => p.kind === "gcan").length);
-  impStands(S, "dox", c.doxPer - S.places.filter(p => p.kind === "dox").length);
+  if (!S.places.some(p => p.kind === "gcan")) impStands(S, "gcan", c.cansPer);
+  if (!S.places.some(p => p.kind === "dox")) impStands(S, "dox", c.doxPer);
   // forklifts: the ones on the plan nearest the truck bay, or two parked behind the truck
   if (S.dock){ const D = S.dock, rd = {x:-D.cab.x, y:-D.cab.y}, pp = {x:-D.cab.y, y:D.cab.x}, fl = T.forklift || {w:4.4, h:1.7};
     const plan = items.filter(i => i.type === "forklift").map(it => ({it, c:ctr(it)})).sort((a, b) => Math.hypot(a.c.x - D.rear.x, a.c.y - D.rear.y) - Math.hypot(b.c.x - D.rear.x, b.c.y - D.rear.y)).slice(0, 6);
@@ -1811,10 +1824,15 @@ function impSetup(){
   S.noTruck = !S.dock;
   const obst = () => items.filter(i => T[i.type] && T[i.type].solid && !T[i.type].beltOk && !["driver","agent","staff","forklift"].includes(i.type) && !S.hidden.has(i.id)).map(aabb);
   const placeR = () => S.places.map(p => ({x:p.x - p.w/2, y:p.y - p.h/2, w:p.w, h:p.h}));
+  // zones drawn on the plan: "Empty …" is where the forklifts take the empty cages, "Extra …" is where full cages wait while the places at the belt are taken
+  const zoneOf = re => items.filter(i => i.type === "zone" && re.test(i.label || ""));
+  S.emptyZone = zoneOf(/empt/i)[0] || null; S.bufZones = zoneOf(/extra|spare|buffer|waiting|overflow|full/i).filter(z => !/empt/i.test(z.label));
+  const zoneR = () => [S.emptyZone, ...S.bufZones].filter(Boolean).map(aabb); // forklifts drive round these, and only go in to lift or put down a cage
   let nav = null, navF = null, navT = null; // built the first time someone needs a route
   S.nav = () => nav || (nav = makeNav([BELT, ...obst(), ...placeR(), ...(S.dock ? [aabb(S.dock.it)] : [])], .15));
-  S.navF = () => navF || (navF = makeNav([BELT, ...obst(), ...(S.dock ? [impTruckBox(S.dock)] : [])], 1.3)); // forklifts drive round the truck bay, never through it
+  S.navF = () => navF || (navF = makeNav([BELT, ...obst(), ...zoneR(), ...(S.dock ? [impTruckBox(S.dock)] : [])], 1.3)); // forklifts drive round the truck bay, never through it
   S.navT = () => navT || (navT = makeNav([BELT, ...obst(), ...placeR()], 1.7));
+  S.buf = []; if (S.dock) S.bufZones.forEach(z => impBufSlots(S, z)); // where the extra full cages wait
   S.forks.forEach((F, i) => forkSpread(S, F, S.forks.slice(0, i))); // 2 m safety distance, parked too
   if (S.noTruck) impNoTruck(S, 0); // nothing to unload: the cages start at their places
   // operation agents: the first ones offload, then one for each group of empty bays, the rest help
@@ -1839,8 +1857,9 @@ function impSetup(){
   S.drivers.forEach(d => { if (!d.van) return; d.dot = svgG(`<ellipse rx=".62" ry=".24" style="fill:${destFill(d.van.k)}"/>`); d.dot.setAttribute("class", "sim-dot"); S.low.appendChild(d.dot); });
   S.agents.forEach(a => { a.cartEl = svgG(`<rect class="sim-cart" x="-.62" y="-.45" width="1.24" height=".95" rx=".12"/>`); S.top.appendChild(a.cartEl); a.tag = svgG(`<rect y="-.33" height=".66" rx=".33"/><text y="0"></text>`); a.tag.setAttribute("class", "sim-role"); S.top.appendChild(a.tag); a.tagR = a.tag.querySelector("rect"); a.tagT = a.tag.querySelector("text"); });
   S.places.forEach(p => { p.el = svgG(`<rect class="sim-place" x="${r2(p.x - p.w/2)}" y="${r2(p.y - p.h/2)}" width="${r2(p.w)}" height="${r2(p.h)}" rx=".12"/><text class="sim-place-t" x="${r2(p.x)}" y="${r2(p.y)}">${esc(p.label || (p.kind === "dox" ? "DOX PLACE" : "G-CAN PLACE"))}</text>`); S.low.appendChild(p.el); });
+  S.buf.forEach(p => S.low.appendChild(svgG(`<rect class="sim-place" x="${r2(p.x - p.w/2)}" y="${r2(p.y - p.h/2)}" width="${r2(p.w)}" height="${r2(p.h)}" rx=".12"/>`)));
   if (S.dock){ const D = S.dock;
-    S.low.appendChild(svgG(`<g transform="translate(${r2(D.x)} ${r2(D.y)}) rotate(${r2(D.ang*180/Math.PI + 90)})"><rect class="sim-place tk" x="${r2(-D.W/2)}" y="${r2(-D.L/2)}" width="${r2(D.W)}" height="${r2(D.L)}" rx=".2"/><text class="sim-place-t" transform="rotate(-90)">TRUCK BAY</text></g>`));
+    S.low.appendChild(svgG(`<g transform="translate(${r2(D.x)} ${r2(D.y)}) rotate(${r2(D.ang*180/Math.PI + 90)})"><rect class="sim-place tk" x="${r2(-D.W/2)}" y="${r2(-D.L/2)}" width="${r2(D.W)}" height="${r2(D.L)}" rx=".2"/><text class="sim-place-t" transform="rotate(${Math.cos(D.ang) < -1e-6 ? 90 : -90})">TRUCK BAY</text></g>`));
     S.trucks.forEach(t => impTruckEl(S, t));
     S.tdrv = svgG(`<g class="sim-tdrv">${person({w:1.1, h:1.45}, "driver", "")}</g><g class="sim-role tdrv" transform="translate(${r2(.55 + D.side.x*1.9)} ${r2(.72 + D.side.y*1.35)})"><rect x="-1.6" y="-.33" width="3.2" height=".66" rx=".33"/><text y="0">TRUCK DRIVER</text></g>`);
     S.tdrv.style.display = "none"; S.top.appendChild(S.tdrv); }
@@ -1918,6 +1937,16 @@ function impStands(S, kind, n){ // clear spots beside the belt's right end (upst
     S.places.push(found);
   }
 }
+function impBufSlots(S, z){ // slots in an "Extra" zone where full cages wait, side by side along it, each lifted square from the zone's open long side
+  const kind = /dox/i.test(z.label) ? "dox" : "gcan", t = T[kind === "dox" ? "doxcage" : "gcan"], Z = aabb(z), tall = Z.h > Z.w;
+  const along = tall ? Z.h : Z.w, across = tall ? Z.w : Z.h, n = Math.max(1, Math.floor((along + .5)/(t.w + .5))), m = Math.max(0, (along - n*t.w)/(n + 1));
+  const inset = across <= t.h + 2.4 ? across/2 : t.h/2 + .3, reach = (T.forklift ? T.forklift.w : 4.4)/2 + t.h/2 - 1.1, N = S.navF();
+  const slotsFor = d => Array.from({length:n}, (_, k) => { const u = m + t.w/2 + k*(t.w + m);
+    return tall ? {x: d.x < 0 ? Z.x + inset : Z.x + Z.w - inset, y:Z.y + u} : {x:Z.x + u, y: d.y > 0 ? Z.y + Z.h - inset : Z.y + inset}; });
+  const open = (c, d) => N.free(c.x + d.x*(reach + 3), c.y + d.y*(reach + 3)); // a forklift can line up there
+  const dir = (tall ? [{x:-1, y:0}, {x:1, y:0}] : [{x:0, y:1}, {x:0, y:-1}]).map(d => ({d, k:slotsFor(d).filter(c => open(c, d)).length})).sort((a, b) => b.k - a.k)[0].d;
+  slotsFor(dir).forEach(c => { if (open(c, dir)) S.buf.push({kind, x:c.x, y:c.y, w: tall ? t.h : t.w, h: tall ? t.w : t.h, ang: tall ? Math.PI/2 : 0, dir, buf:true, zone:z, label:"", cage:null, res:null}); });
+}
 function impTruckRoute(S){ // from the truck bay out through the door (trucks back in along it and drive out forwards)
   const D = S.dock, p1 = {x:D.x + D.cab.x*(D.L/2 + 3), y:D.y + D.cab.y*(D.L/2 + 3)};
   if (!D.door) return [{x:D.x, y:D.y}, p1, {x:D.x + D.cab.x*(D.L + 22), y:D.y + D.cab.y*(D.L + 22)}];
@@ -1953,6 +1982,7 @@ const slotScale = (g, s, D) => Math.min(1, (D.W - .5)/g.h, (s.len - .3)/g.w); //
 function impStackSpot(S){ // a clear spot near the truck bay where empty cages wait for a truck to take them away
   if (S.stackAt !== undefined) return S.stackAt;
   const D = S.dock, w = T.gcan.w, h = T.gcan.h, rd = {x:-D.cab.x, y:-D.cab.y};
+  if (S.emptyZone){ const b = aabb(S.emptyZone); return S.stackAt = {x:b.x + b.w/2, y:b.y + b.h/2, w, h, zone:true}; } // the zone drawn for them on the plan
   const solid = items.filter(i => T[i.type] && T[i.type].solid && !["driver","agent","staff","forklift"].includes(i.type) && !S.hidden.has(i.id)).map(aabb);
   const avoid = [aabb(D.it), BELT, ...S.places.map(p => ({x:p.x - p.w/2, y:p.y - p.h/2, w:p.w, h:p.h}))];
   const paths = items.filter(i => i.type === "walkway" || i.type === "crossing").map(aabb), zones = DOORS.map(doorZone);
@@ -1977,17 +2007,24 @@ function impStackSpot(S){ // a clear spot near the truck bay where empty cages w
 }
 function impForkTask(S, F){
   const t = S.truck, open = t && t.state === "open", D = S.dock;
-  const fits = (p, g) => p.kind === g.kind || !S.places.some(x => x.kind === g.kind);
+  const fits = (p, g) => p.kind === g.kind || !S.places.some(x => x.kind === g.kind), free = p => !p.cage && !p.res;
   const sp = i => impSlot(t, i, D), clash = i => { const a = sp(i); return [...impBusy(t).keys()].some(j => { const b = sp(j); return Math.hypot(a.x - b.x, a.y - b.y) < FORK_SLOT; }); }; // room for two forklifts side by side, each with a cage, and 2 m between the cages
-  // 1. a full cage from the open side of the truck (the nearest one this forklift can reach) to its place at the belt
-  if (open){ let best = null, bd = Infinity;
-    t.slots.forEach((g, i) => { if (!g || g.state !== "truck" || clash(i)) return; const p = S.places.find(p => fits(p, g) && !p.cage && !p.res); if (!p) return;
+  const fromTruck = to => { let best = null, bd = Infinity; // the nearest full cage this forklift can reach on the open side of the truck that has somewhere to go
+    t.slots.forEach((g, i) => { if (!g || g.state !== "truck" || clash(i)) return; const p = to(g); if (!p) return;
       const a = sp(i), d = Math.hypot(a.x - F.pos.x, a.y - F.pos.y); if (d < bd){ bd = d; best = {kind:"unload", truck:t, cage:g, slot:i, place:p}; } });
-    if (best) return best; }
-  // 2. an empty cage leaves its place while more cages of that kind are still to come
-  const e = S.places.find(p => p.cage && p.cage.state === "ready" && !p.cage.q.length && !p.cage.users && !p.res && S.cans.some(x => (x.state === "truck" || x.state === "booked") && fits(p, x)));
+    return best; };
+  const waiting = p => S.buf.filter(b => b.cage && !b.res && b.cage.state === "held" && fits(p, b.cage)); // full cages in the extra zone that could go to place p
+  // 1. a free place at the belt gets the full cage that has waited longest in the extra zone (those came first)
+  for (const p of S.places){ if (!free(p)) continue; const best = waiting(p).sort((a, b) => a.cage.heldAt - b.cage.heldAt)[0];
+    if (best) return {kind:"refill", cage:best.cage, from:best, place:p}; }
+  // 2. otherwise a full cage from the truck straight to its place at the belt
+  if (open){ const u = fromTruck(g => S.places.find(p => fits(p, g) && free(p) && !waiting(p).length)); if (u) return u; }
+  // 3. an empty cage leaves its place while more cages of that kind are still to come (on a truck or waiting in the extra zone)
+  const e = S.places.find(p => p.cage && p.cage.state === "ready" && !p.cage.q.length && !p.cage.users && !p.res && S.cans.some(x => (x.state === "truck" || x.state === "booked" || x.state === "held") && fits(p, x)));
   if (e && impStackSpot(S)) return {kind:"clear", cage:e.cage, place:e};
-  // 3. a truck with room takes the empty cages away
+  // 4. the places at the belt are all taken: the rest come off the truck into the extra zone, so the truck can go
+  if (open && S.buf.length){ const u = fromTruck(g => !S.places.some(p => fits(p, g) && free(p)) && S.buf.find(b => b.kind === g.kind && free(b))); if (u) return u; }
+  // 5. a truck with room takes the empty cages away
   if (open && S.stack.length && !t.slots.some(g => g && (g.state === "truck" || g.state === "booked"))){
     let j = -1; t.slots.forEach((x, i) => { if (!x && !impBusy(t).has(i) && !clash(i)) j = i; }); // the deepest free slot first
     if (j >= 0) return {kind:"reload", truck:t, cage:S.stack[S.stack.length - 1], slot:j};
@@ -1997,19 +2034,20 @@ function impForkTask(S, F){
 // ---- forklift safety distance: two forklifts (and the cages on their forks) never come closer than FORK_GAP metres ----
 // Driving along, a forklift already stops FORK_SOFT short of another one, so there is room left to turn or pull over without ever breaking the 2 m.
 const FORK_GAP = 2, FORK_SOFT = 3, FORK_SLOT = 7.9, FORK_PRIMS = [[0, 1], [.6, 1], [-.6, 1], [0, -1], [.6, -1], [-.6, -1], [.6, 0], [-.6, 0]]; // manoeuvres: half a second forward / back / on the spot, straight or turning // FORK_SLOT: closest two forklifts work side by side at a truck (a 4.7 m G-can on each, 3.2 m apart)
-const FORK_WORK = new Set(["liftT", "dropP", "liftP", "dropS", "liftS", "dropT"]); // standing still, lifting or putting down a cage
-const FORK_HANDLE = new Set(["liftT", "backT", "liftP", "liftS", "dropP", "dropS", "dropT"]), FORK_RUNIN = new Set(["toTruck", "toPlace", "toStack", "toPlaceF", "toStackE", "toTruckE"]);
-const forkCage = F => { const g = F.task && F.task.cage; return g && (g.state === "carried" || F.state === "liftT" || F.state === "liftP" || F.state === "liftS") ? g : null; }; // the cage on its forks (from the moment they go under it)
+const FORK_WORK = new Set(["liftT", "dropP", "liftP", "dropS", "liftS", "dropT", "liftB"]); // standing still, lifting or putting down a cage
+const FORK_HANDLE = new Set(["liftT", "backT", "liftP", "liftS", "dropP", "dropS", "dropT", "liftB"]), FORK_RUNIN = new Set(["toTruck", "toPlace", "toStack", "toPlaceF", "toStackE", "toTruckE", "toBuf"]);
+const forkCage = F => { const g = F.task && F.task.cage; return g && (g.state === "carried" || F.state === "liftT" || F.state === "liftP" || F.state === "liftS" || F.state === "liftB") ? g : null; }; // the cage on its forks (from the moment they go under it)
 function forkShapes(F, x = F.pos.x, y = F.pos.y, a = F.ang){ // the forklift, its cage and the room it is about to need, as turned boxes [cx, cy, angle, half length, half width]
   const out = [[x, y, a, F.w/2, F.h/2]], T_ = F.task, g = T_ && T_.cage, st = F.state, last = F.path.length <= 1 && !F.aside; // last: on the final straight run in to the truck, a place or the stack
   if (!g || !g.pos) return out;
   const sc = g.sc || 1;
   if (g.state === "carried"){ const c0 = Math.cos(F.ang), s0 = Math.sin(F.ang), dx = g.pos.x - F.pos.x, dy = g.pos.y - F.pos.y, u = dx*c0 + dy*s0, v = -dx*s0 + dy*c0, c = Math.cos(a), s = Math.sin(a); // moves with the forks
     out.push([x + u*c - v*s, y + u*s + v*c, g.ang + a - F.ang, g.w*sc/2, g.h*sc/2]); }
-  else if (st === "liftT" || st === "liftP" || st === "liftS" || ((st === "toPlace" || st === "toStack") && last)) out.push([g.pos.x, g.pos.y, g.ang, g.w*sc/2, g.h*sc/2]); // the cage it is about to lift
+  else if (st === "liftT" || st === "liftP" || st === "liftS" || st === "liftB" || ((st === "toPlace" || st === "toStack" || st === "toBuf") && last)) out.push([g.pos.x, g.pos.y, g.ang, g.w*sc/2, g.h*sc/2]); // the cage it is about to lift
   if (FORK_HANDLE.has(st) || (last && FORK_RUNIN.has(st))){ const r = F.w/2 + g.h/2 - 1.1; out.push([x + Math.cos(a)*r, y + Math.sin(a)*r, a + (g.off ?? Math.PI/2), g.w/2 + .2, g.h/2 + .2]); } // lifting, swinging or setting down a cage: room for it square on the forks
   if (T_.place && (st === "dropP" || (st === "toPlaceF" && last))) out.push([T_.place.x, T_.place.y, 0, T_.place.w/2, T_.place.h/2]); // the place it puts the cage down on
-  const sa = sim.S && sim.S.stackAt; if (sa && (st === "dropS" || (st === "toStackE" && last))) out.push([sa.x - .3, sa.y - .3, 0, sa.w/2 + .4, sa.h/2 + .4]); // the empties stack
+  const sa = sim.S && sim.S.stackAt, sw = sa && (sa.zone ? Math.max(sa.w, sa.h) : sa.w), sh = sa && (sa.zone ? sw : sa.h); // in a drawn zone the stack may stand either way round
+  if (sa && (st === "dropS" || (st === "toStackE" && last))) out.push([sa.x - .3, sa.y - .3, 0, sw/2 + .4, sh/2 + .4]); // the empties stack
   return out;
 }
 const boxPts = ([x, y, a, hw, hh]) => { const c = Math.cos(a), s = Math.sin(a); return [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [x + u*c - v*s, y + u*s + v*c]); };
@@ -2147,6 +2185,7 @@ function forkRun(S, F, dt){
   const moved = o => { if (!o.g) return; const c0 = Math.cos(o.a), s0 = Math.sin(o.a), dx = o.gx - o.x, dy = o.gy - o.y, u = dx*c0 + dy*s0, v = -dx*s0 + dy*c0, c = Math.cos(F.ang), s = Math.sin(F.ang); // the cage on the forks moves with them
     o.g.pos.x = F.pos.x + u*c - v*s; o.g.pos.y = F.pos.y + u*s + v*c; o.g.ang = o.ga + F.ang - o.a; };
   const safe = (fn, hard, free) => { // make a move only if it keeps clear of every other forklift (or at least gets no closer): 3 m driving along, 2 m when manoeuvring
+    free = free || !!(F.aside && !F.aside.there && !F.task); // a free forklift getting out of the way may run along the other's route for a moment, as long as it opens the gap
     const o = pose(), was = forkGap(S, F).d, cw = free ? 0 : corGap(S, F).d, res = fn(); moved(o);
     const now = forkGap(S, F), lim = hard ? FORK_GAP : FORK_SOFT, cn = free ? {d:Infinity} : corGap(S, F); // and it keeps 3 m off the route just ahead of one with right of way
     const okF = now.d >= lim || now.d >= was - 1e-6, okC = cn.d >= FORK_SOFT || cn.d >= cw - 1e-6;
@@ -2179,9 +2218,9 @@ function forkRun(S, F, dt){
   const reach = g => F.w/2 + g.h/2 - 1.1; // fork carriage to the middle of the cage
   const hold = g => { const r = reach(g); return {x:F.pos.x + Math.cos(F.ang)*r, y:F.pos.y + Math.sin(F.ang)*r}; };
   const carry = (g, k) => { const h = hold(g), tg = F.ang + (g.off ?? Math.PI/2); g.pos.x += (h.x - g.pos.x)*k; g.pos.y += (h.y - g.pos.y)*k; g.ang = tg + Math.round((g.ang - tg)/Math.PI)*Math.PI; };
-  const settle = (g, to, k) => { g.pos.x += (to.x - g.pos.x)*k; g.pos.y += (to.y - g.pos.y)*k; const sq = Math.round(g.ang/Math.PI)*Math.PI; g.ang += (sq - g.ang)*k; };
+  const settle = (g, to, k, base = 0) => { g.pos.x += (to.x - g.pos.x)*k; g.pos.y += (to.y - g.pos.y)*k; const sq = base + Math.round((g.ang - base)/Math.PI)*Math.PI; g.ang += (sq - g.ang)*k; };
   const at = (c, dir, g, extra) => { const r = reach(g) + extra; return {x:c.x + dir.x*r, y:c.y + dir.y*r}; };
-  const away = p => p.x - p.w/2 > BELT_R() - .2 ? {x:1, y:0} : {x:0, y: p.north ? -1 : 1};
+  const away = p => p.dir || (p.x - p.w/2 > BELT_R() - .2 ? {x:1, y:0} : {x:0, y: p.north ? -1 : 1}); // the side a forklift comes up to
   const tdir = t => ({x:-Math.cos(t.ang), y:-Math.sin(t.ang)}); // out of the truck's rear doors
   const face = dir => turn(Math.atan2(-dir.y, -dir.x));
   const offFor = dir => { const s = Math.sin(Math.atan2(-dir.y, -dir.x)); return Math.abs(s) > .5 ? -Math.sign(s)*Math.PI/2 : Math.PI/2; }; // carry the cage so it is put down the right way round
@@ -2219,6 +2258,7 @@ function forkRun(S, F, dt){
         if (F.state === "idle"){ F.path = []; F.goal = ""; }
         else if (F.state === "toTruck" || F.state === "toTruckE") toSide(impSlot(T_.truck, T_.slot, D));
         else if (F.state === "toPlace" || F.state === "toPlaceF") route(T_.place, away(T_.place), T_.cage);
+        else if (F.state === "toBuf") route(T_.from, away(T_.from), T_.cage);
         else if (F.state === "toStack" || F.state === "toStackE") route(S.stackAt, T_.dir, T_.cage);
         else F.path = []; // it was backing off: pulling over already did that
         const A0 = gone ? null : forkShapes(O); // and its own way on must be clear of the other forklift too, or the two just swap places for ever
@@ -2233,6 +2273,7 @@ function forkRun(S, F, dt){
       if (task){ F.task = task; const g = task.cage;
         if (task.kind === "unload"){ impBusy(task.truck).set(task.slot, F); task.place.res = g; g.state = "booked"; g.off = offFor(away(task.place)); toSide(impSlot(task.truck, task.slot, D)); F.state = "toTruck"; }
         else if (task.kind === "clear"){ task.place.res = g; g.state = "leaving"; g.off = offFor(away(task.place)); route(task.place, away(task.place), g); F.state = "toPlace"; }
+        else if (task.kind === "refill"){ task.from.res = g; task.place.res = g; g.state = "fetch"; g.off = offFor(away(task.place)); route(task.from, away(task.from), g); F.state = "toBuf"; }
         else { impBusy(task.truck).set(task.slot, F); S.stack.pop(); g.state = "leaving"; task.dir = sdir(); g.off = offFor(task.dir); route(S.stackAt, task.dir, g); F.state = "toStack"; }
         return; }
       // nothing to do: wait beside the truck (its curtain is still being opened, or the next cage is too close to the other forklift), otherwise go and park
@@ -2253,16 +2294,21 @@ function forkRun(S, F, dt){
       onForks(g, done ? 1 : k, T_.r0, T_.sc0, T_.a0, F.ang + g.off); // the cage comes out of the truck and swings round on the forks
       if (done){ impBusy(T_.truck).delete(T_.slot); g.sc = 1; route(T_.place, away(T_.place), g); F.state = "toPlaceF"; } return; }
     case "toPlaceF": carry(T_.cage, 1); if (drive(false)){ F.state = "dropP"; F.timer = Math.max(5, impCageMin(S)*.2); } return;
-    case "dropP": { const p = T_.place, g = T_.cage; face(away(p)); if (work(() => settle(g, p, Math.min(1, dt*1.4)))) F.timer -= dt;
-      if (F.timer <= 0){ g.pos = {x:p.x, y:p.y}; g.ang = 0; g.state = "ready"; g.place = p; p.cage = g; p.res = null; backOff(p, away(p), g); F.state = "back"; } return; }
+    case "dropP": { const p = T_.place, g = T_.cage, base = p.ang || 0; face(away(p)); if (work(() => settle(g, p, Math.min(1, dt*1.4), base))) F.timer -= dt;
+      if (F.timer <= 0){ g.pos = {x:p.x, y:p.y}; g.ang = base; g.state = p.buf ? "held" : "ready"; g.heldAt = sim.t; g.place = p; p.cage = g; p.res = null; backOff(p, away(p), g); F.state = "back"; } return; } // in the extra zone it waits ("held") until a place at the belt is free
+    // a full cage waiting in the extra zone: → the free place at the belt
+    case "toBuf": if (drive(false)){ F.state = "liftB"; F.timer = 5; } return;
+    case "liftB": { const b = T_.from, g = T_.cage; face(away(b)); if (work(() => carry(g, Math.min(1, dt*1.4)))) F.timer -= dt;
+      if (F.timer <= 0){ g.state = "carried"; b.cage = null; b.res = null; g.place = null; backOff(b, away(b), g); F.state = "backB"; } return; }
+    case "backB": carry(T_.cage, 1); if (drive(true)){ route(T_.place, away(T_.place), T_.cage); F.state = "toPlaceF"; } return;
     // an empty cage: its place → the empties stack
     case "toPlace": if (drive(false)){ F.state = "liftP"; F.timer = 5; } return;
     case "liftP": { const p = T_.place, g = T_.cage; face(away(p)); if (work(() => carry(g, Math.min(1, dt*1.4)))) F.timer -= dt;
       if (F.timer <= 0){ g.state = "carried"; p.cage = null; p.res = null; g.place = null; backOff(p, away(p), g); F.state = "backP"; } return; }
     case "backP": carry(T_.cage, 1); if (drive(true)){ T_.dir = sdir(); route(S.stackAt, T_.dir, T_.cage); F.state = "toStackE"; } return;
     case "toStackE": carry(T_.cage, 1); if (drive(false)){ F.state = "dropS"; F.timer = 5; } return;
-    case "dropS": { const g = T_.cage, to = stackPos(S.stack.length); face(T_.dir); if (work(() => settle(g, to, Math.min(1, dt*1.4)))) F.timer -= dt;
-      if (F.timer <= 0){ g.pos = to; g.ang = 0; g.state = "stacked"; S.stack.push(g); backOff(S.stackAt, T_.dir, g); F.state = "back"; } return; }
+    case "dropS": { const g = T_.cage, to = stackPos(S.stack.length), base = S.stackAt.zone && T_.dir.x ? Math.PI/2 : 0; face(T_.dir); if (work(() => settle(g, to, Math.min(1, dt*1.4), base))) F.timer -= dt; // in a drawn zone it stays the way round it came
+      if (F.timer <= 0){ g.pos = to; g.ang = base; g.state = "stacked"; S.stack.push(g); backOff(S.stackAt, T_.dir, g); F.state = "back"; } return; }
     // the empties go away on a truck that has room
     case "toStack": if (drive(false)){ F.state = "liftS"; F.timer = 5; } return;
     case "liftS": { const g = T_.cage; face(T_.dir); if (work(() => carry(g, Math.min(1, dt*1.4)))) F.timer -= dt;
@@ -2616,16 +2662,17 @@ function impUI(S){ // status, tiles and estimate for the panel
   else if (tk && (tk.state === "closing" || tk.state === "out")) msg = tk.state === "closing" ? `<b>Truck ${tk.k + 1}</b> is unloaded. Its driver closes the side curtain, then drives out.` + (S.cans.some(g => g.state === "ready" && g.q.length) ? " The agents keep offloading the cages at the belt." : "") : `<b>Truck ${tk.k + 1}</b> is unloaded and driving out.` + (S.cans.some(g => g.state === "ready" && g.q.length) ? " The agents keep offloading the cages at the belt." : "");
   else if (tk && tk.state === "opening") msg = tk.doors > 0 ? `<b>Truck ${tk.k + 1}</b>: the driver pulls the side curtain open. The forklifts wait beside the truck.` : `<b>Truck ${tk.k + 1}</b> is in the bay. The driver gets out and undoes the curtain straps.`;
   else if (tk && tk.state === "open" && tk.slots.some(g => g && (g.state === "truck" || g.state === "booked"))){ const all = tk.slots.filter(g => g && g.truck === tk && g.state !== "back").length + tk.slots.filter(g => !g).length, still = tk.slots.filter(g => g && (g.state === "truck" || g.state === "booked")).length;
-    msg = `Forklifts are unloading <b>truck ${tk.k + 1} of ${nT}</b>: ${all - still} of ${all} cages out, from the side of the truck.` + (S.forks.some(F => F.task && F.task.kind === "clear") ? " An empty cage is moved to the empties stack to free its place." : ""); }
+    msg = `Forklifts are unloading <b>truck ${tk.k + 1} of ${nT}</b>: ${all - still} of ${all} cages out, from the side of the truck.` + (S.forks.some(F => F.task && F.task.kind === "clear") ? " An empty cage is moved to the empties stack to free its place." : "") + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.buf) ? ` The places at the belt are taken, so the extra cages go to the <b>${esc(S.bufZones[0].label)}</b> zone.` : ""); }
   else if (tk && tk.state === "open" && S.forks.some(F => F.task && F.task.kind === "reload")) msg = `Forklifts are loading the empty cages into <b>truck ${tk.k + 1}</b> to take them away.`;
+  else if (S.forks.some(F => F.task && F.task.kind === "refill")) msg = `A forklift brings a full cage from the <b>${esc(S.bufZones[0].label)}</b> zone to the free place at the belt.`;
   else if (!left && S.boxes.length + mat) msg = "The cages are empty. The last boxes are being sorted and loaded.";
-  else if (!tk && S.trucks.some(t => t.state === "wait") && !S.cans.some(g => g.state === "ready" && g.q.length)){ const nx = S.trucks.find(t => t.state === "wait");
+  else if (!tk && S.trucks.some(t => t.state === "wait") && !S.cans.some(g => (g.state === "ready" && g.q.length) || g.state === "held" || g.state === "fetch")){ const nx = S.trucks.find(t => t.state === "wait");
     if (nx.arrive > sim.t + 1){ cls = "warn"; msg = `The cages at the belt are empty. <b>Waiting for truck ${nx.k + 1}</b>, due at ${fmtClock(nx.arrive)}.`; } else msg = `<b>Truck ${nx.k + 1} of ${nT}</b> is arriving.`; }
   else if (awayV.length) msg = `Flowing well. ${S.groups.filter(g => g.agent).map(g => `One agent is sorting for bays ${codeList(g.vans)}`).join(". ")}; boxes go on the mat beside each van.`;
   else msg = "Flowing well. Every driver is at their bay.";
   const win = Math.min(sim.t, 300), rate = win > 5 ? S.onLog.length/win*3600 : 0;
   const unl = S.trucks.filter(t => t.state === "out" || t.state === "gone" || (t.state === "closing")).length, atBelt = S.cans.filter(g => g.state === "ready" && g.q.length).length;
-  const tiles = [[S.noTruck ? "—" : `${unl} / ${nT}`, "Trucks unloaded"], [`${atBelt} / ${S.places.length}`, "Full cages at the belt"], [fmtN(left), "Boxes still in cages"], [fmtN(S.boxes.length), "Boxes on the belt"], [fmtN(S.loadedN), "Boxes in the vans"], [fmtN(mat), "Boxes on the mats"],
+  const tiles = [[S.noTruck ? "—" : `${unl} / ${nT}`, "Trucks unloaded"], [`${atBelt} / ${S.places.length}`, "Full cages at the belt"], ...(S.buf.length ? [[`${S.cans.filter(g => g.state === "held").length} / ${S.buf.length}`, "Full cages in the extra zone"]] : []), [fmtN(left), "Boxes still in cages"], [fmtN(S.boxes.length), "Boxes on the belt"], [fmtN(S.loadedN), "Boxes in the vans"], [fmtN(mat), "Boxes on the mats"],
     [fmtN(S.opsMat), "Put on mats by agents"], [fmtN(S.missed), "Rode to the end of the belt"], [S.stops ? `${S.stops} · ${fmtClock(S.stopTime + (S.stopped ? sim.t - S.stop0 : 0))}` : "0", "Belt stops · time stopped"], [`${here} / ${n}`, "Drivers in the warehouse"]];
   const est = impPlanCard(S);
     (S.baysPer < sim.cfg.perCover && awayV.length ? ` — <b>fewer than the ${sim.cfg.perCover} you set</b>.` : ".") + `<br>Agents: <b>${S.off}</b> offloading · <b>${cover}</b> covering bays · <b>${help}</b> helping.<br>Best-case time to finish (nothing missed): <b>${isFinite(S.eta) ? fmtClock(S.eta) : "—"}</b>`;
@@ -3296,7 +3343,7 @@ menu.addEventListener("click", e => {
   if (a === "png") exportPNG();
   else if (a === "json") exportJSON();
   else if (a === "import") $("#file-in").click();
-  else if (a === "reset"){ items = migrate(baseline()); sel.clear(); commit(); toastBanner("Loaded the starting layout. Undo to go back, or press Save layout to keep it.", "info"); }
+  else if (a === "reset"){ items = migrate(baseline(), START_V); sel.clear(); commit(); toastBanner("Loaded the starting layout. Undo to go back, or press Save layout to keep it.", "info"); }
   else if (a === "proposal") askProposalName();
 });
 function askProposalName(){
