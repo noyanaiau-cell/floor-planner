@@ -294,6 +294,9 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--panel-2);border:
 .sim-role.tdrv rect{fill:#C2410C} .sim-role.fgap rect{fill:#B45309}
 .sim-env{fill:#F6F3EA;stroke:#7A7F86;stroke-width:.03}
 .sim-cage .gc-tag{cursor:default}
+.ncy-pb{fill:#B98552;stroke:#6E4B27;stroke-width:.05} .ncy-pw{fill:#ECE6D6;stroke:#8E959C;stroke-width:.04} .ncy-wrap{fill:none;stroke:#B8BEC4;stroke-width:.035}
+.ncy-bx{fill:#C9A06A;stroke:#7A5A30;stroke-width:.05} .ncy-tape{fill:#E8D49F} .ncy-t{font-family:var(--f-cond);font-weight:700;fill:#3A2A12;text-anchor:middle;dominant-baseline:central;letter-spacing:.04em}
+.pt-ncyw td .pt-n{width:100%;min-width:3.2em}
 .sim-clock #sim-tod{font-family:var(--f-mono);font-size:11px;letter-spacing:0;text-transform:none}
 .sim-badge.endq.stop rect{fill:#E5484D}
 .sim-scn{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:12px 0;font-size:12.5px;line-height:1.95}
@@ -573,8 +576,8 @@ const LIB_ORDER = ["driver","agent","gcan","doxcage","doxarea","forklift","van",
 const LAYER = {zone:0, doxarea:0, walkway:.5, crossing:.6, bay:1, mat:1, driver:8, agent:8, staff:8, note:9};
 
 /* ───────── Original layout, traced from the hand sketch ───────── */
-const START = [{"id":"i1","type":"doxarea","x":82,"y":8,"w":13.2,"h":14.4,"r":0,"label":"Dox sort area (import)","locked":false,"note":"","group":""},{"id":"i2","type":"mat","x":9,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i3","type":"bay","x":10.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i4","type":"mat","x":14,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i5","type":"bay","x":15.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i6","type":"mat","x":19,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i7","type":"bay","x":20.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i8","type":"mat","x":24,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i9","type":"bay","x":25.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i10","type":"mat","x":29,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i11","type":"bay","x":30.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i12","type":"mat","x":34,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i13","type":"bay","x":35.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i14","type":"mat","x":39,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i15","type":"bay","x":40.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i16","type":"mat","x":44,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i17","type":"bay","x":45.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i18","type":"mat","x":49,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i19","type":"bay","x":50.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i20","type":"mat","x":54,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i21","type":"bay","x":55.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i22","type":"mat","x":59,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i23","type":"bay","x":60.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i24","type":"mat","x":7.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i25","type":"bay","x":9,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i26","type":"mat","x":12.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i27","type":"bay","x":14,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i28","type":"mat","x":17.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i29","type":"bay","x":19,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i30","type":"mat","x":22.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i31","type":"bay","x":24,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i32","type":"mat","x":27.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i33","type":"bay","x":29,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i34","type":"mat","x":32.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i35","type":"bay","x":34,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i36","type":"mat","x":37.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i37","type":"bay","x":39,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i38","type":"mat","x":42.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i39","type":"bay","x":44,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i40","type":"mat","x":47.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i41","type":"bay","x":49,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i42","type":"mat","x":52.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i43","type":"bay","x":54,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i44","type":"mat","x":57.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i45","type":"bay","x":59,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i46","type":"mat","x":8,"y":52,"w":56,"h":0.8,"r":0,"label":"Belt-side mats","locked":false,"note":"","group":""},{"id":"i47","type":"mat","x":7.5,"y":57.2,"w":55,"h":0.8,"r":0,"label":"Belt-side mats","locked":false,"note":"","group":""},{"id":"i48","type":"van","x":31.2,"y":45.2,"w":2.1,"h":5.6,"r":0,"label":"Van 1","locked":false,"note":"","group":""},{"id":"i49","type":"van","x":36.2,"y":45.2,"w":2.1,"h":5.6,"r":0,"label":"Van 2","locked":false,"note":"","group":""},{"id":"i50","type":"van","x":41.2,"y":45.2,"w":2.1,"h":5.6,"r":0,"label":"Van 3","locked":false,"note":"","group":""},{"id":"i51","type":"van","x":54.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 4","locked":false,"note":"","group":""},{"id":"i52","type":"forklift","x":1.2,"y":25.6,"w":4.4,"h":1.7,"r":0,"label":"Forklift 1","locked":false,"note":"","group":""},{"id":"i53","type":"forklift","x":1,"y":28.5,"w":4.4,"h":1.7,"r":0,"label":"Forklift 2","locked":false,"note":"","group":""},{"id":"i54","type":"doxcage","x":48,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 1","locked":false,"note":"","group":"dox-entry"},{"id":"i55","type":"doxcage","x":50.5,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 2","locked":false,"note":"","group":"dox-entry"},{"id":"i56","type":"doxcage","x":53,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 3","locked":false,"note":"","group":"dox-entry"},{"id":"i57","type":"doxcage","x":55.5,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 4","locked":false,"note":"","group":"dox-entry"},{"id":"i58","type":"doxcage","x":77.5,"y":58,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 5","locked":false,"note":"","group":""},{"id":"i59","type":"gcan","x":80.5,"y":48.5,"w":4.7,"h":3.2,"r":0,"label":"P1","locked":false,"note":"","group":""},{"id":"i60","type":"gcan","x":80,"y":58,"w":4.7,"h":3.2,"r":0,"label":"P2","locked":false,"note":"","group":""},{"id":"i61","type":"beltctl","x":71.5,"y":51.9,"w":3,"h":0.9,"r":0,"label":"Belt control","locked":false,"note":"","group":""},{"id":"i62","type":"manualbelt","x":69,"y":57.6,"w":2.4,"h":5.8,"r":0,"label":"Manual belt","locked":false,"note":"","group":""},{"id":"i63","type":"sitable","x":62.25,"y":15,"w":1.2,"h":4,"r":0,"label":"SI table","locked":false,"note":"","group":""},{"id":"i64","type":"staff","x":82.3,"y":38.8,"w":1.4,"h":1.4,"r":0,"label":"Supervisor","locked":false,"note":"","group":""},{"id":"i75","type":"trolley","x":91.5,"y":12.8,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 11","locked":false,"note":"","group":"trolleys-B"},{"id":"i76","type":"trolley","x":93.42,"y":12.8,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 12","locked":false,"note":"","group":"trolleys-B"},{"id":"i77","type":"trolley","x":91.5,"y":14.4,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 13","locked":false,"note":"","group":"trolleys-B"},{"id":"i78","type":"trolley","x":93.42,"y":14.4,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 14","locked":false,"note":"","group":"trolleys-B"},{"id":"i79","type":"trolley","x":91.5,"y":16,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 15","locked":false,"note":"","group":"trolleys-B"},{"id":"i80","type":"trolley","x":93.42,"y":16,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 16","locked":false,"note":"","group":"trolleys-B"},{"id":"i81","type":"trolley","x":91.5,"y":17.6,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 17","locked":false,"note":"","group":"trolleys-B"},{"id":"i82","type":"trolley","x":93.42,"y":17.6,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 18","locked":false,"note":"","group":"trolleys-B"},{"id":"i83","type":"trolley","x":87.48,"y":9.4,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 19","locked":false,"note":"","group":"trolleys-C"},{"id":"i84","type":"trolley","x":89.24,"y":9.4,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 20","locked":false,"note":"","group":"trolleys-C"},{"id":"i85","type":"trolley","x":91,"y":9.4,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 21","locked":false,"note":"","group":"trolleys-C"},{"id":"i86","type":"trolley","x":92.76,"y":9.4,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 22","locked":false,"note":"","group":"trolleys-C"},{"id":"i87","type":"trolley","x":87.48,"y":11,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 23","locked":false,"note":"","group":"trolleys-C"},{"id":"i88","type":"trolley","x":89.24,"y":11,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 24","locked":false,"note":"","group":"trolleys-C"},{"id":"i89","type":"trolley","x":91,"y":11,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 25","locked":false,"note":"","group":"trolleys-C"},{"id":"i90","type":"trolley","x":92.76,"y":11,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 26","locked":false,"note":"","group":"trolleys-C"},{"id":"ii55o3nh","type":"van","x":26,"y":45.4,"w":2.1,"h":5.6,"r":0,"label":"Van 5","locked":false,"note":"","group":""},{"id":"imq99go4","type":"van","x":21,"y":45.4,"w":2.1,"h":5.6,"r":0,"label":"Van 6","locked":false,"note":"","group":""},{"id":"ilpq9fc8","type":"van","x":46.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 7","locked":false,"note":"","group":""},{"id":"iy9yv5a3","type":"van","x":51,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 8","locked":false,"note":"","group":""},{"id":"ilne9sr0","type":"van","x":56.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 9","locked":false,"note":"","group":""},{"id":"im1a8y3r","type":"van","x":61.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 10","locked":false,"note":"","group":""},{"id":"im0tdjr9","type":"van","x":60,"y":59.6,"w":2.1,"h":5.6,"r":180,"label":"Van 11","locked":false,"note":"","group":""},{"id":"ic9lc9be","type":"mat","x":62.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats 25","locked":false,"note":"","group":""},{"id":"iyeroqbm","type":"bay","x":64.5,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking bay 23","locked":false,"note":"","group":""},{"id":"iprooyo7","type":"van","x":50,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 12","locked":false,"note":"","group":""},{"id":"ibs8fsin","type":"van","x":14.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 13","locked":false,"note":"","group":""},{"id":"itqtrce3","type":"van","x":40,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 14","locked":false,"note":"","group":""},{"id":"iwa7zhvp","type":"van","x":35,"y":60.6,"w":2.1,"h":5.6,"r":180,"label":"Van 15","locked":false,"note":"","group":""},{"id":"idgk8l4v","type":"van","x":29.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 16","locked":false,"note":"","group":""},{"id":"i96iwtxj","type":"van","x":24.5,"y":59.6,"w":2.1,"h":5.6,"r":180,"label":"Van 17","locked":false,"note":"","group":""},{"id":"ig7ciaf9","type":"van","x":19.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 18","locked":false,"note":"","group":""},{"id":"iljffukh","type":"van","x":9.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 19","locked":false,"note":"","group":""},{"id":"i8g5amof","type":"van","x":16,"y":45.4,"w":2.1,"h":5.6,"r":0,"label":"Van 20","locked":false,"note":"","group":""},{"id":"iqjnj78j","type":"van","x":11.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 21","locked":false,"note":"","group":""},{"id":"iqu1zmvg","type":"trolley","x":86.74,"y":19.5,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 19 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"iiwvec0r","type":"trolley","x":88.5,"y":19.5,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 20 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"i5l2ipe4","type":"trolley","x":90.26,"y":19.5,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 21 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"i0uwrz3n","type":"trolley","x":92.02,"y":19.5,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 22 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"iyz7kamc","type":"trolley","x":86.74,"y":21.1,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 23 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"i6bggzj0","type":"trolley","x":88.5,"y":21.1,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 24 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"ik9ujcif","type":"trolley","x":90.26,"y":21.1,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 25 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"iqga59re","type":"trolley","x":92.02,"y":21.1,"w":0.96,"h":0.96,"r":0,"label":"Bags trolley 26 (copy)","locked":false,"note":"","group":"trolleys-C-copy"},{"id":"i4t2oih6","type":"van","x":65,"y":59.6,"w":2.1,"h":5.6,"r":180,"label":"Van 11 (copy)","locked":false,"note":"","group":""},{"id":"wk-top","type":"walkway","x":8,"y":24.3,"w":69.6,"h":1.6,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-rv","type":"walkway","x":76,"y":24.3,"w":1.6,"h":9.6,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-rd","type":"walkway","x":74.95,"y":36.55,"w":14.5,"h":1.6,"r":36,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-rv2","type":"walkway","x":86.8,"y":41,"w":1.6,"h":22.5,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-ld","type":"walkway","x":-0.37,"y":32.65,"w":18.55,"h":1.6,"r":107,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-lv","type":"walkway","x":5.6,"y":41.5,"w":1.6,"h":16.5,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-wv","type":"walkway","x":63.6,"y":2.2,"w":1.6,"h":23.7,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-wt","type":"walkway","x":63.6,"y":2.2,"w":26,"h":1.6,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"cr-doors","type":"crossing","x":11,"y":24.3,"w":32,"h":1.6,"r":0,"label":"Crossing \u2014 roller doors","locked":false,"note":"","group":"walkways"},{"id":"cr-right","type":"crossing","x":76,"y":27,"w":1.6,"h":6,"r":0,"label":"Crossing","locked":false,"note":"","group":"walkways"},{"id":"zn-loading","type":"zone","x":45.5,"y":31.5,"w":23.7,"h":5,"r":0,"label":"Loading zone","locked":false,"note":"","group":""},{"id":"drv-i48","type":"driver","x":31.7,"y":50.87,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 1","locked":false,"note":"","group":""},{"id":"drv-i49","type":"driver","x":36.7,"y":50.87,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 2","locked":false,"note":"","group":""},{"id":"drv-i50","type":"driver","x":41.7,"y":50.87,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 3","locked":false,"note":"","group":""},{"id":"drv-i51","type":"driver","x":55,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 4","locked":false,"note":"","group":""},{"id":"drv-ii55o3nh","type":"driver","x":26.5,"y":51.08,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 5","locked":false,"note":"","group":""},{"id":"drv-imq99go4","type":"driver","x":21.5,"y":51.08,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 6","locked":false,"note":"","group":""},{"id":"drv-ilpq9fc8","type":"driver","x":47,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 7","locked":false,"note":"","group":""},{"id":"drv-iy9yv5a3","type":"driver","x":51.5,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 8","locked":false,"note":"","group":""},{"id":"drv-ilne9sr0","type":"driver","x":57,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 9","locked":false,"note":"","group":""},{"id":"drv-im1a8y3r","type":"driver","x":62,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 10","locked":false,"note":"","group":""},{"id":"drv-im0tdjr9","type":"driver","x":60.5,"y":58.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 11","locked":false,"note":"","group":""},{"id":"drv-iprooyo7","type":"driver","x":50.5,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 12","locked":false,"note":"","group":""},{"id":"drv-ibs8fsin","type":"driver","x":15,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 13","locked":false,"note":"","group":""},{"id":"drv-itqtrce3","type":"driver","x":40.5,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 14","locked":false,"note":"","group":""},{"id":"drv-iwa7zhvp","type":"driver","x":35.5,"y":59.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 15","locked":false,"note":"","group":""},{"id":"drv-idgk8l4v","type":"driver","x":30,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 16","locked":false,"note":"","group":""},{"id":"drv-i96iwtxj","type":"driver","x":25,"y":58.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 17","locked":false,"note":"","group":""},{"id":"drv-ig7ciaf9","type":"driver","x":20,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 18","locked":false,"note":"","group":""},{"id":"drv-iljffukh","type":"driver","x":10,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 19","locked":false,"note":"","group":""},{"id":"drv-i8g5amof","type":"driver","x":16.5,"y":51.08,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 20","locked":false,"note":"","group":""},{"id":"drv-iqjnj78j","type":"driver","x":12,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 21","locked":false,"note":"","group":""},{"id":"drv-i4t2oih6","type":"driver","x":65.5,"y":58.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 11 (copy)","locked":false,"note":"","group":""},{"id":"ag-1","type":"agent","x":76.7,"y":45.73,"w":1.2,"h":1.55,"r":0,"label":"Agent 1","locked":false,"note":"","group":""},{"id":"ag-2","type":"agent","x":73.6,"y":59.98,"w":1.2,"h":1.55,"r":0,"label":"Agent 2","locked":false,"note":"","group":""},{"id":"ag-3","type":"agent","x":85,"y":58.5,"w":1.2,"h":1.55,"r":0,"label":"Agent 3","locked":false,"note":"","group":""},{"id":"trk-1","type":"truck","x":55.8,"y":23.2,"w":3.3,"h":21.3,"r":270,"label":"Truck 1","locked":false,"note":"","group":""},{"id":"i72xveyr","type":"zone","x":91,"y":24,"w":6.9,"h":5.6,"r":90,"label":"Empty Gcans","locked":false,"note":"","group":""},{"id":"i355md81","type":"zone","x":86.05,"y":36.85,"w":16.9,"h":5.5,"r":90,"label":"Extra G cans","locked":false,"note":"","group":""}];
-const START_V = 5, START_ID = "2026-12-12T06:04:03.617Z";
+const START = [{"id":"i2","type":"mat","x":9,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i3","type":"bay","x":10.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i4","type":"mat","x":14,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i5","type":"bay","x":15.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i6","type":"mat","x":19,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i7","type":"bay","x":20.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i8","type":"mat","x":24,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i9","type":"bay","x":25.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i10","type":"mat","x":29,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i11","type":"bay","x":30.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i12","type":"mat","x":34,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i13","type":"bay","x":35.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i14","type":"mat","x":39,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i15","type":"bay","x":40.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i16","type":"mat","x":44,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i17","type":"bay","x":45.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i18","type":"mat","x":49,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i19","type":"bay","x":50.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i20","type":"mat","x":54,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i21","type":"bay","x":55.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i22","type":"mat","x":59,"y":43.9,"w":1.5,"h":8,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i23","type":"bay","x":60.5,"y":43.9,"w":3.5,"h":8,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i24","type":"mat","x":7.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i25","type":"bay","x":9,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i26","type":"mat","x":12.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i27","type":"bay","x":14,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i28","type":"mat","x":17.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i29","type":"bay","x":19,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i30","type":"mat","x":22.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i31","type":"bay","x":24,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i32","type":"mat","x":27.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i33","type":"bay","x":29,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i34","type":"mat","x":32.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i35","type":"bay","x":34,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i36","type":"mat","x":37.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i37","type":"bay","x":39,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i38","type":"mat","x":42.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i39","type":"bay","x":44,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i40","type":"mat","x":47.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i41","type":"bay","x":49,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i42","type":"mat","x":52.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i43","type":"bay","x":54,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i44","type":"mat","x":57.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats","locked":false,"note":"","group":""},{"id":"i45","type":"bay","x":59,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking","locked":false,"note":"","group":""},{"id":"i46","type":"mat","x":8,"y":52,"w":56,"h":0.8,"r":0,"label":"Belt-side mats","locked":false,"note":"","group":""},{"id":"i47","type":"mat","x":7.5,"y":57.2,"w":55,"h":0.8,"r":0,"label":"Belt-side mats","locked":false,"note":"","group":""},{"id":"i48","type":"van","x":31.2,"y":45.2,"w":2.1,"h":5.6,"r":0,"label":"Van 1","locked":false,"note":"","group":""},{"id":"i49","type":"van","x":36.2,"y":45.2,"w":2.1,"h":5.6,"r":0,"label":"Van 2","locked":false,"note":"","group":""},{"id":"i50","type":"van","x":41.2,"y":45.2,"w":2.1,"h":5.6,"r":0,"label":"Van 3","locked":false,"note":"","group":""},{"id":"i51","type":"van","x":54.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 4","locked":false,"note":"","group":""},{"id":"i52","type":"forklift","x":1.2,"y":25.6,"w":4.4,"h":1.7,"r":0,"label":"Forklift 1","locked":false,"note":"","group":""},{"id":"i53","type":"forklift","x":1,"y":28.5,"w":4.4,"h":1.7,"r":0,"label":"Forklift 2","locked":false,"note":"","group":""},{"id":"i54","type":"doxcage","x":48,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 1","locked":false,"note":"","group":"dox-entry"},{"id":"i55","type":"doxcage","x":50.5,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 2","locked":false,"note":"","group":"dox-entry"},{"id":"i56","type":"doxcage","x":53,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 3","locked":false,"note":"","group":"dox-entry"},{"id":"i57","type":"doxcage","x":55.5,"y":28.5,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 4","locked":false,"note":"","group":"dox-entry"},{"id":"i58","type":"doxcage","x":77.5,"y":58,"w":2.04,"h":2.04,"r":0,"label":"Dox cage 5","locked":false,"note":"","group":""},{"id":"i59","type":"gcan","x":80.5,"y":48.5,"w":4.7,"h":3.2,"r":0,"label":"P1","locked":false,"note":"","group":""},{"id":"i60","type":"gcan","x":80,"y":58,"w":4.7,"h":3.2,"r":0,"label":"P2","locked":false,"note":"","group":""},{"id":"i61","type":"beltctl","x":71.5,"y":51.9,"w":3,"h":0.9,"r":0,"label":"Belt control","locked":false,"note":"","group":""},{"id":"i62","type":"manualbelt","x":69,"y":57.6,"w":2.4,"h":5.8,"r":0,"label":"Manual belt","locked":false,"note":"","group":""},{"id":"i63","type":"sitable","x":62.25,"y":15,"w":1.2,"h":4,"r":0,"label":"SI table","locked":false,"note":"","group":""},{"id":"i64","type":"staff","x":82.3,"y":38.8,"w":1.4,"h":1.4,"r":0,"label":"Supervisor","locked":false,"note":"","group":""},{"id":"ii55o3nh","type":"van","x":26,"y":45.4,"w":2.1,"h":5.6,"r":0,"label":"Van 5","locked":false,"note":"","group":""},{"id":"imq99go4","type":"van","x":21,"y":45.4,"w":2.1,"h":5.6,"r":0,"label":"Van 6","locked":false,"note":"","group":""},{"id":"ilpq9fc8","type":"van","x":46.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 7","locked":false,"note":"","group":""},{"id":"iy9yv5a3","type":"van","x":51,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 8","locked":false,"note":"","group":""},{"id":"ilne9sr0","type":"van","x":56.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 9","locked":false,"note":"","group":""},{"id":"im1a8y3r","type":"van","x":61.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 10","locked":false,"note":"","group":""},{"id":"im0tdjr9","type":"van","x":60,"y":59.6,"w":2.1,"h":5.6,"r":180,"label":"Van 11","locked":false,"note":"","group":""},{"id":"ic9lc9be","type":"mat","x":62.5,"y":58.1,"w":1.5,"h":10,"r":0,"label":"Mats 25","locked":false,"note":"","group":""},{"id":"iyeroqbm","type":"bay","x":64.5,"y":58.1,"w":3.5,"h":10,"r":0,"label":"Van parking bay 23","locked":false,"note":"","group":""},{"id":"iprooyo7","type":"van","x":50,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 12","locked":false,"note":"","group":""},{"id":"ibs8fsin","type":"van","x":14.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 13","locked":false,"note":"","group":""},{"id":"itqtrce3","type":"van","x":40,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 14","locked":false,"note":"","group":""},{"id":"iwa7zhvp","type":"van","x":35,"y":60.6,"w":2.1,"h":5.6,"r":180,"label":"Van 15","locked":false,"note":"","group":""},{"id":"idgk8l4v","type":"van","x":29.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 16","locked":false,"note":"","group":""},{"id":"i96iwtxj","type":"van","x":24.5,"y":59.6,"w":2.1,"h":5.6,"r":180,"label":"Van 17","locked":false,"note":"","group":""},{"id":"ig7ciaf9","type":"van","x":19.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 18","locked":false,"note":"","group":""},{"id":"iljffukh","type":"van","x":9.5,"y":60.1,"w":2.1,"h":5.6,"r":180,"label":"Van 19","locked":false,"note":"","group":""},{"id":"i8g5amof","type":"van","x":16,"y":45.4,"w":2.1,"h":5.6,"r":0,"label":"Van 20","locked":false,"note":"","group":""},{"id":"iqjnj78j","type":"van","x":11.5,"y":44.9,"w":2.1,"h":5.6,"r":0,"label":"Van 21","locked":false,"note":"","group":""},{"id":"i4t2oih6","type":"van","x":65,"y":59.6,"w":2.1,"h":5.6,"r":180,"label":"Van 11 (copy)","locked":false,"note":"","group":""},{"id":"wk-top","type":"walkway","x":8,"y":24.3,"w":69.6,"h":1.6,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-rv","type":"walkway","x":76,"y":24.3,"w":1.6,"h":9.6,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-rd","type":"walkway","x":74.95,"y":36.55,"w":14.5,"h":1.6,"r":36,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-rv2","type":"walkway","x":86.8,"y":41,"w":1.6,"h":22.5,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-ld","type":"walkway","x":-0.37,"y":32.65,"w":18.55,"h":1.6,"r":107,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-lv","type":"walkway","x":5.6,"y":41.5,"w":1.6,"h":16.5,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-wv","type":"walkway","x":63.6,"y":2.2,"w":1.6,"h":23.7,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"wk-wt","type":"walkway","x":63.6,"y":2.2,"w":26,"h":1.6,"r":0,"label":"WALKWAY","locked":false,"note":"","group":"walkways"},{"id":"cr-doors","type":"crossing","x":11,"y":24.3,"w":32,"h":1.6,"r":0,"label":"Crossing \u2014 roller doors","locked":false,"note":"","group":"walkways"},{"id":"cr-right","type":"crossing","x":76,"y":27,"w":1.6,"h":6,"r":0,"label":"Crossing","locked":false,"note":"","group":"walkways"},{"id":"zn-loading","type":"zone","x":45.5,"y":31.5,"w":23.7,"h":5,"r":0,"label":"Loading zone","locked":false,"note":"","group":""},{"id":"drv-i48","type":"driver","x":31.7,"y":50.87,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 1","locked":false,"note":"","group":""},{"id":"drv-i49","type":"driver","x":36.7,"y":50.87,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 2","locked":false,"note":"","group":""},{"id":"drv-i50","type":"driver","x":41.7,"y":50.87,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 3","locked":false,"note":"","group":""},{"id":"drv-i51","type":"driver","x":55,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 4","locked":false,"note":"","group":""},{"id":"drv-ii55o3nh","type":"driver","x":26.5,"y":51.08,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 5","locked":false,"note":"","group":""},{"id":"drv-imq99go4","type":"driver","x":21.5,"y":51.08,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 6","locked":false,"note":"","group":""},{"id":"drv-ilpq9fc8","type":"driver","x":47,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 7","locked":false,"note":"","group":""},{"id":"drv-iy9yv5a3","type":"driver","x":51.5,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 8","locked":false,"note":"","group":""},{"id":"drv-ilne9sr0","type":"driver","x":57,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 9","locked":false,"note":"","group":""},{"id":"drv-im1a8y3r","type":"driver","x":62,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 10","locked":false,"note":"","group":""},{"id":"drv-im0tdjr9","type":"driver","x":60.5,"y":58.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 11","locked":false,"note":"","group":""},{"id":"drv-iprooyo7","type":"driver","x":50.5,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 12","locked":false,"note":"","group":""},{"id":"drv-ibs8fsin","type":"driver","x":15,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 13","locked":false,"note":"","group":""},{"id":"drv-itqtrce3","type":"driver","x":40.5,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 14","locked":false,"note":"","group":""},{"id":"drv-iwa7zhvp","type":"driver","x":35.5,"y":59.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 15","locked":false,"note":"","group":""},{"id":"drv-idgk8l4v","type":"driver","x":30,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 16","locked":false,"note":"","group":""},{"id":"drv-i96iwtxj","type":"driver","x":25,"y":58.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 17","locked":false,"note":"","group":""},{"id":"drv-ig7ciaf9","type":"driver","x":20,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 18","locked":false,"note":"","group":""},{"id":"drv-iljffukh","type":"driver","x":10,"y":58.57,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 19","locked":false,"note":"","group":""},{"id":"drv-i8g5amof","type":"driver","x":16.5,"y":51.08,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 20","locked":false,"note":"","group":""},{"id":"drv-iqjnj78j","type":"driver","x":12,"y":50.58,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 21","locked":false,"note":"","group":""},{"id":"drv-i4t2oih6","type":"driver","x":65.5,"y":58.07,"w":1.1,"h":1.45,"r":0,"label":"Driver \u00b7 Van 11 (copy)","locked":false,"note":"","group":""},{"id":"ag-1","type":"agent","x":76.7,"y":45.73,"w":1.2,"h":1.55,"r":0,"label":"Agent 1","locked":false,"note":"","group":""},{"id":"ag-2","type":"agent","x":73.6,"y":59.98,"w":1.2,"h":1.55,"r":0,"label":"Agent 2","locked":false,"note":"","group":""},{"id":"ag-3","type":"agent","x":85,"y":58.5,"w":1.2,"h":1.55,"r":0,"label":"Agent 3","locked":false,"note":"","group":""},{"id":"trk-1","type":"truck","x":55.8,"y":23.2,"w":3.3,"h":21.3,"r":270,"label":"Truck 1","locked":false,"note":"","group":""},{"id":"i72xveyr","type":"zone","x":91,"y":24,"w":6.9,"h":5.6,"r":90,"label":"Empty Gcans","locked":false,"note":"","group":""},{"id":"i355md81","type":"zone","x":86.05,"y":36.85,"w":16.9,"h":5.5,"r":90,"label":"Extra G cans","locked":false,"note":"","group":""},{"id":"izncy1216","type":"zone","x":75.5,"y":6.5,"w":21.5,"h":12.5,"r":0,"label":"Sort heavy weight & NCY","locked":false,"note":"L-NCY and pallets: dropped off the trucks along the open side, lined up along the wall by the forklifts between trucks","group":""}];
+const START_V = 5, START_ID = "2026-12-16T03:00:00.000Z";
 function baseline(){ return JSON.parse(JSON.stringify(START)); }
 
 /* ───────── Layout upgrades (v2: walkways, crossings, loading zone, drivers, operation agents) ───────── */
@@ -1465,8 +1468,9 @@ const SIM_DEF = {speed:5, belt:.6, perVan:60, drvTime:6, agTime:3, cap:150};
 const IMP_DEF = {speed:6, belt:.6, offN:2, agTime:4, drvTime:8, trucks:2, gap:20, cansPer:4, doxPer:1, canBoxes:120, doxItems:150, perCover:4, miss:2, back:0,
   winStart:"05:00", winEnd:"07:30", eff:85, canMin:9, canMax:12, doxMin:9, doxMax:12, cansPerAgent:5, truckMin:10, stopAt:15, clearN:2, forks:2,
   // DOP sheet (inbound): weekly volume and sort windows, volume mix, packing and the standard rates; all editable in the Planning table
-  src:"dop", day:0, cyc:"a", example:true, vary:12, doxCap:1, sncyCage:6, flyBag:22, debag:.1, multi:5.91, mpPal:10, empties:0, canTotal:0, doxTotal:0, coyTotal:0, flyTotal:0, canBoxesAvg:0, doxItemsAvg:0,
+  src:"dop", day:0, cyc:"a", example:true, vary:12, doxCap:1, sncyCage:6, flyBag:22, debag:.1, multi:5.91, mpPal:10, empties:0, canTotal:0, doxTotal:0, coyTotal:0, flyTotal:0, canBoxesAvg:0, doxItemsAvg:0, ncyLoose:3, ncyCan:6, ncyTotal:0, ncyPal:0, ncyL:0, cfgV:2,
   week:[[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[0,"05:00","07:30",0,"11:00","13:00"],[3000,"06:00","11:00",0,"11:30","13:00"]],
+  ncyWeek:[[24,28],[24,28],[18,22],[18,22],[12,12],[0,0],[26,14]], // L-NCY + pallets each shift [A, B]: "Reposition L-NCY & Pallet to HW staging area" in the DOP day sheets
   mix:{coy:67, fly:30, sncy:1, lncy:1, pal:1}, vol:{},
   rates:{ar:1000, unl:60, repN:80, repG:100, sncy:60, sclose:90, srep:100, flyT:70, flyE:65, mpE:100, mpW:30, mpT:90, eT:110, eL:140, open:90, coy:1000, close:90, repE:120, fOpen:90, fSort:650, fDebag:150, fBags:280, fClose:90, route:4}};
 const sim = {active:false, running:false, t:0, mode:"import", cfgs:{export:Object.assign({}, SIM_DEF), import:JSON.parse(JSON.stringify(IMP_DEF))}, cfg:null, raf:0, last:0, lastUi:0, S:null, away:null};
@@ -1710,16 +1714,6 @@ function impSetup(){
     for (let j = 0; j < n && S.vans.length; j++){ const k = dest(); q.push(k); S.vans[k].total++; }
     return {kind, w:t.w, h:t.h, q, n0:Math.max(1, q.length), users:0, state:"truck", pos:{x:0, y:0}, ang:0, sc:1, place:null, truck:tk, label: kind === "dox" ? "DOX" : "G" + (i + 1)}; };
   S.cans = []; S.trucks = []; S.stack = []; S.mkCage = cage; // kept, so trucks still to come can be loaded again when the freight changes
-  const cargo = impCargoPlan(c);
-  for (let t = 0; t < cargo.length; t++){
-    const slots = []; // slot 0 is at the rear doors, so it comes out first
-    cargo[t][0].forEach((n, i) => slots.push(cage("gcan", n, t, i)));
-    cargo[t][1].forEach((n, i) => slots.push(cage("dox", n, t, i)));
-    const tr = {k:t, slots, arrive:t*c.gap*60, state:"wait", pos:{x:0, y:0}, ang:0, path:[], doors:0, timer:0, lock:null};
-    slots.forEach(g => g.truck = tr); tr.n0 = slots.reduce((n, g) => n + g.q.length, 0);
-    S.cans.push(...slots); S.trucks.push(tr);
-  }
-  S.total = S.cans.reduce((n, g) => n + g.q.length, 0);
   // permanent places beside the belt: the G-cans and Dox cages drawn there on the plan, exactly where they stand (move one and press Start: that is its new place).
   // Only if none of a kind is drawn by the belt does the simulation find clear spots for that kind near the belt's right end.
   S.places = []; S.hidden = new Set();
@@ -1744,12 +1738,18 @@ function impSetup(){
   // zones drawn on the plan: "Empty …" is where the forklifts take the empty cages, "Extra …" is where full cages wait while the places at the belt are taken
   const zoneOf = re => items.filter(i => i.type === "zone" && re.test(i.label || ""));
   S.emptyZone = zoneOf(/empt/i)[0] || null; S.bufZones = zoneOf(/extra|spare|buffer|waiting|overflow|full/i).filter(z => !/empt/i.test(z.label));
-  const zoneR = () => [S.emptyZone, ...S.bufZones].filter(Boolean).map(aabb); // forklifts drive round these, and only go in to lift or put down a cage
+  S.ncyZone = zoneOf(/ncy|heavy|pallet/i).filter(z => !/empt|extra|spare|buffer|waiting|overflow/i.test(z.label))[0] || null;
+  S.ncy = S.dock && S.ncyZone ? impNcyArea(S, S.ncyZone) : null; // L-NCY and pallets go to the heavy-weight & NCY zone (only when one is drawn)
+  const zoneR = () => [S.emptyZone, ...S.bufZones].filter(Boolean).map(aabb).concat(S.ncy ? impNcyObst(S) : []); // forklifts drive round these, and only go in to lift or put down a cage
   let nav = null, navF = null, navT = null; // built the first time someone needs a route
+  S.navReset = () => { navF = null; }; // something now stands in the heavy-weight area
   S.nav = () => nav || (nav = makeNav([BELT, ...obst(), ...placeR(), ...(S.dock ? [aabb(S.dock.it)] : [])], .15));
   S.navF = () => navF || (navF = makeNav([BELT, ...obst(), ...zoneR(), ...(S.dock ? [impTruckBox(S.dock)] : [])], 1.3)); // forklifts drive round the truck bay, never through it
   S.navT = () => navT || (navT = makeNav([BELT, ...obst(), ...placeR()], 1.7));
   S.buf = []; if (S.dock) S.bufZones.forEach(z => impBufSlots(S, z)); // where the extra full cages wait
+  if (S.ncy) impNcyRows(S); // the rows along the wall the heavy-weight area has room for
+  impCargoPlan(c).forEach((plan, k) => { const tr = impLoadTruck(S, k, plan); S.cans.push(...impTruckItems(tr)); S.trucks.push(tr); });
+  S.total = S.cans.reduce((n, g) => n + g.q.length, 0); S.ncyN = S.cans.filter(g => g.ncy && g.kind !== "ncan").length; S.ncySorted = 0;
   S.forks.forEach((F, i) => forkSpread(S, F, S.forks.slice(0, i))); // 2 m safety distance, parked too
   if (S.noTruck) impNoTruck(S, 0); // nothing to unload: the cages start at their places
   // operation agents: the first ones offload, then one for each group of empty bays, the rest help
@@ -1775,6 +1775,8 @@ function impSetup(){
   S.agents.forEach(a => { a.cartEl = svgG(`<rect class="sim-cart" x="-.62" y="-.45" width="1.24" height=".95" rx=".12"/>`); S.top.appendChild(a.cartEl); a.tag = svgG(`<rect y="-.33" height=".66" rx=".33"/><text y="0"></text>`); a.tag.setAttribute("class", "sim-role"); S.top.appendChild(a.tag); a.tagR = a.tag.querySelector("rect"); a.tagT = a.tag.querySelector("text"); });
   S.places.forEach(p => { p.el = svgG(`<rect class="sim-place" x="${r2(p.x - p.w/2)}" y="${r2(p.y - p.h/2)}" width="${r2(p.w)}" height="${r2(p.h)}" rx=".12"/><text class="sim-place-t" x="${r2(p.x)}" y="${r2(p.y)}">${esc(p.label || (p.kind === "dox" ? "DOX PLACE" : "G-CAN PLACE"))}</text>`); S.low.appendChild(p.el); });
   S.buf.forEach(p => S.low.appendChild(svgG(`<rect class="sim-place" x="${r2(p.x - p.w/2)}" y="${r2(p.y - p.h/2)}" width="${r2(p.w)}" height="${r2(p.h)}" rx=".12"/>`)));
+  if (S.ncy){ const A = S.ncy, out = (b, t) => `<rect class="sim-place" x="${r2(b.x)}" y="${r2(b.y)}" width="${r2(b.w)}" height="${r2(b.h)}" rx=".12"/><text class="sim-place-t" x="${r2(b.x + b.w/2)}" y="${r2(b.y + b.h/2)}">${t}</text>`;
+    S.low.appendChild(svgG(out(A.dropBox, "NCY DROP") + (A.rows.length ? out(A.box(0, 0, A.E.U, A.rows[A.rows.length - 1].edge + 1.2), "LINED UP BY THE WALL") : ""))); }
   if (S.dock){ const D = S.dock;
     S.low.appendChild(svgG(`<g transform="translate(${r2(D.x)} ${r2(D.y)}) rotate(${r2(D.ang*180/Math.PI + 90)})"><rect class="sim-place tk" x="${r2(-D.W/2)}" y="${r2(-D.L/2)}" width="${r2(D.W)}" height="${r2(D.L)}" rx=".2"/><text class="sim-place-t" transform="rotate(${Math.cos(D.ang) < -1e-6 ? 90 : -90})">TRUCK BAY</text></g>`));
     S.trucks.forEach(t => impTruckEl(S, t));
@@ -1883,17 +1885,100 @@ function impTrucks(S, dt){ // one truck at a time: back in, open up, wait while 
     case "in": if (drive(1.8, true)){ t.pos = {x:D.x, y:D.y}; t.ang = D.ang; t.state = "opening"; t.timer = IMP_CUR; t.doors = 0; } return;
     // the driver gets out, walks to the back undoing the straps, then pulls the side curtain along to the front
     case "opening": t.timer -= dt; t.doors = clamp((1 - t.timer/IMP_CUR - .3)/.7, 0, 1); if (t.timer <= 0){ t.doors = 1; t.state = "open"; t.openAt = sim.t; } return;
-    case "open": { const full = t.slots.some(g => g && (g.state === "truck" || g.state === "booked")), room = t.slots.some(x => !x);
+    case "open": { const ncyIn = t.slots.filter(g => g && g.ncy && g.state === "truck");
+      if (ncyIn.length && sim.t >= (t.chkAt || 0)){ t.chkAt = sim.t + 2; t.stuck = ncyIn.every(g => impNcyStuck(S, g)); } // the heavy-weight area is full and nothing in it can be lined up
+      const full = t.slots.some(g => g && (g.state === "booked" || (g.state === "truck" && !(g.ncy && t.stuck)))), room = t.slots.some(x => !x);
       if (!full && t.doneAt == null) t.doneAt = sim.t; // every cage is out
-      if (!full && !impBusy(t).size && !S.forks.some(F => F.task && F.task.truck === t) && !(room && S.stack.length)){ t.state = "closing"; t.timer = IMP_CUR; } return; } // full: wait to be unloaded; room and empties: take them
+      if (!full && !impBusy(t).size && !S.forks.some(F => F.task && F.task.truck === t) && !(room && S.stack.length)){ t.state = "closing"; t.timer = IMP_CUR;
+        t.slots.forEach(g => { if (g && g.ncy && g.state === "truck"){ g.left = true; g.state = "back"; (g.inside || []).forEach(x => x.left = true); S.ncyLeft = (S.ncyLeft || 0) + (g.inside ? g.inside.length : 1); } }); } return; } // full: wait to be unloaded; room and empties: take them
     // the driver pulls the curtain back along the side, walks to the cab and drives off
     case "closing": t.timer -= dt; t.doors = clamp(1 - (1 - t.timer/IMP_CUR)/.7, 0, 1); if (t.timer <= 0){ t.doors = 0; t.state = "out"; t.path = S.route.slice(1).map(p => ({x:p.x, y:p.y})); } return;
     case "out": if (drive(2.4, false)){ t.state = "gone"; S.truck = null; t.slots.forEach(g => { if (g && g.state === "back") g.state = "gone"; }); } return;
   }
 }
-function impSlot(t, i, D){ // centre of cargo slot i (0 = at the rear doors) and how small a cage is drawn in there
-  const L = D.L, yb = L*.221 + .15, n = t.slots.length, len = (L - yb - .2)/n, yl = L - .1 - (i + .5)*len, cab = {x:Math.cos(t.ang), y:Math.sin(t.ang)};
+function impSlot(t, i, D){ // centre of cargo slot i (0 = at the rear doors) and its length: each slot is as long as what was loaded in it
+  const L = D.L, lens = t.lens || impTruckLens(t, D), cab = {x:Math.cos(t.ang), y:Math.sin(t.ang)}; let u = 0; for (let j = 0; j < i; j++) u += lens[j];
+  const len = lens[i], yl = L - .1 - u - len/2;
   return {x:t.pos.x + cab.x*(L/2 - yl), y:t.pos.y + cab.y*(L/2 - yl), len};
+}
+function impTruckLens(t, D){ const room = D.L - (D.L*.221 + .15) - .2, raw = t.slots.map(g => g ? g.w + .35 : 2.4), s = raw.reduce((a, b) => a + b, 0) || 1; return t.lens = raw.map(r => r*room/s); }
+function impLoadTruck(S, k, plan){ // a truck and its load: G-cans and Dox cages for the belt, then L-NCY, pallets and NCY G-cans for the heavy-weight area
+  const c = sim.cfg, slots = []; // slot 0 is at the rear doors
+  (plan[0] || []).forEach((n, i) => slots.push(S.mkCage("gcan", n, k, i)));
+  (plan[1] || []).forEach((n, i) => slots.push(S.mkCage("dox", n, k, i)));
+  if (S.ncy) (plan[2] || []).forEach(x => slots.push(impNcyItem(x)));
+  const tr = {k, slots, arrive:k*c.gap*60, state:"wait", pos:{x:0, y:0}, ang:0, path:[], doors:0, timer:0, lock:null};
+  impTruckItems(tr).forEach(g => g.truck = tr); tr.n0 = slots.reduce((n, g) => n + g.q.length, 0);
+  if (S.dock) impTruckLens(tr, S.dock);
+  return tr;
+}
+const impTruckItems = t => t.slots.flatMap(g => g ? [g, ...(g.inside || [])] : []);
+const NCY_SIZE = {pal:{w:1.2, h:1.2, label:"PALLET"}, lncy:{w:2.2, h:.8, label:"L-NCY"}}; // a pallet, a long box
+function impNcyItem(x){ // an L-NCY, a pallet, or an NCY G-can with the pallets packed in it
+  const base = {ncy:true, q:[], n0:1, users:0, state:"truck", pos:{x:0, y:0}, ang:0, sc:1, place:null, truck:null};
+  if (Array.isArray(x)){ const g = Object.assign(base, {kind:"ncan", w:T.gcan.w, h:T.gcan.h, label:"NCY"}); g.inside = x.map(k => Object.assign(impNcyItem(k), {state:"inCan", parent:g})); return g; }
+  const k = x === "l" ? "lncy" : "pal"; return Object.assign(base, {kind:k}, NCY_SIZE[k]);
+}
+// ---- the heavy-weight & NCY zone: a drop strip along its open side, where pieces come off the trucks, and rows along the wall where the forklifts line them up ----
+function impNcyArea(S, z){
+  const Z = aabb(z), wallD = (x, y, n) => { for (let d = .25; d <= 8; d += .25) if (!inRects(x + n.x*d, y + n.y*d)) return d; return 99; };
+  const fr = [{o:{x:Z.x + Z.w, y:Z.y}, au:{x:0, y:1}, av:{x:-1, y:0}, U:Z.h, V:Z.w}, {o:{x:Z.x, y:Z.y}, au:{x:0, y:1}, av:{x:1, y:0}, U:Z.h, V:Z.w},
+    {o:{x:Z.x, y:Z.y}, au:{x:1, y:0}, av:{x:0, y:1}, U:Z.w, V:Z.h}, {o:{x:Z.x, y:Z.y + Z.h}, au:{x:1, y:0}, av:{x:0, y:-1}, U:Z.w, V:Z.h}]; // with the wall to the east, west, north or south
+  fr.forEach(f => { let s = 0, n = 0; for (let u = .5; u < f.U; u += 1, n++) s += wallD(f.o.x + f.au.x*u, f.o.y + f.au.y*u, {x:-f.av.x, y:-f.av.y}); f.wall = n ? s/n : 99; });
+  const E = fr.sort((a, b) => a.wall - b.wall)[0], DROP = 3.6; // u runs along the wall, v from the wall into the zone
+  const P = (u, v) => ({x:E.o.x + E.au.x*u + E.av.x*v, y:E.o.y + E.au.y*u + E.av.y*v});
+  const box = (u0, v0, u1, v1) => { const a = P(u0, v0), b = P(u1, v1); return {x:Math.min(a.x, b.x), y:Math.min(a.y, b.y), w:Math.abs(a.x - b.x), h:Math.abs(a.y - b.y)}; };
+  const A = {z, E, P, box, PITCH:1.35, DROP, drop:{drop:true, a:.3, b:E.U - .3, edge:E.V - .3, spots:[]}, rows:[], dropBox:box(0, E.V - DROP, E.U, E.V)};
+  if (!((z.r || 0) % 360)){ const L = (z.label || "").length, fs = Math.min(.95, z.w/Math.max(10, L*.55)), lb = {x:Z.x, y:Z.y, w:.7 + L*fs*.38, h:.6 + fs}; // the zone's name, top left
+    const us = [], vs = []; for (const [x, y] of [[lb.x, lb.y], [lb.x + lb.w, lb.y], [lb.x, lb.y + lb.h], [lb.x + lb.w, lb.y + lb.h]]){ const dx = x - E.o.x, dy = y - E.o.y; us.push(dx*E.au.x + dy*E.au.y); vs.push(dx*E.av.x + dy*E.av.y); }
+    A.lab = {u0:Math.min(...us), u1:Math.max(...us), v0:Math.min(...vs), v1:Math.max(...vs)}; impNcyClearLabel(A, A.drop, E.V - DROP, E.V); }
+  return A;
+}
+function impNcyClearLabel(A, st, v0, v1){ // nothing is put down on the zone's name
+  const l = A.lab; if (!l || v1 <= l.v0 || v0 >= l.v1) return;
+  if (l.u0 <= st.a + .1) st.a = Math.max(st.a, l.u1 + .2); else if (l.u1 >= st.b - .1) st.b = Math.min(st.b, l.u0 - .2);
+}
+const impNcyObst = S => [S.ncy.dropBox, ...S.ncy.rows.flatMap(r => r.spots).filter(p => p.cage && p.cage.state === "sorted").map(p => ({x:p.x - p.w/2, y:p.y - p.h/2, w:p.w, h:p.h}))]; // forklifts drive round these
+function impNcyRows(S){ // rows parallel to the wall, from the wall out, as long as a forklift can still line up in front of them
+  const A = S.ncy, N = S.navF(), r = (T.forklift ? T.forklift.w : 4.4)/2 + .6 - 1.1; A.rows = [];
+  for (let k = 0; k < 20; k++){ const edge = .3 + k*A.PITCH; if (edge + 1.2 > A.E.V - A.DROP - .4) break;
+    let ok = 0, n = 0; for (let u = A.drop.a + .6; u <= A.drop.b - .6; u += 1, n++){ const q = A.P(u, edge + .6 + r + 3); if (N.free(q.x, q.y)) ok++; }
+    if (!n || ok < n*.5) break; const row = {a:.3, b:A.E.U - .3, edge, k, spots:[]}; impNcyClearLabel(A, row, edge, edge + 1.2); A.rows.push(row); }
+}
+function impNcyFit(S, strip, g, avoid){ // a free stretch of the strip for g that a forklift can drive square up to; null if there is none
+  const A = S.ncy, N = S.navF(), len = g.w, r = (T.forklift ? T.forklift.w : 4.4)/2 + g.h/2 - 1.1, v = strip.drop ? strip.edge - g.h/2 : strip.edge + g.h/2, vert = !!A.E.au.y;
+  const busy = strip.spots.map(p => p.cage ? p.iv : [p.iv[0] - .5, p.iv[1] + .5]); // a stretch another forklift is about to work: room for the two forklifts side by side
+  for (let u0 = strip.a; u0 + len <= strip.b + 1e-6; u0 += .25){ const u1 = u0 + len, mid = u0 + len/2, b0 = Math.min(u0, mid - 1.15), b1 = Math.max(u1, mid + 1.15);
+    if (busy.some(([a, b]) => u0 < b + .25 && u1 > a - .25)) continue;
+    if (avoid && avoid.some(([a, b]) => b0 < b && b1 > a)) continue; // on the way in, the forklift (1.7 m wide) and the piece must clear what stands in the rows further out
+    const q = A.P(u0 + len/2, v + r + 3); if (!N.free(q.x, q.y)) continue; // where the forklift lines up
+    const c = A.P(u0 + len/2, v);
+    return {x:c.x, y:c.y, w: vert ? g.h : g.w, h: vert ? g.w : g.h, ang: vert ? Math.PI/2 : 0, dir:{x:A.E.av.x, y:A.E.av.y}, ncy:true, wall:!strip.drop, strip, iv:[u0, u1], label:"", cage:null, res:null}; }
+  return null;
+}
+function impNcyRowSpot(S, g){ // the first free spot in the rows along the wall, nearest the wall first; never in front of a row further out (the forklift could not get past it)
+  const rows = S.ncy.rows;
+  for (let k = 0; k < rows.length; k++){ const out = rows.slice(k + 1).flatMap(r => r.spots.map(p => p.iv)), p = impNcyFit(S, rows[k], g, out); if (p) return p; }
+  return null;
+}
+const impNcySpot = (S, g) => impNcyFit(S, S.ncy.drop, g) || (g.kind !== "ncan" ? impNcyRowSpot(S, g) : null); // the drop strip; when it is full, a loose piece goes straight to the wall
+const impNcyHold = p => { if (p && p.strip && !p.held){ p.held = true; p.strip.spots.push(p); } };
+const impNcyFree = p => { if (p && p.strip){ p.strip.spots = p.strip.spots.filter(x => x !== p); p.held = false; } };
+const impNcyStuck = (S, g) => !impNcySpot(S, g) && !impNcyRowSpot(S, NCY_SIZE.pal) && !S.forks.some(F => F.task && F.task.cage && F.task.cage.ncy); // no room left anywhere: it stays on the truck
+function impNcyTask(S, F){ // free time: what waits in the drop strip is lined up along the wall, the one that came first first; pallets come out of an NCY G-can one by one
+  const wait = [];
+  for (const p of S.ncy.drop.spots){ const g = p.cage; if (!g || p.res || g.state !== "staged") continue;
+    const item = g.kind === "ncan" ? g.inside.find(x => x.state === "inCan") : g; if (item) wait.push({p, g, item}); }
+  for (const b of wait.sort((a, c) => a.g.heldAt - c.g.heldAt)){ const to = impNcyRowSpot(S, b.item); if (!to) continue; // no room by the wall for this one: maybe for the next
+    return b.g.kind === "ncan" ? {kind:"unpack", cage:b.item, near:b.g, from:b.p, place:to} : {kind:"sort", cage:b.item, from:b.p, place:to}; }
+  return null;
+}
+function impNcyDone(S){ // every L-NCY and pallet lined up by the wall (or, with the zone full, nothing more can be done: the rest stay where they are)
+  const out = g => !g.ncy || g.kind === "ncan" || g.state === "sorted" || g.left;
+  if (S.cans.every(out)){ S.ncyStay = 0; return true; }
+  if (!S.trucks.every(t => t.state === "gone") || S.forks.some(F => F.task && F.task.cage && F.task.cage.ncy) || impNcyTask(S, null)) return false;
+  const stay = S.cans.filter(g => !out(g)); if (!stay.every(g => g.state === "staged" || g.state === "inCan")) return false;
+  S.ncyStay = stay.length; return true;
 }
 const slotScale = (g, s, D) => Math.min(1, (D.W - .5)/g.h, (s.len - .3)/g.w); // cages ride lengthways, so a forklift at the side lifts them square
 function impStackSpot(S){ // a clear spot near the truck bay where empty cages wait for a truck to take them away
@@ -1924,7 +2009,7 @@ function impStackSpot(S){ // a clear spot near the truck bay where empty cages w
 }
 function impForkTask(S, F){
   const t = S.truck, open = t && t.state === "open", D = S.dock;
-  const fits = (p, g) => p.kind === g.kind || !S.places.some(x => x.kind === g.kind), free = p => !p.cage && !p.res;
+  const fits = (p, g) => !g.ncy && (p.kind === g.kind || !S.places.some(x => x.kind === g.kind)), free = p => !p.cage && !p.res; // L-NCY and pallets never go to the belt
   const sp = i => impSlot(t, i, D), clash = i => { const a = sp(i); return [...impBusy(t).keys()].some(j => { const b = sp(j); return Math.hypot(a.x - b.x, a.y - b.y) < FORK_SLOT; }); }; // room for two forklifts side by side, each with a cage, and 2 m between the cages
   const fromTruck = to => { let best = null, bd = Infinity; // the nearest full cage this forklift can reach on the open side of the truck that has somewhere to go
     t.slots.forEach((g, i) => { if (!g || g.state !== "truck" || clash(i)) return; const p = to(g); if (!p) return;
@@ -1941,16 +2026,24 @@ function impForkTask(S, F){
   if (e && impStackSpot(S)) return {kind:"clear", cage:e.cage, place:e};
   // 4. the places at the belt are all taken: the rest come off the truck into the extra zone, so the truck can go
   if (open && S.buf.length){ const u = fromTruck(g => !S.places.some(p => fits(p, g) && free(p)) && S.buf.find(b => b.kind === g.kind && free(b))); if (u) return u; }
-  // 5. a truck with room takes the empty cages away
-  if (open && S.stack.length && !t.slots.some(g => g && (g.state === "truck" || g.state === "booked"))){
+  // 5. L-NCY, pallets and NCY G-cans come off the truck into the drop strip of the heavy-weight & NCY zone
+  if (open && S.ncy){ const u = fromTruck(g => g.ncy ? impNcySpot(S, g) : null); if (u) return u; }
+  // 6. a truck with room takes the empty cages away
+  if (open && S.stack.length && !t.slots.some(g => g && (g.state === "booked" || (g.state === "truck" && !(g.ncy && t.stuck))))){ // (L-NCY with nowhere to go stays on board)
     let j = -1; t.slots.forEach((x, i) => { if (!x && !impBusy(t).has(i) && !clash(i)) j = i; }); // the deepest free slot first
     if (j >= 0) return {kind:"reload", truck:t, cage:S.stack[S.stack.length - 1], slot:j};
   }
-  return null;
+  if (!S.ncy) return null;
+  // 7. an NCY G-can with nothing left in it goes to the empties
+  const ec = S.ncy.drop.spots.find(p => p.cage && p.cage.kind === "ncan" && p.cage.state === "staged" && !p.res && p.cage.inside.every(x => x.state !== "inCan")
+    && !S.forks.some(o => o.task && o.task.near === p.cage && (o.state === "toBuf" || o.state === "liftB")));
+  if (ec && impStackSpot(S)) return {kind:"clear", cage:ec.cage, place:ec};
+  // 8. free time: line up what waits in the drop strip along the wall, one piece at a time
+  return impNcyTask(S, F);
 }
-// ---- forklift safety distance: two forklifts (and the cages on their forks) never come closer than FORK_GAP metres ----
-// Driving along, a forklift already stops FORK_SOFT short of another one, so there is room left to turn or pull over without ever breaking the 2 m.
-const FORK_GAP = 2, FORK_SOFT = 3, FORK_SLOT = 7.9, FORK_PRIMS = [[0, 1], [.6, 1], [-.6, 1], [0, -1], [.6, -1], [-.6, -1], [.6, 0], [-.6, 0]]; // manoeuvres: half a second forward / back / on the spot, straight or turning // FORK_SLOT: closest two forklifts work side by side at a truck (a 4.7 m G-can on each, 3.2 m apart)
+// ---- forklifts work side by side: no safety distance, they only never run into each other (bodies and the cages on their forks stay FORK_GAP apart) ----
+// Driving along, a forklift stops FORK_SOFT short of another one, just enough room to turn or pull over.
+const FORK_GAP = .3, FORK_SOFT = .8, FORK_SLOT = 5, FORK_PRIMS = [[0, 1], [.6, 1], [-.6, 1], [0, -1], [.6, -1], [-.6, -1], [.6, 0], [-.6, 0]]; // manoeuvres: half a second forward / back / on the spot, straight or turning // FORK_SLOT: two forklifts each lifting a 4.7 m G-can out of the truck side by side
 const FORK_WORK = new Set(["liftT", "dropP", "liftP", "dropS", "liftS", "dropT", "liftB"]); // standing still, lifting or putting down a cage
 const FORK_HANDLE = new Set(["liftT", "backT", "liftP", "liftS", "dropP", "dropS", "dropT", "liftB"]), FORK_RUNIN = new Set(["toTruck", "toPlace", "toStack", "toPlaceF", "toStackE", "toTruckE", "toBuf"]);
 const forkCage = F => { const g = F.task && F.task.cage; return g && (g.state === "carried" || F.state === "liftT" || F.state === "liftP" || F.state === "liftS" || F.state === "liftB") ? g : null; }; // the cage on its forks (from the moment they go under it)
@@ -1990,7 +2083,7 @@ function forkGap(S, F, A = forkShapes(F)){ let d = Infinity, who = null;
   for (const o of S.forks){ if (o === F) continue; const g = shapeGap(A, forkShapes(o)); if (g < d){ d = g; who = o; } }
   return {d, who}; }
 const forkPrio = F => (forkCage(F) ? 2 : F.task ? 1 : 0) - F.idx*.01; // a loaded forklift goes first, then one with a job, then a free one
-const forkCanMove = F => !FORK_WORK.has(F.state) && F.state !== "backT" && !(F.state === "toTruckE" && F.path.length <= 1); // not in the middle of handling a cage
+const forkCanMove = F => !FORK_WORK.has(F.state) && F.state !== "backT" && !(F.state === "toTruckE" && F.path.length <= 1 && !F.aside); // not in the middle of handling a cage (pulled over is not)
 function forkPoses(F){ // where a forklift will be along the rest of its route (every metre or so)
   const rev = F.state.startsWith("back") && !F.aside, pts = [F.pos, ...F.path], out = [[F.pos.x, F.pos.y, F.ang]];
   for (let i = 0; i < pts.length - 1 && out.length < 160; i++){ const a = pts[i], b = pts[i + 1], L = Math.hypot(b.x - a.x, b.y - a.y); if (L < .05) continue;
@@ -2175,7 +2268,7 @@ function forkRun(S, F, dt){
         if (F.state === "idle"){ F.path = []; F.goal = ""; }
         else if (F.state === "toTruck" || F.state === "toTruckE") toSide(impSlot(T_.truck, T_.slot, D));
         else if (F.state === "toPlace" || F.state === "toPlaceF") route(T_.place, away(T_.place), T_.cage);
-        else if (F.state === "toBuf") route(T_.from, away(T_.from), T_.cage);
+        else if (F.state === "toBuf") route(T_.from, away(T_.from), T_.near || T_.cage);
         else if (F.state === "toStack" || F.state === "toStackE") route(S.stackAt, T_.dir, T_.cage);
         else F.path = []; // it was backing off: pulling over already did that
         const A0 = gone ? null : forkShapes(O); // and its own way on must be clear of the other forklift too, or the two just swap places for ever
@@ -2188,7 +2281,9 @@ function forkRun(S, F, dt){
       if (F.retire){ F.el.remove(); if (F.tag) F.tag.remove(); S.forks = S.forks.filter(x => x !== F); return; } // this forklift was taken off the floor
       const task = impForkTask(S, F);
       if (task){ F.task = task; const g = task.cage;
+        if (task.place && task.place.ncy) impNcyHold(task.place); // the stretch of the heavy-weight area it is going to is taken from now on
         if (task.kind === "unload"){ impBusy(task.truck).set(task.slot, F); task.place.res = g; g.state = "booked"; g.off = offFor(away(task.place)); toSide(impSlot(task.truck, task.slot, D)); F.state = "toTruck"; }
+        else if (task.kind === "sort" || task.kind === "unpack"){ task.from.res = g; task.place.res = g; g.state = "fetch"; g.off = offFor(away(task.place)); route(task.from, away(task.from), task.near || g); F.state = "toBuf"; }
         else if (task.kind === "clear"){ task.place.res = g; g.state = "leaving"; g.off = offFor(away(task.place)); route(task.place, away(task.place), g); F.state = "toPlace"; }
         else if (task.kind === "refill"){ task.from.res = g; task.place.res = g; g.state = "fetch"; g.off = offFor(away(task.place)); route(task.from, away(task.from), g); F.state = "toBuf"; }
         else { impBusy(task.truck).set(task.slot, F); S.stack.pop(); g.state = "leaving"; task.dir = sdir(); g.off = offFor(task.dir); route(S.stackAt, task.dir, g); F.state = "toStack"; }
@@ -2203,25 +2298,29 @@ function forkRun(S, F, dt){
       return;
     }
     // a full cage: truck → its place at the belt
-    case "toTruck": if (drive(false)){ F.state = "liftT"; F.timer = F.t0 = Math.max(6, impCageMin(S)*.45); } return;
+    case "toTruck": if (drive(false)){ F.state = "liftT"; F.timer = F.t0 = T_.cage.ncy ? impNcyT().unl*.5 : Math.max(6, impCageMin(S)*.45); } return; // L-NCY / pallet: the DOP unload rate
     case "liftT": { faceT(); F.timer -= dt; const g = T_.cage; g.state = "lift"; // forks in under the cage from the side, lift it off the deck
       if (F.timer <= 0){ g.state = "carried"; T_.truck.slots[T_.slot] = null; T_.sc0 = g.sc; T_.a0 = g.ang; T_.r0 = Math.hypot(g.pos.x - F.pos.x, g.pos.y - F.pos.y); T_.from = {x:F.pos.x, y:F.pos.y};
         F.path = [tAt(impSlot(T_.truck, T_.slot, D), BACK)]; F.state = "backT"; } return; }
     case "backT": { const g = T_.cage, done = drive(true), k = clamp(Math.hypot(F.pos.x - T_.from.x, F.pos.y - T_.from.y)/BACK, 0, 1);
       onForks(g, done ? 1 : k, T_.r0, T_.sc0, T_.a0, F.ang + g.off); // the cage comes out of the truck and swings round on the forks
       if (done){ impBusy(T_.truck).delete(T_.slot); g.sc = 1; route(T_.place, away(T_.place), g); F.state = "toPlaceF"; } return; }
-    case "toPlaceF": carry(T_.cage, 1); if (drive(false)){ F.state = "dropP"; F.timer = Math.max(5, impCageMin(S)*.2); } return;
+    case "toPlaceF": carry(T_.cage, 1); if (drive(false)){ F.state = "dropP"; const p = T_.place; F.timer = p.ncy ? (p.wall ? impNcyT().sort*.35 : impNcyT().unl*.2) : Math.max(5, impCageMin(S)*.2); } return;
     case "dropP": { const p = T_.place, g = T_.cage, base = p.ang || 0; face(away(p)); if (work(() => settle(g, p, Math.min(1, dt*1.4), base))) F.timer -= dt;
-      if (F.timer <= 0){ g.pos = {x:p.x, y:p.y}; g.ang = base; g.state = p.buf ? "held" : "ready"; g.heldAt = sim.t; g.place = p; p.cage = g; p.res = null; backOff(p, away(p), g); F.state = "back"; } return; } // in the extra zone it waits ("held") until a place at the belt is free
+      if (F.timer <= 0){ g.pos = {x:p.x, y:p.y}; g.ang = base; g.state = p.ncy ? (p.wall ? "sorted" : "staged") : p.buf ? "held" : "ready"; g.heldAt = sim.t; g.place = p; p.cage = g; p.res = null; backOff(p, away(p), g); F.state = "back";
+        if (p.wall){ S.ncySorted++; S.navReset(); } } return; } // in the extra zone it waits ("held") until a place at the belt is free; in the drop strip ("staged") until a forklift lines it up by the wall ("sorted")
     // a full cage waiting in the extra zone: → the free place at the belt
-    case "toBuf": if (drive(false)){ F.state = "liftB"; F.timer = 5; } return;
+    case "toBuf": if (drive(false)){ F.state = "liftB"; F.timer = T_.kind === "sort" || T_.kind === "unpack" ? impNcyT().sort*.4 : 5; } return; // lining up an L-NCY or pallet: the DOP reposition rate
     case "liftB": { const b = T_.from, g = T_.cage; face(away(b)); if (work(() => carry(g, Math.min(1, dt*1.4)))) F.timer -= dt;
-      if (F.timer <= 0){ g.state = "carried"; b.cage = null; b.res = null; g.place = null; backOff(b, away(b), g); F.state = "backB"; } return; }
+      if (F.timer <= 0){ g.state = "carried"; g.place = null; b.res = null;
+        if (T_.kind === "unpack") g.parent = null; // one pallet out of the NCY G-can: the G-can stays put
+        else { b.cage = null; if (b.ncy) impNcyFree(b); }
+        backOff(b, away(b), T_.near || g); F.state = "backB"; } return; }
     case "backB": carry(T_.cage, 1); if (drive(true)){ route(T_.place, away(T_.place), T_.cage); F.state = "toPlaceF"; } return;
     // an empty cage: its place → the empties stack
     case "toPlace": if (drive(false)){ F.state = "liftP"; F.timer = 5; } return;
     case "liftP": { const p = T_.place, g = T_.cage; face(away(p)); if (work(() => carry(g, Math.min(1, dt*1.4)))) F.timer -= dt;
-      if (F.timer <= 0){ g.state = "carried"; p.cage = null; p.res = null; g.place = null; backOff(p, away(p), g); F.state = "backP"; } return; }
+      if (F.timer <= 0){ g.state = "carried"; p.cage = null; p.res = null; g.place = null; if (p.ncy) impNcyFree(p); backOff(p, away(p), g); F.state = "backP"; } return; }
     case "backP": carry(T_.cage, 1); if (drive(true)){ T_.dir = sdir(); route(S.stackAt, T_.dir, T_.cage); F.state = "toStackE"; } return;
     case "toStackE": carry(T_.cage, 1); if (drive(false)){ F.state = "dropS"; F.timer = 5; } return;
     case "dropS": { const g = T_.cage, to = stackPos(S.stack.length), base = S.stackAt.zone && T_.dir.x ? Math.PI/2 : 0; face(T_.dir); if (work(() => settle(g, to, Math.min(1, dt*1.4), base))) F.timer -= dt; // in a drawn zone it stays the way round it came
@@ -2251,6 +2350,12 @@ function impNoTruck(S, dt){ // no truck on the plan: cages simply appear at thei
   }
 }
 function impCageEl(S, g){ // a G-can or dox cage you can see filling up and emptying
+  if (g.ncy && g.kind !== "ncan"){ const {w, h} = g; let d; // a pallet (wooden base, wrapped load) or a long box (cardboard, tape)
+    if (g.kind === "pal") d = `<rect class="ncy-pb" width="${w}" height="${h}" rx=".04"/><rect class="ncy-pw" x=".1" y=".1" width="${r2(w - .2)}" height="${r2(h - .2)}" rx=".05"/>` +
+      `<path class="ncy-wrap" d="M.18 .32L${r2(w - .32)} ${r2(h - .18)}M.18 ${r2(h*.62)}L${r2(w*.55)} ${r2(h - .18)}M${r2(w*.42)} .18L${r2(w - .18)} ${r2(h*.5)}"/><text class="ncy-t" x="${w/2}" y="${h/2}" font-size=".3">PAL</text>`;
+    else d = `<rect class="ncy-bx" width="${w}" height="${h}" rx=".04"/><rect class="ncy-tape" x=".05" y="${r2(h/2 - .07)}" width="${r2(w - .1)}" height=".14"/><text class="ncy-t" x="${w/2}" y="${r2(h/2)}" font-size=".28">L-NCY</text>`;
+    g.el = svgG(d); g.el.setAttribute("class", "sim-cage ncy"); g.el.style.display = "none"; S.veh.appendChild(g.el); g.cellEls = []; g.cells = 0;
+    g.badge = svgG(""); g.badge.style.display = "none"; S.top.appendChild(g.badge); g.txt = {textContent:""}; return; }
   const fake = {type: g.kind === "dox" ? "doxcage" : "gcan", w:g.w, h:g.h, r:0, label:g.label};
   let dots = ""; const top = g.kind === "dox" ? g.h*.58 : g.h*.6, cols = Math.max(3, Math.floor((g.w - .3)/(g.kind === "dox" ? .3 : .42))), rows = Math.max(1, Math.floor((g.h - top - .12)/.34));
   const cw = (g.w - .3)/cols; g.cells = cols*rows;
@@ -2296,7 +2401,7 @@ function impSetAway(S, v, away){ // someone leaves the floor or comes back, also
 function impEstimate(S){ // planning numbers from the current layout and settings
   const c = sim.cfg, ready = S.places.map(p => ({pos:{x:p.x, y:p.y}, w:p.w, h:p.h}));
   S.off = S.agents.filter(a => a.role === "off").length;
-  const avgCan = (c.canMin + c.canMax)/2, avgDox = (c.doxMin + c.doxMax)/2, nG = S.cans.filter(g => g.kind === "gcan").length, offMin = nG*avgCan + (S.cans.length - nG)*avgDox;
+  const avgCan = (c.canMin + c.canMax)/2, avgDox = (c.doxMin + c.doxMax)/2, nG = S.cans.filter(g => g.kind === "gcan").length, offMin = nG*avgCan + S.cans.filter(g => g.kind === "dox").length*avgDox; // L-NCY and pallets are not offloaded at the belt
   S.offRate = S.off && offMin ? S.total/(offMin/S.off)*60 : 0; // pieces an hour with the agents offloading
   S.beltCap = c.belt*3600/GAP; S.flow = Math.min(S.offRate, S.beltCap);
   S.perBay = S.vans.length ? S.flow/S.vans.length : 0;
@@ -2367,7 +2472,8 @@ function impStep(S, dt){
   for (const d of S.drivers) if (d.van && !d.van.away) impDriver(S, d, dt);
   S.blocked = 0; for (const a of S.agents) impAgent(S, a, dt);
   const cut = sim.t - 300; while (S.onLog.length && S.onLog[0] < cut) S.onLog.shift();
-  S.done = S.onN > 0 && !S.boxes.length && S.cans.every(g => !g.q.length) && S.agents.every(a => !a.carry && !a.load.length) && S.drivers.every(d => !d.carry) && S.vans.every(v => v.away || !v.pile.length) && (S.noTruck || S.trucks.every(t => t.state === "gone"));
+  S.done = S.onN > 0 && !S.boxes.length && S.cans.every(g => !g.q.length) && S.agents.every(a => !a.carry && !a.load.length) && S.drivers.every(d => !d.carry) && S.vans.every(v => v.away || !v.pile.length) && (S.noTruck || S.trucks.every(t => t.state === "gone"))
+    && (!S.ncy || impNcyDone(S)); // and every L-NCY and pallet is lined up by the wall
 }
 function impDriver(S, d, dt){
   const c = sim.cfg, v = d.van, walk = WALK*dt;
@@ -2495,7 +2601,12 @@ function impHelpNext(S, a, dt){
   if (Math.hypot(a.pos.x - base.x, a.pos.y - base.y) > .25){ if (!a.path.length) go(S, a, base); follow(a, WALK*dt); } else a.path = [];
 }
 const impCageMin = S => sim.cfg.truckMin*60/Math.max(1, sim.cfg.cansPer + sim.cfg.doxPer); // forklift seconds for each cage
+function impNcyInner(S){ // pallets still packed in an NCY G-can stand in it, 3 by 2
+  for (const g of S.cans){ if (g.state !== "inCan" || !g.parent) continue; const c = g.parent, i = c.inside.indexOf(g), sc = c.sc || 1, ca = Math.cos(c.ang), sa = Math.sin(c.ang);
+    const lx = ((i % 3) - 1)*1.42*sc, ly = ((Math.floor(i/3) % 2) - .5)*1.3*sc; g.pos = {x:c.pos.x + lx*ca - ly*sa, y:c.pos.y + lx*sa + ly*ca}; g.ang = c.ang; g.sc = sc; }
+}
 function impTruckCargo(S){ // cages still in the truck ride along with it
+  if (S.ncy) impNcyInner(S);
   const t = S.truck; if (!t) return;
   t.slots.forEach((g, i) => { if (!g || !(g.state === "truck" || g.state === "booked" || g.state === "back")) return;
     const s = impSlot(t, i, S.dock); g.pos = {x:s.x, y:s.y}; g.ang = t.ang; g.sc = slotScale(g, s, S.dock); });
@@ -2544,7 +2655,7 @@ function impDraw(S){
       dv.setAttribute("transform", `translate(${r2(x - .55)} ${r2(y - .72)})`); } }
   for (const g of S.cans){
     const inT = g.state === "truck" || g.state === "booked" || g.state === "back";
-    const show = g.state !== "gone" && !(inT && (S.noTruck || !g.truck || g.truck.state === "wait" || g.truck.state === "gone"));
+    const show = g.state === "inCan" ? !!(g.parent && g.parent.shown) : g.state !== "gone" && !(inT && (S.noTruck || !g.truck || g.truck.state === "wait" || g.truck.state === "gone")); g.shown = show;
     g.el.style.display = show ? "" : "none"; if (!show){ g.badge.style.display = "none"; continue; }
     g.el.setAttribute("transform", `translate(${r2(g.pos.x)} ${r2(g.pos.y)}) rotate(${r2(g.ang*180/Math.PI)}) scale(${r2(g.sc)}) translate(${r2(-g.w/2)} ${r2(-g.h/2)})`);
     const n = g.q.length; if (g.lastN !== n){ g.lastN = n; const k = Math.ceil(n/g.n0*g.cells); g.cellEls.forEach((e, i) => { e.style.display = i < k ? "" : "none"; }); }
@@ -2552,7 +2663,7 @@ function impDraw(S){
     if (atP){ g.badge.setAttribute("transform", `translate(${r2(g.pos.x)} ${r2(g.pos.y + (g.pos.y < BELT.y ? -1 : 1)*(g.h/2 + .65))})`); const s = n ? `${n} left` : "EMPTY"; if (g.txt.textContent !== s) g.txt.textContent = s; }
   }
   for (const F of S.forks){ F.el.setAttribute("transform", `translate(${r2(F.pos.x)} ${r2(F.pos.y)}) rotate(${Math.round(F.ang*180/Math.PI + 180)}) translate(${r2(-F.w/2)} ${r2(-F.h/2)})`);
-    const t = F.aside ? "GIVING WAY" : F.blockT >= 1 && F.state !== "idle" ? "KEEPING 2 m" : ""; // shows the 2 m safety rule at work
+    const t = F.aside ? "GIVING WAY" : F.blockT >= 1 && F.state !== "idle" ? "WAITING" : ""; // waiting for the other forklift to pass
     if (!F.tag){ F.tag = svgG(`<rect y="-.33" height=".66" rx=".33"/><text y="0"></text>`); F.tag.setAttribute("class", "sim-role fgap"); S.top.appendChild(F.tag); }
     F.tag.style.display = t ? "" : "none";
     if (t){ if (F.tagLast !== t){ F.tagLast = t; F.tag.querySelector("text").textContent = t; const w = .55 + t.length*.3, r = F.tag.querySelector("rect"); r.setAttribute("width", r2(w)); r.setAttribute("x", r2(-w/2)); }
@@ -2569,7 +2680,7 @@ function impUI(S){ // status, tiles and estimate for the panel
   else if (!S.total){ cls = "warn"; msg = "This shift has no inbound volume. Pick another day or shift in the Planning table, or type in a volume."; }
   else if (!S.places.length){ cls = "bad"; msg = "There is no clear space beside the right end of the belt for the G-cans. Put a G-can there on the plan, or make some room, then press Reset."; }
   else if (!S.agents.length){ cls = "bad"; msg = "There are no operation agents, so nobody can offload the G-cans. Add two from the left panel."; }
-  else if (S.done) msg = `<b>Finished at ${hhmm(impWindow(c).start + sim.t/60)}</b> after ${fmtClock(sim.t)} of shift time` + (sim.t > impWindow(c).raw*3600 ? ` — <b>${fmtClock(sim.t - impWindow(c).raw*3600)} after the sort window ends</b>.` : `, inside the sort window.`) + ` ${fmtN(S.loadedN)} boxes are in the vans` + (mat ? ` and <b>${fmtN(mat)} are waiting on the mats</b> for ${pl(awayV.length, "driver")} who ${awayV.length === 1 ? "is" : "are"} away.` : ".") + (S.missed ? ` ${fmtN(S.missed)} reached the end of the belt and were walked back.` : "");
+  else if (S.done) msg = `<b>Finished at ${hhmm(impWindow(c).start + sim.t/60)}</b> after ${fmtClock(sim.t)} of shift time` + (sim.t > impWindow(c).raw*3600 ? ` — <b>${fmtClock(sim.t - impWindow(c).raw*3600)} after the sort window ends</b>.` : `, inside the sort window.`) + ` ${fmtN(S.loadedN)} boxes are in the vans` + (mat ? ` and <b>${fmtN(mat)} are waiting on the mats</b> for ${pl(awayV.length, "driver")} who ${awayV.length === 1 ? "is" : "are"} away.` : ".") + (S.missed ? ` ${fmtN(S.missed)} reached the end of the belt and were walked back.` : "") + (S.ncy && S.ncyN ? ` ${fmtN(S.ncySorted)} L-NCY and pallets are lined up by the wall.` : "") + (S.ncyLeft ? ` <b>${fmtN(S.ncyLeft)} stayed on the trucks: the ${esc(S.ncyZone.label)} zone was full.</b>` : "") + (S.ncyStay ? ` <b>${fmtN(S.ncyStay)} wait in the drop strip: no room left by the wall.</b>` : "");
   else if (S.stopped){ cls = "warn"; msg = `<b>Belt stopped:</b> ${S.endQ.length} boxes at its end. The ${S.clearers.size} nearest agent${S.clearers.size === 1 ? " is" : "s are"} taking them to the drivers; the belt starts again when the end is clear.`; }
   else if (S.blocked && S.endQ.length > 20){ cls = "bad"; msg = `<b>The belt is full.</b> Boxes nobody took have backed up from the left end. Put an agent on the empty bays.`; }
   else if (S.uncovered.length){ cls = "bad"; const u = S.uncovered.reduce((t, g) => t.concat(g.vans), []); msg = `<b>Nobody is covering bay${u.length === 1 ? "" : "s"} ${list(u)}.</b> Their boxes ride to the end of the belt. Add ${pl(S.uncovered.length, "operation agent")}, or raise “Empty bays one agent covers”.`; }
@@ -2578,10 +2689,11 @@ function impUI(S){ // status, tiles and estimate for the panel
   else if (tk && tk.state === "in") msg = `<b>Truck ${tk.k + 1} of ${nT}</b> is backing in${S.dock.door ? ` through the ${esc(S.dock.door.name.toLowerCase())}` : ""}.`;
   else if (tk && (tk.state === "closing" || tk.state === "out")) msg = tk.state === "closing" ? `<b>Truck ${tk.k + 1}</b> is unloaded. Its driver closes the side curtain, then drives out.` + (S.cans.some(g => g.state === "ready" && g.q.length) ? " The agents keep offloading the cages at the belt." : "") : `<b>Truck ${tk.k + 1}</b> is unloaded and driving out.` + (S.cans.some(g => g.state === "ready" && g.q.length) ? " The agents keep offloading the cages at the belt." : "");
   else if (tk && tk.state === "opening") msg = tk.doors > 0 ? `<b>Truck ${tk.k + 1}</b>: the driver pulls the side curtain open. The forklifts wait beside the truck.` : `<b>Truck ${tk.k + 1}</b> is in the bay. The driver gets out and undoes the curtain straps.`;
-  else if (tk && tk.state === "open" && tk.slots.some(g => g && (g.state === "truck" || g.state === "booked"))){ const all = tk.slots.filter(g => g && g.truck === tk && g.state !== "back").length + tk.slots.filter(g => !g).length, still = tk.slots.filter(g => g && (g.state === "truck" || g.state === "booked")).length;
-    msg = `Forklifts are unloading <b>truck ${tk.k + 1} of ${nT}</b>: ${all - still} of ${all} cages out, from the side of the truck.` + (S.forks.some(F => F.task && F.task.kind === "clear") ? " An empty cage is moved to the empties stack to free its place." : "") + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.buf) ? ` The places at the belt are taken, so the extra cages go to the <b>${esc(S.bufZones[0].label)}</b> zone.` : ""); }
+  else if (tk && tk.state === "open" && tk.slots.some(g => g && (g.state === "booked" || (g.state === "truck" && !(g.ncy && tk.stuck))))){ const all = tk.slots.filter(g => g && g.truck === tk && g.state !== "back").length + tk.slots.filter(g => !g).length, still = tk.slots.filter(g => g && (g.state === "truck" || g.state === "booked")).length;
+    msg = `Forklifts are unloading <b>truck ${tk.k + 1} of ${nT}</b>: ${all - still} of ${all} ${tk.slots.some(g => g && g.ncy) ? "loads" : "cages"} out, from the side of the truck.` + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.ncy) ? ` L-NCY and pallets go to the drop strip of the <b>${esc(S.ncyZone.label)}</b> zone.` : "") + (S.forks.some(F => F.task && F.task.kind === "clear") ? " An empty cage is moved to the empties stack to free its place." : "") + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.buf) ? ` The places at the belt are taken, so the extra cages go to the <b>${esc(S.bufZones[0].label)}</b> zone.` : ""); }
   else if (tk && tk.state === "open" && S.forks.some(F => F.task && F.task.kind === "reload")) msg = `Forklifts are loading the empty cages into <b>truck ${tk.k + 1}</b> to take them away.`;
   else if (S.forks.some(F => F.task && F.task.kind === "refill")) msg = `A forklift brings a full cage from the <b>${esc(S.bufZones[0].label)}</b> zone to the free place at the belt.`;
+  else if (S.ncy && S.forks.some(F => F.task && (F.task.kind === "sort" || F.task.kind === "unpack"))) msg = `Between trucks, a forklift lines up the L-NCY and pallets along the wall of the <b>${esc(S.ncyZone.label)}</b> zone: <b>${S.ncySorted} of ${S.ncyN}</b> done.` + (S.forks.some(F => F.task && F.task.kind === "unpack") ? " It takes the pallets out of an NCY G-can one by one." : "");
   else if (!left && S.boxes.length + mat) msg = "The cages are empty. The last boxes are being sorted and loaded.";
   else if (!tk && S.trucks.some(t => t.state === "wait") && !S.cans.some(g => (g.state === "ready" && g.q.length) || g.state === "held" || g.state === "fetch")){ const nx = S.trucks.find(t => t.state === "wait");
     if (nx.arrive > sim.t + 1){ cls = "warn"; msg = `The cages at the belt are empty. <b>Waiting for truck ${nx.k + 1}</b>, due at ${fmtClock(nx.arrive)}.`; } else msg = `<b>Truck ${nx.k + 1} of ${nT}</b> is arriving.`; }
@@ -2589,7 +2701,7 @@ function impUI(S){ // status, tiles and estimate for the panel
   else msg = "Flowing well. Every driver is at their bay.";
   const win = Math.min(sim.t, 300), rate = win > 5 ? S.onLog.length/win*3600 : 0;
   const unl = S.trucks.filter(t => t.state === "out" || t.state === "gone" || (t.state === "closing")).length, atBelt = S.cans.filter(g => g.state === "ready" && g.q.length).length;
-  const tiles = [[S.noTruck ? "—" : `${unl} / ${nT}`, "Trucks unloaded"], [`${atBelt} / ${S.places.length}`, "Full cages at the belt"], ...(S.buf.length ? [[`${S.cans.filter(g => g.state === "held").length} / ${S.buf.length}`, "Full cages in the extra zone"]] : []), [fmtN(left), "Boxes still in cages"], [fmtN(S.boxes.length), "Boxes on the belt"], [fmtN(S.loadedN), "Boxes in the vans"], [fmtN(mat), "Boxes on the mats"],
+  const tiles = [[S.noTruck ? "—" : `${unl} / ${nT}`, "Trucks unloaded"], [`${atBelt} / ${S.places.length}`, "Full cages at the belt"], ...(S.buf.length ? [[`${S.cans.filter(g => g.state === "held").length} / ${S.buf.length}`, "Full cages in the extra zone"]] : []), ...(S.ncy ? [[`${S.ncySorted} / ${S.ncyN}`, "L-NCY & pallets lined up"]] : []), [fmtN(left), "Boxes still in cages"], [fmtN(S.boxes.length), "Boxes on the belt"], [fmtN(S.loadedN), "Boxes in the vans"], [fmtN(mat), "Boxes on the mats"],
     [fmtN(S.opsMat), "Put on mats by agents"], [fmtN(S.missed), "Rode to the end of the belt"], [S.stops ? `${S.stops} · ${fmtClock(S.stopTime + (S.stopped ? sim.t - S.stop0 : 0))}` : "0", "Belt stops · time stopped"], [`${here} / ${n}`, "Drivers in the warehouse"]];
   const est = impPlanCard(S);
     (S.baysPer < sim.cfg.perCover && awayV.length ? ` — <b>fewer than the ${sim.cfg.perCover} you set</b>.` : ".") + `<br>Agents: <b>${S.off}</b> offloading · <b>${cover}</b> covering bays · <b>${help}</b> helping.<br>Best-case time to finish (nothing missed): <b>${isFinite(S.eta) ? fmtClock(S.eta) : "—"}</b>`;
@@ -2620,6 +2732,8 @@ const IMP_PARAMS = [
   ["canBoxes", "COY boxes in each G-can", 10, 400, 5, "pcs", ""],
   ["doxPer", "Flyer (Dox) cages on each truck", 0, 4, 1, "", ""],
   ["doxItems", "Flyers in each Dox cage", 10, 400, 10, "pcs", ""],
+  ["ncyLoose", "L-NCY / pallets loose on each truck", 0, 12, 1, "pcs", "Usually 1–2 pallets or a few long boxes. They go to the heavy-weight & NCY zone, not the belt"],
+  ["ncyCan", "Pallets packed in one NCY G-can", 1, 8, 1, "pcs", "When a shift has more L-NCY and pallets than the trucks take loose, the rest come in G-cans, about 5–6 each"],
   ["#", "Work standards"],
   ["canMin", "One agent offloads a G-can in: at least", 1, 60, 1, "min", ""],
   ["canMax", "…at most", 1, 60, 1, "min", "Each G-can takes a time between these two"],
@@ -2679,15 +2793,19 @@ function impCfgLoad(){ // saved settings, merged over the standard ones so new s
     for (const k in IMP_DEF){ if (s[k] == null || typeof s[k] !== typeof IMP_DEF[k]) continue;
       if (IMP_DEF[k] && typeof IMP_DEF[k] === "object" && !Array.isArray(IMP_DEF[k])) c[k] = Object.assign({}, IMP_DEF[k], s[k]);
       else if (Array.isArray(IMP_DEF[k])) c[k] = Array.isArray(s[k]) && s[k].length === IMP_DEF[k].length ? s[k] : c[k];
-      else c[k] = s[k]; } } catch(_){}
+      else c[k] = s[k]; }
+    if (!(s.cfgV >= 2) && s.doxItems === 160) c.doxItems = IMP_DEF.doxItems; // the standard became 120 flyers a Dox cage (Dec 2026)
+    c.cfgV = IMP_DEF.cfgV; } catch(_){}
 }
 function impDop(c, away){ // the DOP sheet for the chosen shift: volumes from the forecast and mix, hours from the standard rates
   const row = c.week[c.day] || [], o = c.cyc === "b" ? 3 : 0, vol = Math.max(0, +row[o] || 0), m = c.mix, pc = v => Math.round(vol*(+v || 0)/100);
-  const coy = pc(m.coy), flyers = pc(m.fly), sncy = pc(m.sncy), lncy = pc(m.lncy), pal = pc(m.pal);
+  const coy = pc(m.coy), flyers = pc(m.fly), sncy = pc(m.sncy), nw = ((c.ncyWeek || [])[c.day] || [])[c.cyc === "b" ? 1 : 0], sh = (+m.lncy || 0) + (+m.pal || 0);
+  const nl = nw != null && nw !== "" && isFinite(+nw) ? Math.max(0, Math.round(+nw)) : pc(m.lncy) + pc(m.pal), lncy = sh ? Math.round(nl*(+m.lncy || 0)/sh) : 0, pal = nl - lncy; // L-NCY + pallets: the DOP's own count for the shift, split by the mix
   const gcans = coy ? Math.ceil(coy/Math.max(1, c.canBoxes)) : 0, dox = flyers ? Math.ceil(flyers/Math.max(1, c.doxItems)) : 0;
   const trucks = gcans + dox ? Math.max(1, Math.ceil(gcans/Math.max(1, c.cansPer)), Math.ceil(dox/Math.max(1, c.doxCap))) : 0;
   const D = {vol, coy, flyers, sncy, lncy, pal, nl:lncy + pal, gcans, dox, sncyCages: sncy ? Math.ceil(sncy/Math.max(1, c.sncyCage)) : 0, mp:Math.round(vol*c.multi/100/Math.max(1, c.mpPal)),
-    empties:c.empties, debag:Math.round(flyers*c.debag/100), bags: flyers ? Math.ceil(flyers/Math.max(1, c.flyBag)) : 0, routes: away == null ? 0 : away, trucks, unloadUnits:gcans + dox + lncy + pal};
+    empties:c.empties, debag:Math.round(flyers*c.debag/100), bags: flyers ? Math.ceil(flyers/Math.max(1, c.flyBag)) : 0, routes: away == null ? 0 : away, trucks, unloadUnits:gcans + dox + lncy + pal,
+    ncyCans: Math.ceil(Math.max(0, lncy + pal - trucks*Math.max(0, Math.round(c.ncyLoose)))/Math.max(1, Math.round(c.ncyCan)))}; // what the trucks cannot take loose comes packed in NCY G-cans
   const W = impWindow({winStart:row[o + 1], winEnd:row[o + 2]}), eff = clamp(c.eff, 10, 100)/100;
   const steps = DOP_STEPS.map(([id, act, name, drv]) => { const auto = D[drv] || 0, ov = c.vol[id], v = ov != null && ov !== "" ? +ov : auto, rate = +c.rates[id] || 0;
     const hrs = rate ? v/rate : 0, staff = id === "route" ? hrs : W.h ? hrs/(W.h*eff) : 0; return {id, act, name, drv, auto, v, over: ov != null && ov !== "", rate, hrs, staff}; });
@@ -2699,7 +2817,7 @@ function impSyncDop(c){ // DOP mode: the simulation's freight, window and times 
   if (c.src !== "dop") { c.canTotal = 0; c.doxTotal = 0; return; }
   const P = impDop(c, 0), D = P.D, r = c.rates, eff = clamp(c.eff, 10, 100)/100, row = c.week[c.day] || [], o = c.cyc === "b" ? 3 : 0, vary = clamp(c.vary, 0, 50)/100;
   c.winStart = row[o + 1] || c.winStart; c.winEnd = row[o + 2] || c.winEnd;
-  c.trucks = D.trucks; c.canTotal = D.gcans; c.doxTotal = D.dox; c.coyTotal = D.coy; c.flyTotal = D.flyers;
+  c.trucks = D.trucks; c.canTotal = D.gcans; c.doxTotal = D.dox; c.coyTotal = D.coy; c.flyTotal = D.flyers; c.ncyTotal = D.nl; c.ncyPal = D.pal; c.ncyL = D.lncy;
   c.doxPer = D.trucks ? Math.max(D.dox ? 1 : 0, Math.ceil(D.dox/D.trucks)) : 0;
   const perCan = D.gcans ? D.coy/D.gcans : c.canBoxes, perDox = D.dox ? D.flyers/D.dox : c.doxItems, h = (x, y) => (+y ? 1/+y : 0)*x;
   const canMin = 60*(h(1, r.open) + h(perCan, r.coy) + h(1, r.close) + h(1, r.repE))/eff;                      // one agent, one G-can
@@ -2711,14 +2829,28 @@ function impSyncDop(c){ // DOP mode: the simulation's freight, window and times 
   c.perCover = Math.max(1, Math.floor(+r.route || 4));
   c.canBoxesAvg = Math.round(perCan); c.doxItemsAvg = Math.round(perDox);
 }
-function impCargoPlan(c){ // what each truck carries: [[boxes in each G-can], [flyers in each Dox cage]]
-  if (c.src !== "dop" || !(c.canTotal + c.doxTotal)) return Array.from({length:c.trucks}, () => [Array(c.cansPer).fill(c.canBoxes), Array(c.doxPer).fill(c.doxItems)]);
-  const T = Math.max(1, c.trucks), out = Array.from({length:T}, () => [[], []]), split = (tot, n) => Array.from({length:n}, (_, i) => Math.floor(tot/n) + (i < tot % n ? 1 : 0));
-  const cans = split(c.coyTotal, c.canTotal), dox = split(c.flyTotal, c.doxTotal);
-  let t = 0; cans.forEach(n => { while (out[t][0].length >= c.cansPer && t < T - 1) t++; out[t][0].push(n); });
-  dox.forEach((n, i) => out[i % T][1].push(n));
+function impCargoPlan(c){ // what each truck carries: [[boxes in each G-can], [flyers in each Dox cage], [L-NCY "l", pallet "p", or an NCY G-can: the list of what is in it]]
+  let out;
+  if (c.src !== "dop" || !(c.canTotal + c.doxTotal)) out = Array.from({length:c.trucks}, () => [Array(c.cansPer).fill(c.canBoxes), Array(c.doxPer).fill(c.doxItems)]);
+  else { const T = Math.max(1, c.trucks), split = (tot, n) => Array.from({length:n}, (_, i) => Math.floor(tot/n) + (i < tot % n ? 1 : 0)); out = Array.from({length:T}, () => [[], []]);
+    const cans = split(c.coyTotal, c.canTotal), dox = split(c.flyTotal, c.doxTotal);
+    let t = 0; cans.forEach(n => { while (out[t][0].length >= c.cansPer && t < T - 1) t++; out[t][0].push(n); });
+    dox.forEach((n, i) => out[i % T][1].push(n)); }
+  const ncy = impNcyPlan(c, out.length); out.forEach((t, i) => t.push(ncy[i]));
   return out;
 }
+function impNcyPlan(c, T){ // L-NCY and pallets (DOP): up to ncyLoose ride loose on each truck, the rest come packed ncyCan to an NCY G-can
+  const out = Array.from({length:T}, () => []); if (!T) return out;
+  const loose = Math.max(0, Math.round(c.ncyLoose)), per = Math.max(1, Math.round(c.ncyCan));
+  let L, P; if (c.src === "dop" && c.canTotal + c.doxTotal){ L = c.ncyL || 0; P = c.ncyPal || 0; } else { L = Math.ceil(loose*T/2); P = loose*T - L; }
+  const extra = Math.max(0, L + P - loose*T), k = extra ? Math.ceil(extra/per) : 0, packed = [];
+  for (let i = 0; i < extra; i++){ if (P > 0){ P--; packed.push("p"); } else { L--; packed.push("l"); } } // pallets go in the G-cans first
+  for (let i = 0, acc = 0, n = L + P; i < n; i++){ acc += L; let x = "p"; if (acc >= n){ acc -= n; x = "l"; } out[i % T].push(x); } // long boxes and pallets mixed, truck after truck
+  for (let j = 0, s0 = 0; j < k; j++){ const m = Math.floor(extra/k) + (j < extra % k ? 1 : 0); out[Math.min(T - 1, Math.floor((j + .5)*T/k))].push(packed.slice(s0, s0 + m)); s0 += m; } // spread over the shift
+  return out;
+}
+const impNcyT = () => { const c = sim.cfg, r = c.rates || {}, eff = clamp(c.eff, 10, 100)/100, s = v => +v ? 3600/+v/eff : 60; // forklift seconds for one L-NCY or pallet:
+  return {unl:s(r.unl), sort:s(r.repN)}; }; // lifting it off the truck (DOP unload rate), and lining it up in the heavy-weight staging area (DOP reposition rate)
 const impTotals = c => c.src === "dop" ? {cans:c.canTotal, dox:c.doxTotal} : {cans:c.trucks*c.cansPer, dox:c.trucks*c.doxPer};
 function impSetPath(path, raw){ // a cell of the DOP tables changed
   const c = sim.cfgs.import, ks = path.split("."); let o = c; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]];
@@ -2840,7 +2972,7 @@ function impCheckHTML(S, P){ // what the simulation showed
   return `<h3>Simulation check</h3><ul class="pt-check">${li.map(s => `<li>${s}</li>`).join("")}</ul>`;
 }
 /* ───────── Live control: settings changed while the simulation runs apply from that moment ───────── */
-const FREIGHT_KEYS = ["trucks", "gap", "cansPer", "doxPer", "canBoxes", "doxItems", "doxCap", "eff"];
+const FREIGHT_KEYS = ["trucks", "gap", "cansPer", "doxPer", "canBoxes", "doxItems", "doxCap", "eff", "ncyLoose", "ncyCan"];
 function impLive(S, k){
   const c = sim.cfg;
   if (k === "perCover") impRegroup(S);
@@ -2901,17 +3033,16 @@ function impForksTo(S, n){ // forklifts join, or leave once they have finished t
 }
 function impRefreight(S){ // trucks that have not arrived yet take the new freight settings, and trucks are added or taken off the schedule
   const c = sim.cfg, here = S.trucks.filter(t => t.state !== "wait"), waiting = S.trucks.filter(t => t.state === "wait");
-  for (const t of waiting){ t.slots.forEach(g => { if (!g) return; g.q.forEach(k => S.vans[k].total--); g.state = "gone"; g.el && g.el.remove(); g.badge && g.badge.remove(); }); t.el && t.el.remove(); }
+  for (const t of waiting){ impTruckItems(t).forEach(g => { g.q.forEach(k => S.vans[k].total--); g.state = "gone"; g.el && g.el.remove(); g.badge && g.badge.remove(); }); t.el && t.el.remove(); }
   const gone = new Set(waiting); S.cans = S.cans.filter(g => !gone.has(g.truck)); S.trucks = here.slice();
   const f0 = S.forks[0] && S.forks[0].el;
   const cargo = impCargoPlan(c);
   for (let k = here.length; k < Math.max(cargo.length, here.length); k++){
-    const plan = cargo[k] || [[], []], slots = []; plan[0].forEach((n, i) => slots.push(S.mkCage("gcan", n, null, i))); plan[1].forEach((n, i) => slots.push(S.mkCage("dox", n, null, i)));
-    const tr = {k, slots, arrive:k*c.gap*60, state:"wait", pos:{x:0, y:0}, ang:0, path:[], doors:0, timer:0, lock:null};
-    slots.forEach(g => { g.truck = tr; impCageEl(S, g); if (f0) S.veh.insertBefore(g.el, f0); }); tr.n0 = slots.reduce((n, g) => n + g.q.length, 0);
-    S.cans.push(...slots); S.trucks.push(tr); if (S.dock){ impTruckEl(S, tr); S.veh.insertBefore(tr.el, S.veh.firstChild); }
+    const tr = impLoadTruck(S, k, cargo[k] || [[], [], []]), all = impTruckItems(tr);
+    all.forEach(g => { impCageEl(S, g); if (f0) S.veh.insertBefore(g.el, f0); });
+    S.cans.push(...all); S.trucks.push(tr); if (S.dock){ impTruckEl(S, tr); S.veh.insertBefore(tr.el, S.veh.firstChild); }
   }
-  S.total = S.trucks.reduce((n, t) => n + t.n0, 0);
+  S.total = S.trucks.reduce((n, t) => n + t.n0, 0); S.ncyN = S.cans.filter(g => g.ncy && g.kind !== "ncan").length;
 }
 function commitLive(){ // like commit(), but the simulation keeps running
   const j = JSON.stringify(items); if (j === hist[hIdx]) return;
@@ -2942,12 +3073,13 @@ function impScenarioHTML(S){ // the scenario as a sentence; the blue numbers can
         <select class="sc-n sc-s" data-sel="cyc">${Object.entries(CYC).map(([k, v]) => `<option value="${k}"${k === c.cyc ? " selected" : ""}>${v}</option>`).join("")}</select>:
         ${blue(`week.${c.day}.${o}`, row[o], 5)} pieces from ${blue(`week.${c.day}.${o + 1}`, row[o + 1], 0, "time")} to ${blue(`week.${c.day}.${o + 2}`, row[o + 2], 0, "time")}.
         That is <b>${D.gcans}</b> G-cans (about ${c.canBoxesAvg || c.canBoxes} COY boxes each) and <b>${D.dox}</b> Dox cages on <b>${D.trucks}</b> trucks, ${n("gap")} min apart, ${n("cansPer", 1)} G-cans a truck.</p>
-      <p>${n("forks", 1)} forklift(s) unload each truck (about ${(+c.truckMin).toFixed(1)} min with one, from the DOP rates) and put each cage at its place by the belt. Agents start as soon as the first G-can is down.</p>
+      ${S.ncy ? `<p><b>${D.nl}</b> L-NCY and pallets come too (${blue(`ncyWeek.${c.day}.${o ? 1 : 0}`, D.nl, 3)} in the DOP for this shift: ${D.lncy} long boxes, ${D.pal} pallets). Up to ${n("ncyLoose", 1)} ride loose on each truck; the rest come packed ${n("ncyCan", 1)} to an NCY G-can (<b>${D.ncyCans}</b>). They go to the <b>${esc(S.ncyZone.label)}</b> zone, never to the belt.</p>` : ""}
+      <p>${n("forks", 1)} forklift(s) unload each truck (about ${(+c.truckMin).toFixed(1)} min with one, from the DOP rates) and put each cage at its place by the belt. Agents start as soon as the first G-can is down.${S.ncy ? ` Between trucks, a forklift with free time lines the L-NCY and pallets up along the wall, one by one (DOP: unload ${fmtN(c.rates.unl)}/h, reposition ${fmtN(c.rates.repN)}/h).` : ""}</p>
       <p>${n("agents", 2)} operation agents work the floor: ${n("offN", 1)} offload (about ${mid(c.canMin, c.canMax)} min a G-can, ${mid(c.doxMin, c.doxMax)} min a Dox cage) and the rest cover empty bays, up to ${c.perCover} bays each.</p>
       <p>The belt stops when ${n("stopAt", 2)} boxes wait at its end. The ${n("clearN", 1)} nearest agents take them to the drivers, then it starts again.</p></div>`;
   }
   return `<div class="sim-scn"><h3>Scenario <small>change the blue numbers</small></h3>
-    <p>${n("trucks", 1)} truck(s) arrive ${n("gap")} min apart, from ${n("winStart")}. Each brings ${n("cansPer", 1)} G-cans of ${n("canBoxes")} COY boxes and ${n("doxPer", 1)} Dox cage(s) of ${n("doxItems")} flyers.</p>
+    <p>${n("trucks", 1)} truck(s) arrive ${n("gap")} min apart, from ${n("winStart")}. Each brings ${n("cansPer", 1)} G-cans of ${n("canBoxes")} COY boxes and ${n("doxPer", 1)} Dox cage(s) of ${n("doxItems")} flyers${S.ncy ? `, plus ${n("ncyLoose", 1)} L-NCY / pallets for the <b>${esc(S.ncyZone.label)}</b> zone` : ""}.</p>
     <p>${n("forks", 1)} forklift(s) unload a truck in about ${n("truckMin", 2)} min and put each cage at its place by the belt. Agents start as soon as the first G-can is down.</p>
     <p>${n("agents", 2)} operation agents work the floor: ${n("offN", 1)} offload (one G-can takes ${n("canMin", 2)}–${n("canMax", 2)} min, up to ${n("cansPerAgent", 2)} cages each) and the rest cover empty bays, up to ${n("perCover", 1)} bays each.</p>
     <p>The belt stops when ${n("stopAt", 2)} boxes wait at its end. The ${n("clearN", 1)} nearest agents take them to the drivers, then it starts again.</p></div>`;
@@ -3009,24 +3141,29 @@ function impShiftHTML(){
   const wk = c.week.map((r, i) => `<tr class="${i === c.day ? "pt-selrow" : ""}"><td>${DAYS[i]}</td>
       <td class="${sel(i, "a") ? "pt-selc" : ""}"><input type="radio" name="pt-shift" data-d="${i}" data-c="a"${sel(i, "a") ? " checked" : ""} aria-label="Simulate ${DAYS[i]} A-cycle"> ${ptNum(`week.${i}.0`, r[0])}</td><td>${ptTime(`week.${i}.1`, r[1])}</td><td>${ptTime(`week.${i}.2`, r[2])}</td>
       <td class="${sel(i, "b") ? "pt-selc" : ""}"><input type="radio" name="pt-shift" data-d="${i}" data-c="b"${sel(i, "b") ? " checked" : ""} aria-label="Simulate ${DAYS[i]} B-cycle"> ${ptNum(`week.${i}.3`, r[3])}</td><td>${ptTime(`week.${i}.4`, r[4])}</td><td>${ptTime(`week.${i}.5`, r[5])}</td></tr>`).join("");
+  const nw = ["a", "b"].map((k, j) => `<tr><td>${k.toUpperCase()}-cycle</td>${DAYS.map((d, i) => `<td class="${i === c.day && k === c.cyc ? "pt-selc" : ""}">${ptNum(`ncyWeek.${i}.${j}`, (c.ncyWeek[i] || [])[j] ?? 0)}</td>`).join("")}</tr>`).join("");
   const row = (label, input, unit, note) => `<tr><td>${label}${note ? `<div class="pt-note">${note}</div>` : ""}</td><td>${input}</td><td class="pt-unit">${unit}</td></tr>`;
   const mixSum = ["coy", "fly", "sncy", "lncy", "pal"].reduce((t, k) => t + (+c.mix[k] || 0), 0);
   return `${impSrcHTML()}
     <h4>Inbound volume and sort windows <small>tick the shift to simulate</small></h4>
     <table class="pt pt-week"><thead><tr><th>Day</th><th>A-cycle pieces</th><th>Sort from</th><th>to</th><th>B-cycle pieces</th><th>Sort from</th><th>to</th></tr></thead><tbody>${wk}</tbody></table>
+    <h4>L-NCY + pallets <small>heavy pieces a shift · DOP day sheet: “Reposition L-NCY &amp; Pallet to HW staging area”</small></h4>
+    <table class="pt pt-week pt-ncyw"><thead><tr><th></th>${DAYS.map(d => `<th>${esc(String(d).slice(0, 3))}</th>`).join("")}</tr></thead><tbody>${nw}</tbody></table>
     <h4>Volume mix <small>share of the pieces · total ${mixSum.toFixed(1)}%${Math.abs(mixSum - 100) > .05 ? ` <span class="pt-bad">(should be 100%)</span>` : ""}</small></h4>
     <table class="pt pt-in"><tbody>
       ${row("COY (conveyable boxes)", ptNum("mix.coy", c.mix.coy, .01), "%", `= ${fmtN(D.coy)} boxes, on the belt`)}
       ${row("Flyers (Dox)", ptNum("mix.fly", c.mix.fly, .01), "%", `= ${fmtN(D.flyers)} flyers, in Dox cages`)}
       ${row("S-NCY", ptNum("mix.sncy", c.mix.sncy, .01), "%", `= ${fmtN(D.sncy)} pieces, handled by forklift`)}
-      ${row("L-NCY", ptNum("mix.lncy", c.mix.lncy, .01), "%", `= ${fmtN(D.lncy)} pieces, handled by forklift`)}
-      ${row("Pallets", ptNum("mix.pal", c.mix.pal, .01), "%", `= ${fmtN(D.pal)} pallets, handled by forklift`)}
+      ${row("L-NCY", ptNum("mix.lncy", c.mix.lncy, .01), "%", `= ${fmtN(D.lncy)} of the ${fmtN(D.nl)} L-NCY + pallets in the shift table, by forklift`)}
+      ${row("Pallets", ptNum("mix.pal", c.mix.pal, .01), "%", `= ${fmtN(D.pal)} of the ${fmtN(D.nl)}, by forklift`)}
       <tr class="pt-grp"><td colspan="3">Packing and trucks</td></tr>
       ${row("COY boxes in a G-can", ptNum("canBoxes", c.canBoxes), "pcs", `= ${D.gcans} G-cans`)}
       ${row("Flyers in a Dox cage", ptNum("doxItems", c.doxItems), "pcs", `= ${D.dox} Dox cages`)}
       ${row("G-cans a truck carries", ptNum("cansPer", c.cansPer), "", "")}
       ${row("Dox cages a truck carries", ptNum("doxCap", c.doxCap), "", `= ${D.trucks} trucks`)}
       ${row("Time between trucks", ptNum("gap", c.gap, 5), "min", "")}
+      ${row("L-NCY / pallets loose on each truck", ptNum("ncyLoose", c.ncyLoose), "pcs", "usually 1–2 pallets or a few long boxes")}
+      ${row("Pallets packed in one NCY G-can", ptNum("ncyCan", c.ncyCan), "pcs", `the rest come packed: ${D.ncyCans} NCY G-can${D.ncyCans === 1 ? "" : "s"} this shift`)}
       ${row("S-NCY pieces in a cage", ptNum("sncyCage", c.sncyCage), "pcs", `= ${D.sncyCages} S-NCY cages`)}
       ${row("Flyers in a bag", ptNum("flyBag", c.flyBag), "pcs", `= ${D.bags} bags`)}
       ${row("Flyers to debag", ptNum("debag", c.debag, .1), "%", `= ${D.debag}`)}
