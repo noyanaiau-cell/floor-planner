@@ -295,7 +295,7 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--panel-2);border:
 .sim-env{fill:#F6F3EA;stroke:#7A7F86;stroke-width:.03}
 .sim-cage .gc-tag{cursor:default}
 .ncy-pb{fill:#B98552;stroke:#6E4B27;stroke-width:.05} .ncy-pw{fill:#ECE6D6;stroke:#8E959C;stroke-width:.04} .ncy-wrap{fill:none;stroke:#B8BEC4;stroke-width:.035}
-.ncy-bx{fill:#C9A06A;stroke:#7A5A30;stroke-width:.05} .ncy-tape{fill:#E8D49F} .ncy-t{font-family:var(--f-cond);font-weight:700;fill:#3A2A12;text-anchor:middle;dominant-baseline:central;letter-spacing:.04em}
+.ncy-bx{fill:#C9A06A;stroke:#7A5A30;stroke-width:.05} .ncy-tape{fill:#E8D49F} .ncy-t{font-family:var(--f-cond);font-weight:700;fill:#3A2A12;text-anchor:middle;dominant-baseline:central;letter-spacing:.04em} .ncy-own{fill:#14181c;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:.07px}
 .pt-ncyw td .pt-n{width:100%;min-width:3.2em}
 .sim-clock #sim-tod{font-family:var(--f-mono);font-size:11px;letter-spacing:0;text-transform:none}
 .sim-badge.endq.stop rect{fill:#E5484D}
@@ -1465,14 +1465,15 @@ Use empty arrays for anything unused. If the request can't be done safely, expla
 
 /* ───────── Process simulation (export: drivers → belt → operation agents → G-cans; import: the other way) ───────── */
 const SIM_DEF = {speed:5, belt:.6, perVan:60, drvTime:6, agTime:3, cap:150};
-const IMP_DEF = {speed:6, belt:.6, offN:2, agTime:4, drvTime:8, trucks:2, gap:20, cansPer:4, doxPer:1, canBoxes:120, doxItems:150, perCover:4, miss:2, back:0,
+const IMP_DEF = {speed:6, belt:.6, offN:2, agTime:4, drvTime:8, trucks:2, gap:20, cansPer:4, doxPer:1, canBoxes:117, doxItems:120, perCover:4, miss:2, back:0,
   winStart:"05:00", winEnd:"07:30", eff:85, canMin:9, canMax:12, doxMin:9, doxMax:12, cansPerAgent:5, truckMin:10, stopAt:15, clearN:2, forks:2,
   // DOP sheet (inbound): weekly volume and sort windows, volume mix, packing and the standard rates; all editable in the Planning table
-  src:"dop", day:0, cyc:"a", example:true, vary:12, doxCap:1, sncyCage:6, flyBag:22, debag:.1, multi:5.91, mpPal:10, empties:0, canTotal:0, doxTotal:0, coyTotal:0, flyTotal:0, canBoxesAvg:0, doxItemsAvg:0, ncyLoose:3, ncyCan:6, ncyTotal:0, ncyPal:0, ncyL:0, cfgV:2,
-  week:[[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[2500,"05:00","07:30",1500,"11:00","13:00"],[0,"05:00","07:30",0,"11:00","13:00"],[3000,"06:00","11:00",0,"11:30","13:00"]],
-  ncyWeek:[[24,28],[24,28],[18,22],[18,22],[12,12],[0,0],[26,14]], // L-NCY + pallets each shift [A, B]: "Reposition L-NCY & Pallet to HW staging area" in the DOP day sheets
-  mix:{coy:67, fly:30, sncy:1, lncy:1, pal:1}, vol:{},
-  rates:{ar:1000, unl:60, repN:80, repG:100, sncy:60, sclose:90, srep:100, flyT:70, flyE:65, mpE:100, mpW:30, mpT:90, eT:110, eL:140, open:90, coy:1000, close:90, repE:120, fOpen:90, fSort:650, fDebag:150, fBags:280, fClose:90, route:4}};
+  src:"dop", day:0, cyc:"a", example:false, vary:12, doxCap:1, sncyCage:6, flyBag:22, debag:.1, multi:5.91, mpPal:10, empties:0, canTotal:0, doxTotal:0, coyTotal:0, flyTotal:0, canBoxesAvg:0, doxItemsAvg:0, ncyLoose:3, ncyCan:6, ncyTotal:0, ncyPal:0, ncyL:0, cfgV:2,
+  week:[[2970,"05:00","07:30",2231,"11:00","13:00"],[1395,"05:00","07:30",1179,"11:00","13:00"],[1113,"05:00","07:30",1134,"11:00","13:00"],[1489,"05:00","07:30",1753,"11:00","13:00"],
+    [929,"05:00","07:30",1118,"11:00","13:00"],[0,"05:00","07:30",0,"11:00","13:00"],[3146,"06:00","11:00",0,"11:30","13:00"]],
+  ncyWeek:[[30,39],[31,37],[17,29],[17,24],[14,10],[0,0],[36,11]], // L-NCY + pallets each shift [A, B]: "Reposition L-NCY & Pallet to HW staging area" in the DOP day sheets
+  mix:{coy:66.72, fly:30.39, sncy:.67, lncy:1.23, pal:.99}, vol:{},
+  rates:{ar:1000, unl:63, repN:79, repG:99, sncy:58, sclose:90, srep:98, flyT:68, flyE:64, mpE:99, mpW:30, mpT:93, eT:113, eL:140, open:90, coy:1030, close:90, repE:124, fOpen:90, fSort:665, fDebag:145, fBags:280, fClose:90, route:4.15}};
 const sim = {active:false, running:false, t:0, mode:"import", cfgs:{export:Object.assign({}, SIM_DEF), import:JSON.parse(JSON.stringify(IMP_DEF))}, cfg:null, raf:0, last:0, lastUi:0, S:null, away:null};
 sim.cfg = sim.cfgs[sim.mode];
 const L_sim = $("#L-sim");
@@ -1738,8 +1739,13 @@ function impSetup(){
   // zones drawn on the plan: "Empty …" is where the forklifts take the empty cages, "Extra …" is where full cages wait while the places at the belt are taken
   const zoneOf = re => items.filter(i => i.type === "zone" && re.test(i.label || ""));
   S.emptyZone = zoneOf(/empt/i)[0] || null; S.bufZones = zoneOf(/extra|spare|buffer|waiting|overflow|full/i).filter(z => !/empt/i.test(z.label));
-  S.ncyZone = zoneOf(/ncy|heavy|pallet/i).filter(z => !/empt|extra|spare|buffer|waiting|overflow/i.test(z.label))[0] || null;
-  S.ncy = S.dock && S.ncyZone ? impNcyArea(S, S.ncyZone) : null; // L-NCY and pallets go to the heavy-weight & NCY zone (only when one is drawn)
+  S.ncyZones = zoneOf(/ncy|heavy|pallet/i).filter(z => !/empt|extra|spare|buffer|waiting|overflow/i.test(z.label)); S.ncyZone = S.ncyZones[0] || null;
+  S.ncy = S.dock && S.ncyZones.length ? S.ncyZones.map(z => impNcyArea(S, z)) : null; // L-NCY and pallets go to the heavy-weight & NCY zones (only when one is drawn)
+  if (S.ncy){ const pz = S.ncy.filter(A => A.pad && !A.drop).sort((a, b) => b.E.U - a.E.U)[0]; // the longest narrow zone keeps its far end clear while NCY G-cans are still to come, so one can be set down there and unpacked
+    if (pz) pz.padRes = [Math.max(.3, pz.E.U - .3 - (T.gcan ? T.gcan.w : 4.7) - .6), pz.E.U - .3]; }
+  if (S.ncy){ const q = S.dock.rear, d = A => { const c = ctr(A.z); return Math.hypot(c.x - q.x, c.y - q.y); }; S.ncy.sort((a, b) => d(a) - d(b)); // the zone nearest the truck first
+    const L = [...new Set(S.ncyZones.map(z => z.label || "NCY"))]; S.ncyWhere = `the ${L.map(l => `<b>${esc(l)}</b>`).join(" and ")} zone${S.ncy.length > 1 ? "s" : ""}`;
+    S.ncyDropTxt = S.ncy.every(A => A.drop) ? `the drop strip of ${S.ncyWhere}` : S.ncyWhere; }
   const zoneR = () => [S.emptyZone, ...S.bufZones].filter(Boolean).map(aabb).concat(S.ncy ? impNcyObst(S) : []); // forklifts drive round these, and only go in to lift or put down a cage
   let nav = null, navF = null, navT = null; // built the first time someone needs a route
   S.navReset = () => { navF = null; }; // something now stands in the heavy-weight area
@@ -1750,7 +1756,7 @@ function impSetup(){
   if (S.ncy) impNcyRows(S); // the rows along the wall the heavy-weight area has room for
   impCargoPlan(c).forEach((plan, k) => { const tr = impLoadTruck(S, k, plan); S.cans.push(...impTruckItems(tr)); S.trucks.push(tr); });
   S.total = S.cans.reduce((n, g) => n + g.q.length, 0); S.ncyN = S.cans.filter(g => g.ncy && g.kind !== "ncan").length; S.ncySorted = 0;
-  S.forks.forEach((F, i) => forkSpread(S, F, S.forks.slice(0, i))); // 2 m safety distance, parked too
+  S.forks.forEach((F, i) => { forkSpread(S, F, S.forks.slice(0, i)); if (!F.it) forkParkClear(S, F, S.forks.slice(0, i)); }); // apart when parked too, and out of the zones
   if (S.noTruck) impNoTruck(S, 0); // nothing to unload: the cages start at their places
   // operation agents: the first ones offload, then one for each group of empty bays, the rest help
   const wp = S.places[0] || {x:R, y:midY};
@@ -1775,8 +1781,8 @@ function impSetup(){
   S.agents.forEach(a => { a.cartEl = svgG(`<rect class="sim-cart" x="-.62" y="-.45" width="1.24" height=".95" rx=".12"/>`); S.top.appendChild(a.cartEl); a.tag = svgG(`<rect y="-.33" height=".66" rx=".33"/><text y="0"></text>`); a.tag.setAttribute("class", "sim-role"); S.top.appendChild(a.tag); a.tagR = a.tag.querySelector("rect"); a.tagT = a.tag.querySelector("text"); });
   S.places.forEach(p => { p.el = svgG(`<rect class="sim-place" x="${r2(p.x - p.w/2)}" y="${r2(p.y - p.h/2)}" width="${r2(p.w)}" height="${r2(p.h)}" rx=".12"/><text class="sim-place-t" x="${r2(p.x)}" y="${r2(p.y)}">${esc(p.label || (p.kind === "dox" ? "DOX PLACE" : "G-CAN PLACE"))}</text>`); S.low.appendChild(p.el); });
   S.buf.forEach(p => S.low.appendChild(svgG(`<rect class="sim-place" x="${r2(p.x - p.w/2)}" y="${r2(p.y - p.h/2)}" width="${r2(p.w)}" height="${r2(p.h)}" rx=".12"/>`)));
-  if (S.ncy){ const A = S.ncy, out = (b, t) => `<rect class="sim-place" x="${r2(b.x)}" y="${r2(b.y)}" width="${r2(b.w)}" height="${r2(b.h)}" rx=".12"/><text class="sim-place-t" x="${r2(b.x + b.w/2)}" y="${r2(b.y + b.h/2)}">${t}</text>`;
-    S.low.appendChild(svgG(out(A.dropBox, "NCY DROP") + (A.rows.length ? out(A.box(0, 0, A.E.U, A.rows[A.rows.length - 1].edge + 1.2), "LINED UP BY THE WALL") : ""))); }
+  if (S.ncy) for (const A of S.ncy){ const out = (b, t) => `<rect class="sim-place" x="${r2(b.x)}" y="${r2(b.y)}" width="${r2(b.w)}" height="${r2(b.h)}" rx=".12"/><text class="sim-place-t" x="${r2(b.x + b.w/2)}" y="${r2(b.y + b.h/2)}">${t}</text>`;
+    S.low.appendChild(svgG((A.dropBox ? out(A.dropBox, "NCY DROP") : "") + (A.rows.length ? out(A.box(0, 0, A.E.U, A.rows[A.rows.length - 1].edge + 1.2), "LINED UP BY THE WALL") : ""))); }
   if (S.dock){ const D = S.dock;
     S.low.appendChild(svgG(`<g transform="translate(${r2(D.x)} ${r2(D.y)}) rotate(${r2(D.ang*180/Math.PI + 90)})"><rect class="sim-place tk" x="${r2(-D.W/2)}" y="${r2(-D.L/2)}" width="${r2(D.W)}" height="${r2(D.L)}" rx=".2"/><text class="sim-place-t" transform="rotate(${Math.cos(D.ang) < -1e-6 ? 90 : -90})">TRUCK BAY</text></g>`));
     S.trucks.forEach(t => impTruckEl(S, t));
@@ -1907,12 +1913,14 @@ function impLoadTruck(S, k, plan){ // a truck and its load: G-cans and Dox cages
   (plan[0] || []).forEach((n, i) => slots.push(S.mkCage("gcan", n, k, i)));
   (plan[1] || []).forEach((n, i) => slots.push(S.mkCage("dox", n, k, i)));
   if (S.ncy) (plan[2] || []).forEach(x => slots.push(impNcyItem(x)));
+  if (S.ncy && S.vans.length) slots.forEach((g, j) => { if (g && g.ncy) (g.kind === "ncan" ? g.inside : [g]).forEach((x, m) => x.own = impNcyOwner(S, k, j*16 + m)); }); // whose van it goes to
   const tr = {k, slots, arrive:k*c.gap*60, state:"wait", pos:{x:0, y:0}, ang:0, path:[], doors:0, timer:0, lock:null};
   impTruckItems(tr).forEach(g => g.truck = tr); tr.n0 = slots.reduce((n, g) => n + g.q.length, 0);
   if (S.dock) impTruckLens(tr, S.dock);
   return tr;
 }
 const impTruckItems = t => t.slots.flatMap(g => g ? [g, ...(g.inside || [])] : []);
+const impNcyOwner = (S, k, j) => { let h = Math.imul(k + 1, 374761393) + Math.imul(j + 1, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) % S.vans.length; }; // a driver for each piece, spread over the bays (fixed, so every run is the same)
 const NCY_SIZE = {pal:{w:1.2, h:1.2, label:"PALLET"}, lncy:{w:2.2, h:.8, label:"L-NCY"}}; // a pallet, a long box
 function impNcyItem(x){ // an L-NCY, a pallet, or an NCY G-can with the pallets packed in it
   const base = {ncy:true, q:[], n0:1, users:0, state:"truck", pos:{x:0, y:0}, ang:0, sc:1, place:null, truck:null};
@@ -1928,26 +1936,32 @@ function impNcyArea(S, z){
   const E = fr.sort((a, b) => a.wall - b.wall)[0], DROP = 3.6; // u runs along the wall, v from the wall into the zone
   const P = (u, v) => ({x:E.o.x + E.au.x*u + E.av.x*v, y:E.o.y + E.au.y*u + E.av.y*v});
   const box = (u0, v0, u1, v1) => { const a = P(u0, v0), b = P(u1, v1); return {x:Math.min(a.x, b.x), y:Math.min(a.y, b.y), w:Math.abs(a.x - b.x), h:Math.abs(a.y - b.y)}; };
-  const A = {z, E, P, box, PITCH:1.35, DROP, drop:{drop:true, a:.3, b:E.U - .3, edge:E.V - .3, spots:[]}, rows:[], dropBox:box(0, E.V - DROP, E.U, E.V)};
+  const deep = E.V >= DROP + 1.9; // room for a drop strip and a row by the wall; a thinner zone is rows only (pieces go straight to the wall)
+  const A = {z, E, P, box, PITCH:1.35, DROP:deep ? DROP : 0, drop:deep ? {drop:true, a:.3, b:E.U - .3, edge:E.V - .3, spots:[]} : null, rows:[], dropBox:deep ? box(0, E.V - DROP, E.U, E.V) : null};
+  if (A.drop) A.drop.A = A;
+  else if (E.V >= (T.gcan ? T.gcan.h : 3.2) + .2) A.pad = {drop:true, pad:true, a:.3, b:E.U - .3, edge:E.V - .1, spots:[], A}; // an NCY G-can is set down across the whole depth, where the rows are still free, and unpacked there
   if (!((z.r || 0) % 360)){ const L = (z.label || "").length, fs = Math.min(.95, z.w/Math.max(10, L*.55)), lb = {x:Z.x, y:Z.y, w:.7 + L*fs*.38, h:.6 + fs}; // the zone's name, top left
     const us = [], vs = []; for (const [x, y] of [[lb.x, lb.y], [lb.x + lb.w, lb.y], [lb.x, lb.y + lb.h], [lb.x + lb.w, lb.y + lb.h]]){ const dx = x - E.o.x, dy = y - E.o.y; us.push(dx*E.au.x + dy*E.au.y); vs.push(dx*E.av.x + dy*E.av.y); }
-    A.lab = {u0:Math.min(...us), u1:Math.max(...us), v0:Math.min(...vs), v1:Math.max(...vs)}; impNcyClearLabel(A, A.drop, E.V - DROP, E.V); }
+    A.lab = {u0:Math.min(...us), u1:Math.max(...us), v0:Math.min(...vs), v1:Math.max(...vs)}; if (A.drop) impNcyClearLabel(A, A.drop, E.V - DROP, E.V); }
   return A;
 }
 function impNcyClearLabel(A, st, v0, v1){ // nothing is put down on the zone's name
-  const l = A.lab; if (!l || v1 <= l.v0 || v0 >= l.v1) return;
+  const l = A.lab; if (!l || !st || v1 <= l.v0 || v0 >= l.v1) return;
   if (l.u0 <= st.a + .1) st.a = Math.max(st.a, l.u1 + .2); else if (l.u1 >= st.b - .1) st.b = Math.min(st.b, l.u0 - .2);
 }
-const impNcyObst = S => [S.ncy.dropBox, ...S.ncy.rows.flatMap(r => r.spots).filter(p => p.cage && p.cage.state === "sorted").map(p => ({x:p.x - p.w/2, y:p.y - p.h/2, w:p.w, h:p.h}))]; // forklifts drive round these
+const impNcyStrips = A => [A.drop, A.pad].filter(Boolean); // where pieces are set down before they are lined up (the drop strip, or the pad of a thin zone)
+const impNcyObst = S => S.ncy.flatMap(A => [...(A.dropBox ? [A.dropBox] : []), ...A.rows.flatMap(r => r.spots).filter(p => p.cage && p.cage.state === "sorted").concat(A.pad ? A.pad.spots.filter(p => p.cage) : []).map(p => ({x:p.x - p.w/2, y:p.y - p.h/2, w:p.w, h:p.h}))]); // forklifts drive round these
 function impNcyRows(S){ // rows parallel to the wall, from the wall out, as long as a forklift can still line up in front of them
-  const A = S.ncy, N = S.navF(), r = (T.forklift ? T.forklift.w : 4.4)/2 + .6 - 1.1; A.rows = [];
-  for (let k = 0; k < 20; k++){ const edge = .3 + k*A.PITCH; if (edge + 1.2 > A.E.V - A.DROP - .4) break;
-    let ok = 0, n = 0; for (let u = A.drop.a + .6; u <= A.drop.b - .6; u += 1, n++){ const q = A.P(u, edge + .6 + r + 3); if (N.free(q.x, q.y)) ok++; }
-    if (!n || ok < n*.5) break; const row = {a:.3, b:A.E.U - .3, edge, k, spots:[]}; impNcyClearLabel(A, row, edge, edge + 1.2); A.rows.push(row); }
+  const N = S.navF(), r = (T.forklift ? T.forklift.w : 4.4)/2 + .6 - 1.1;
+  for (const A of S.ncy){ A.rows = []; const ua = A.drop ? A.drop.a : .3, ub = A.drop ? A.drop.b : A.E.U - .3;
+    for (let k = 0; k < 20; k++){ const edge = .3 + k*A.PITCH; if (edge + 1.2 > A.E.V - A.DROP - .4) break;
+      let ok = 0, n = 0; for (let u = ua + .6; u <= ub - .6; u += 1, n++){ const q = A.P(u, edge + .6 + r + 3); if (N.free(q.x, q.y)) ok++; }
+      if (!n || ok < n*.5) break; const row = {a:.3, b:A.E.U - .3, edge, k, spots:[], A}; if (A.drop) impNcyClearLabel(A, row, edge, edge + 1.2); A.rows.push(row); } }
 }
 function impNcyFit(S, strip, g, avoid){ // a free stretch of the strip for g that a forklift can drive square up to; null if there is none
-  const A = S.ncy, N = S.navF(), len = g.w, r = (T.forklift ? T.forklift.w : 4.4)/2 + g.h/2 - 1.1, v = strip.drop ? strip.edge - g.h/2 : strip.edge + g.h/2, vert = !!A.E.au.y;
-  const busy = strip.spots.map(p => p.cage ? p.iv : [p.iv[0] - .5, p.iv[1] + .5]); // a stretch another forklift is about to work: room for the two forklifts side by side
+  const A = strip.A, N = S.navF(), len = g.w, r = (T.forklift ? T.forklift.w : 4.4)/2 + g.h/2 - 1.1, v = strip.drop ? strip.edge - g.h/2 : strip.edge + g.h/2, vert = !!A.E.au.y;
+  const busy = strip.spots.map(p => p.cage ? p.iv : [p.iv[0] - .5, p.iv[1] + .5]) // a stretch another forklift is about to work: room for the two forklifts side by side
+    .concat((strip.pad ? A.rows.flatMap(r => r.spots) : A.pad && !strip.drop ? A.pad.spots : []).map(p => p.iv)); // a pad and the rows of its zone share the floor
   for (let u0 = strip.a; u0 + len <= strip.b + 1e-6; u0 += .25){ const u1 = u0 + len, mid = u0 + len/2, b0 = Math.min(u0, mid - 1.15), b1 = Math.max(u1, mid + 1.15);
     if (busy.some(([a, b]) => u0 < b + .25 && u1 > a - .25)) continue;
     if (avoid && avoid.some(([a, b]) => b0 < b && b1 > a)) continue; // on the way in, the forklift (1.7 m wide) and the piece must clear what stands in the rows further out
@@ -1956,20 +1970,34 @@ function impNcyFit(S, strip, g, avoid){ // a free stretch of the strip for g tha
     return {x:c.x, y:c.y, w: vert ? g.h : g.w, h: vert ? g.w : g.h, ang: vert ? Math.PI/2 : 0, dir:{x:A.E.av.x, y:A.E.av.y}, ncy:true, wall:!strip.drop, strip, iv:[u0, u1], label:"", cage:null, res:null}; }
   return null;
 }
-function impNcyRowSpot(S, g){ // the first free spot in the rows along the wall, nearest the wall first; never in front of a row further out (the forklift could not get past it)
-  const rows = S.ncy.rows;
-  for (let k = 0; k < rows.length; k++){ const out = rows.slice(k + 1).flatMap(r => r.spots.map(p => p.iv)), p = impNcyFit(S, rows[k], g, out); if (p) return p; }
+function impNcyRowSpot(S, g, pref){ // the first free spot in the rows along the wall, nearest the wall first (in the piece's own zone first); never in front of a row further out (the forklift could not get past it)
+  const due = S.cans.some(c => c.kind === "ncan" && !c.left && (c.state === "truck" || c.state === "booked" || c.state === "carried")); // an NCY G-can is still to come
+  for (const A of pref ? [pref, ...S.ncy.filter(a => a !== pref)] : S.ncy){ const rows = A.rows, keep = due && A.padRes ? [A.padRes] : [];
+    for (let k = 0; k < rows.length; k++){ const out = rows.slice(k + 1).concat(A.pad ? [A.pad] : []).flatMap(r => r.spots.map(p => p.iv)).concat(keep), p = impNcyFit(S, rows[k], g, out); if (p) return p; } } // (and the forklift clears an NCY G-can standing on the pad)
   return null;
 }
-const impNcySpot = (S, g) => impNcyFit(S, S.ncy.drop, g) || (g.kind !== "ncan" ? impNcyRowSpot(S, g) : null); // the drop strip; when it is full, a loose piece goes straight to the wall
+function impNcyRoomOK(S, g, p){ // an NCY G-can goes down across a narrow zone only if the rows still have room for every piece waiting to be lined up, its own too (else it would block the rows for nothing)
+  let free = 0; const len = x => x.w + .5;
+  for (const A of S.ncy){ const pads = (A.pad ? A.pad.spots.map(q => q.iv) : []).concat(p.strip.A === A ? [p.iv] : []);
+    for (const r of A.rows){ let x = r.a; const iv = r.spots.map(q => q.iv).concat(pads).map(([a, b]) => [Math.max(r.a, a - .25), Math.min(r.b, b + .25)]).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
+      for (const [a, b] of iv){ if (a > x) free += a - x; x = Math.max(x, b); } if (r.b > x) free += r.b - x; } }
+  const toRow = x => S.forks.some(F => F.task && F.task.cage === x && F.task.place && F.task.place.wall); // already has its spot by the wall
+  const wait = S.cans.filter(x => x.ncy && x.kind !== "ncan" && !x.left && (x.state === "staged" || (x.state === "inCan" && x.parent && x.parent.state !== "truck") || ((x.state === "booked" || x.state === "carried") && !toRow(x))));
+  return free >= wait.reduce((n, x) => n + len(x), 0) + g.inside.reduce((n, x) => n + len(x), 0);
+}
+const impNcySpot = (S, g) => { for (const A of S.ncy) if (A.drop){ const p = impNcyFit(S, A.drop, g); if (p) return p; } // a drop strip, the zone nearest the truck first
+  if (g.kind === "ncan"){ for (const A of S.ncy) if (A.pad){ const p = impNcyFit(S, A.pad, g); if (p) return impNcyRoomOK(S, g, p) ? p : null; } return null; } // an NCY G-can: a pad in a thin zone, when its pieces can be lined up
+  return impNcyRowSpot(S, g); }; // when they are full (or a zone has none), a loose piece goes straight to the wall
 const impNcyHold = p => { if (p && p.strip && !p.held){ p.held = true; p.strip.spots.push(p); } };
 const impNcyFree = p => { if (p && p.strip){ p.strip.spots = p.strip.spots.filter(x => x !== p); p.held = false; } };
-const impNcyStuck = (S, g) => !impNcySpot(S, g) && !impNcyRowSpot(S, NCY_SIZE.pal) && !S.forks.some(F => F.task && F.task.cage && F.task.cage.ncy); // no room left anywhere: it stays on the truck
+const impNcyMoves = S => !!impNcyTask(S, null) || S.ncy.some(A => impNcyStrips(A).some(st => st.spots.some(p => p.cage && p.cage.kind === "ncan" && p.cage.state === "staged" && p.cage.inside.every(x => x.state !== "inCan")))); // something in a drop strip can still go to the wall (or an emptied NCY G-can to the empties), which makes room
+const impNcyStuck = (S, g) => !impNcySpot(S, g) && !S.forks.some(F => F.task && F.task.cage && F.task.cage.ncy)
+  && (g.kind === "ncan" && !S.ncy.some(A => impNcyStrips(A).some(st => st.b - st.a >= g.w)) || !impNcyMoves(S)); // no room for it and nothing can move to make room (or no drop strip an NCY G-can fits in): it stays on the truck
 function impNcyTask(S, F){ // free time: what waits in the drop strip is lined up along the wall, the one that came first first; pallets come out of an NCY G-can one by one
   const wait = [];
-  for (const p of S.ncy.drop.spots){ const g = p.cage; if (!g || p.res || g.state !== "staged") continue;
+  for (const A of S.ncy) for (const st of impNcyStrips(A)) for (const p of st.spots){ const g = p.cage; if (!g || p.res || g.state !== "staged") continue;
     const item = g.kind === "ncan" ? g.inside.find(x => x.state === "inCan") : g; if (item) wait.push({p, g, item}); }
-  for (const b of wait.sort((a, c) => a.g.heldAt - c.g.heldAt)){ const to = impNcyRowSpot(S, b.item); if (!to) continue; // no room by the wall for this one: maybe for the next
+  for (const b of wait.sort((a, c) => a.g.heldAt - c.g.heldAt)){ const to = impNcyRowSpot(S, b.item, b.p.strip.A); if (!to) continue; // no room by the wall for this one: maybe for the next
     return b.g.kind === "ncan" ? {kind:"unpack", cage:b.item, near:b.g, from:b.p, place:to} : {kind:"sort", cage:b.item, from:b.p, place:to}; }
   return null;
 }
@@ -2010,10 +2038,10 @@ function impStackSpot(S){ // a clear spot near the truck bay where empty cages w
 function impForkTask(S, F){
   const t = S.truck, open = t && t.state === "open", D = S.dock;
   const fits = (p, g) => !g.ncy && (p.kind === g.kind || !S.places.some(x => x.kind === g.kind)), free = p => !p.cage && !p.res; // L-NCY and pallets never go to the belt
-  const sp = i => impSlot(t, i, D), clash = i => { const a = sp(i); return [...impBusy(t).keys()].some(j => { const b = sp(j); return Math.hypot(a.x - b.x, a.y - b.y) < FORK_SLOT; }); }; // room for two forklifts side by side, each with a cage, and 2 m between the cages
-  const fromTruck = to => { let best = null, bd = Infinity; // the nearest full cage this forklift can reach on the open side of the truck that has somewhere to go
+  const sp = i => impSlot(t, i, D), clash = i => { const a = sp(i); return [...impBusy(t).keys()].some(j => { const b = sp(j); return Math.hypot(a.x - b.x, a.y - b.y) < (FORK_FREE ? FORK_JOB : FORK_SLOT); }); }; // room for two forklifts side by side, each with a cage, and 2 m between the cages
+  const fromTruck = to => { let best = null, bd = Infinity; // the nearest full cage this forklift can reach on the open side of the truck that has somewhere to go (a Dox cage for a free Dox place first: flyers take longest to sort)
     t.slots.forEach((g, i) => { if (!g || g.state !== "truck" || clash(i)) return; const p = to(g); if (!p) return;
-      const a = sp(i), d = Math.hypot(a.x - F.pos.x, a.y - F.pos.y); if (d < bd){ bd = d; best = {kind:"unload", truck:t, cage:g, slot:i, place:p}; } });
+      const a = sp(i), d = Math.hypot(a.x - F.pos.x, a.y - F.pos.y) - (g.kind === "dox" && !p.buf ? 12 : 0); if (d < bd){ bd = d; best = {kind:"unload", truck:t, cage:g, slot:i, place:p}; } });
     return best; };
   const waiting = p => S.buf.filter(b => b.cage && !b.res && b.cage.state === "held" && fits(p, b.cage)); // full cages in the extra zone that could go to place p
   // 1. a free place at the belt gets the full cage that has waited longest in the extra zone (those came first)
@@ -2025,7 +2053,7 @@ function impForkTask(S, F){
   const e = S.places.find(p => p.cage && p.cage.state === "ready" && !p.cage.q.length && !p.cage.users && !p.res && S.cans.some(x => (x.state === "truck" || x.state === "booked" || x.state === "held") && fits(p, x)));
   if (e && impStackSpot(S)) return {kind:"clear", cage:e.cage, place:e};
   // 4. the places at the belt are all taken: the rest come off the truck into the extra zone, so the truck can go
-  if (open && S.buf.length){ const u = fromTruck(g => !S.places.some(p => fits(p, g) && free(p)) && S.buf.find(b => b.kind === g.kind && free(b))); if (u) return u; }
+  if (open && S.buf.length){ const u = fromTruck(g => !S.places.some(p => fits(p, g) && free(p)) && S.buf.find(b => (b.kind === g.kind || g.kind === "dox") && free(b))); if (u) return u; } // (a Dox cage fits in a G-can's spot too, so the truck can go)
   // 5. L-NCY, pallets and NCY G-cans come off the truck into the drop strip of the heavy-weight & NCY zone
   if (open && S.ncy){ const u = fromTruck(g => g.ncy ? impNcySpot(S, g) : null); if (u) return u; }
   // 6. a truck with room takes the empty cages away
@@ -2035,7 +2063,7 @@ function impForkTask(S, F){
   }
   if (!S.ncy) return null;
   // 7. an NCY G-can with nothing left in it goes to the empties
-  const ec = S.ncy.drop.spots.find(p => p.cage && p.cage.kind === "ncan" && p.cage.state === "staged" && !p.res && p.cage.inside.every(x => x.state !== "inCan")
+  const ec = S.ncy.flatMap(A => impNcyStrips(A).flatMap(st => st.spots)).find(p => p.cage && p.cage.kind === "ncan" && p.cage.state === "staged" && !p.res && p.cage.inside.every(x => x.state !== "inCan")
     && !S.forks.some(o => o.task && o.task.near === p.cage && (o.state === "toBuf" || o.state === "liftB")));
   if (ec && impStackSpot(S)) return {kind:"clear", cage:ec.cage, place:ec};
   // 8. free time: line up what waits in the drop strip along the wall, one piece at a time
@@ -2043,6 +2071,9 @@ function impForkTask(S, F){
 }
 // ---- forklifts work side by side: no safety distance, they only never run into each other (bodies and the cages on their forks stay FORK_GAP apart) ----
 // Driving along, a forklift stops FORK_SOFT short of another one, just enough room to turn or pull over.
+// 18 Dec 2026, the user: "remove distance limitation, let them work with each other smoothly" (SEM1 and SEM2). Forklifts no longer stop, wait or give way
+// for each other: they drive and work freely, like real drivers passing close by. Only the jobs are shared out, so two never take the same cage or truck slot.
+let FORK_FREE = true, FORK_JOB = 2.6; // FORK_JOB: two forklifts can lift side by side from the truck when their slots are this far apart
 const FORK_GAP = .3, FORK_SOFT = .8, FORK_SLOT = 5, FORK_PRIMS = [[0, 1], [.6, 1], [-.6, 1], [0, -1], [.6, -1], [-.6, -1], [.6, 0], [-.6, 0]]; // manoeuvres: half a second forward / back / on the spot, straight or turning // FORK_SLOT: two forklifts each lifting a 4.7 m G-can out of the truck side by side
 const FORK_WORK = new Set(["liftT", "dropP", "liftP", "dropS", "liftS", "dropT", "liftB"]); // standing still, lifting or putting down a cage
 const FORK_HANDLE = new Set(["liftT", "backT", "liftP", "liftS", "dropP", "dropS", "dropT", "liftB"]), FORK_RUNIN = new Set(["toTruck", "toPlace", "toStack", "toPlaceF", "toStackE", "toTruckE", "toBuf"]);
@@ -2079,8 +2110,16 @@ function shapeGap(A, B){
     d = Math.min(d, lo > FORK_GAP + 1 ? lo : boxGap(boxPts(p), boxPts(q))); }
   return d;
 }
+function navDepth(N, x, y){ if (N.free(x, y)) return 0;
+  const C = N._dep || (N._dep = new Map()), k = Math.round(x*4) + "," + Math.round(y*4); if (C.has(k)) return C.get(k);
+  let d = 3.25; for (let r = .25; r <= 3 && d > 3; r += .25) for (let i = 0; i < 12; i++){ const a = i*Math.PI/6; if (N.free(x + Math.cos(a)*r, y + Math.sin(a)*r)){ d = r; break; } }
+  C.set(k, d); return d; }
+const forkAtTruck = F => !!(F.task && F.task.truck) && (F.state === "liftT" || F.state === "dropT" || F.state === "backT" || F.state === "backE" || ((F.state === "toTruck" || F.state === "toTruckE") && F.path.length <= 1)); // working a slot of the truck (side by side with the others)
 function forkGap(S, F, A = forkShapes(F)){ let d = Infinity, who = null;
   for (const o of S.forks){ if (o === F) continue; const g = shapeGap(A, forkShapes(o)); if (g < d){ d = g; who = o; } }
+  return {d, who}; }
+function forkRoomGap(S, F, A = forkShapes(F)){ let d = Infinity, who = null; if (forkAtTruck(F)) return {d, who}; // one lifting or putting down a cage in the truck: the room it needs to back out again is taken too
+  for (const o of S.forks){ if (o === F) continue; const R = forkBackRoom(S, o); if (!R) continue; const g = shapeGap(A, R); if (g < d){ d = g; who = o; } }
   return {d, who}; }
 const forkPrio = F => (forkCage(F) ? 2 : F.task ? 1 : 0) - F.idx*.01; // a loaded forklift goes first, then one with a job, then a free one
 const forkCanMove = F => !FORK_WORK.has(F.state) && F.state !== "backT" && !(F.state === "toTruckE" && F.path.length <= 1 && !F.aside); // not in the middle of handling a cage (pulled over is not)
@@ -2092,8 +2131,15 @@ function forkPoses(F){ // where a forklift will be along the rest of its route (
     if (L % 1 > .05) out.push([b.x, b.y, ang]); }
   return out;
 }
+function forkBackRoom(S, B){ // B is lifting or putting down a cage at the truck: the room it needs to back out again (its body and the cage swinging on its forks)
+  const T_ = B.task; if (!T_ || !T_.truck || !(B.state === "liftT" || B.state === "dropT") || !S.dock) return null;
+  const D = S.dock, sd = D.side, sl = impSlot(T_.truck, T_.slot, D), r = B.w/2 + D.W/2 - .9 + 3.6, x = sl.x + sd.x*r, y = sl.y + sd.y*r, out = [];
+  for (let k = 0; k <= 4; k++) out.push(...forkShapes(B, B.pos.x + (x - B.pos.x)*k/4, B.pos.y + (y - B.pos.y)*k/4, B.ang));
+  return out;
+}
+const forkBacking = O => !!(O.task && O.task.truck) && (O.state === "liftT" || O.state === "dropT" || O.state === "backT" || O.state === "backE"); // still at the truck (or backing out of it)
 const forkInWay = (S, F, O) => { const A = forkShapes(F); return forkPoses(O).some(q => Math.hypot(q[0] - F.pos.x, q[1] - F.pos.y) < 16 && shapeGap(A, forkShapes(O, q[0], q[1], q[2])) < FORK_SOFT + .2); };
-function forkAside(S, G, O){ // G pulls over somewhere close by, clear of O's route, and waits there while O goes past
+function forkAside(S, G, O, avoid){ // G pulls over somewhere close by, clear of O's route (and of the room it needs to back out of the truck), and waits there while O goes past
   if ((G.aside && !G.aside.there) || !forkCanMove(G) || G.asideCool > 0) return false;
   const N = S.navF(), poses = forkPoses(O).filter(q => Math.hypot(q[0] - G.pos.x, q[1] - G.pos.y) < 28), d0 = Math.hypot(G.pos.x - O.pos.x, G.pos.y - O.pos.y), others = S.forks.filter(o => o !== G && o !== O);
   let best = null, bs = Infinity;
@@ -2101,13 +2147,14 @@ function forkAside(S, G, O){ // G pulls over somewhere close by, clear of O's ro
     if (!N.free(p.x, p.y)) continue;
     const A = forkShapes(G, p.x, p.y, th);
     if (poses.some(q => shapeGap(A, forkShapes(O, q[0], q[1], q[2])) < FORK_SOFT + .5)) continue;
+    if (avoid && shapeGap(A, avoid) < FORK_SOFT + .5) continue;
     if (others.some(o => shapeGap(A, forkShapes(o)) < FORK_SOFT + .2)) continue;
     const d = N.dist(p, G.pos); if (!isFinite(d) || d > r*2.5 + 6) continue;
     let near = !N.los(G.pos, p); for (let k = 1; k <= 8 && !near; k++){ const q = {x:G.pos.x + (p.x - G.pos.x)*k/8, y:G.pos.y + (p.y - G.pos.y)*k/8}; near = Math.hypot(q.x - O.pos.x, q.y - O.pos.y) < d0 - .3; }
     const s = d + (near ? 25 : 0); // rather a spot it reaches moving away from O than one past it
     if (s < bs){ bs = s; best = p; } }
   if (!best){ G.asideCool = 3; return false; }
-  G.aside = {from:O, t:0, there:false, chk:0}; G.path = N.path(G.pos, best); G.blockT = 0;
+  G.aside = {from:O, t:0, there:false, chk:0, lane:!!avoid}; G.path = N.path(G.pos, best); G.blockT = 0;
   return true;
 }
 const forkOutranks = (o, F) => !!o.task !== !!F.task ? !!o.task : o.idx < F.idx; // right of way: a forklift with a job first, then Forklift 1, 2, 3
@@ -2121,7 +2168,7 @@ function forkTry(S, F, ts, ms, dt){ // the gap to the other forklifts after a sm
   const g = F.task && F.task.cage && F.task.cage.state === "carried" ? F.task.cage : null, o = {x:F.pos.x, y:F.pos.y, a:F.ang, gx:g && g.pos.x, gy:g && g.pos.y, ga:g && g.ang}, N = S.navF();
   F.ang += ts*2.2*dt; const v = (ms > 0 ? FORK_V : 1.1)*dt*ms; F.pos.x += Math.cos(F.ang)*v; F.pos.y += Math.sin(F.ang)*v;
   if (g){ const c0 = Math.cos(o.a), s0 = Math.sin(o.a), dx = o.gx - o.x, dy = o.gy - o.y, u = dx*c0 + dy*s0, w = -dx*s0 + dy*c0, c = Math.cos(F.ang), s = Math.sin(F.ang); g.pos.x = F.pos.x + u*c - w*s; g.pos.y = F.pos.y + u*s + w*c; g.ang = o.ga + F.ang - o.a; }
-  const ok = N.free(F.pos.x, F.pos.y) || !N.free(o.x, o.y), d = forkGap(S, F).d;
+  const ok = N.free(F.pos.x, F.pos.y) || navDepth(N, F.pos.x, F.pos.y) <= navDepth(N, o.x, o.y) + 1e-6, d = forkGap(S, F).d;
   F.pos.x = o.x; F.pos.y = o.y; F.ang = o.a; if (g){ g.pos.x = o.gx; g.pos.y = o.gy; g.ang = o.ga; }
   return ok ? d : -Infinity;
 }
@@ -2136,13 +2183,13 @@ function forkEscape(S, F){ // plan a short manoeuvre (forward, back, turning on 
   const N = S.navF(), others = S.forks.filter(o => o !== F), stat = others.map(o => forkShapes(o)), rt = [];
   for (const o of others) if (o.path.length && (forkOutranks(o, F) || o.blockBy === F)) for (const q of forkPoses(o)) if (Math.hypot(q[0] - F.pos.x, q[1] - F.pos.y) < 24) rt.push(forkShapes(o, q[0], q[1], q[2])); // the routes it has to get clear of
   const gapAt = (x, y, a) => { const A = forkShapes(F, x, y, a); let d = Infinity; for (const B of stat){ const g = shapeGap(A, B); if (g < d) d = g; } return d; };
-  const x0 = F.pos.x, y0 = F.pos.y, floor = Math.min(FORK_GAP, gapAt(x0, y0, F.ang)) - 1e-6, okN0 = N.free(x0, y0);
+  const x0 = F.pos.x, y0 = F.pos.y, floor = Math.min(FORK_GAP, gapAt(x0, y0, F.ang)) - 1e-6, okN0 = N.free(x0, y0), dep0 = navDepth(N, x0, y0);
   const key = (x, y, a) => Math.round(x/.5) + "," + Math.round(y/.5) + "," + (((Math.round(a/(Math.PI/8)) % 16) + 16) % 16);
   const seen = new Set([key(x0, y0, F.ang)]), q = [{x:x0, y:y0, a:F.ang, plan:[]}];
   for (let h = 0; h < q.length && h < 1500; h++){ const n = q[h];
     for (const [ts, ms] of FORK_PRIMS){ let x = n.x, y = n.y, a = n.a, ok = true;
       for (let k = 0; k < 5 && ok; k++){ a += ts*2.2*.1; const v = (ms > 0 ? FORK_V : 1.1)*.1*ms; x += Math.cos(a)*v; y += Math.sin(a)*v;
-        ok = (N.free(x, y) || (!okN0 && Math.hypot(x - x0, y - y0) < 1.5)) && gapAt(x, y, a) >= floor; }
+        ok = (N.free(x, y) || (!okN0 && Math.hypot(x - x0, y - y0) < 1.5 && navDepth(N, x, y) <= dep0 + 1e-6)) && gapAt(x, y, a) >= floor; }
       if (!ok) continue; const kk = key(x, y, a); if (seen.has(kk)) continue; seen.add(kk);
       const plan = [...n.plan, [ts, ms]];
       if (N.free(x, y) && gapAt(x, y, a) >= FORK_SOFT + .2){ const A = forkShapes(F, x, y, a); if (rt.every(B => shapeGap(A, B) >= FORK_SOFT + .2)){ F.escCool = 3; return plan; } }
@@ -2164,7 +2211,10 @@ function forkBlocked(S, F, B, dt){ // F cannot go on without coming within 2 m o
     for (const [g, o] of [[lo, hi], [hi, lo]]){ const plan = forkEscape(S, g); if (plan){ g.aside = {from:o, t:0, there:false, chk:0, plan}; g.path = []; g.blockT = 0; return; } }
     for (const [g, o] of [[lo, hi], [hi, lo]]) if (forkCanMove(g) && forkRoomBest(S, g, dt)){ g.aside = {from:o, t:0, there:false, chk:0, room:true}; g.path = []; g.blockT = 0; return; } }
   if (!B || F.aside || F.blockT < 1 || F.asideCool > 0) return;
-  if (FORK_WORK.has(B.state)) return; // B is lifting or putting down a cage: wait for it
+  if (FORK_WORK.has(B.state)){ // B is lifting or putting down a cage: wait for it, but not where it will back out of the truck (it could not get out again)
+    const R = F.blockT > 2 && forkCanMove(F) ? forkBackRoom(S, B) : null;
+    if (R && shapeGap(forkShapes(F), R) < FORK_SOFT + .2 && !forkAside(S, F, B, R)) F.asideCool = 2;
+    return; }
   if (B.aside){ if (B.aside.there && F.blockT > 3 && !forkAside(S, B, F)) F.asideCool = 2; return; } // B is pulling over: wait, unless it stopped in the way
   if (B.blockBy === F && B.blockT > 0){ // face to face: the less urgent one pulls over
     const [g, o] = forkOutranks(F, B) ? [B, F] : [F, B]; if (g.state === "idle") g.waitBan = 40;
@@ -2172,6 +2222,16 @@ function forkBlocked(S, F, B, dt){ // F cannot go on without coming within 2 m o
   if (F.state === "idle" && B.state !== "idle" && F.blockT > 3) F.waitBan = 40; // a free forklift held up by a busy one: forget waiting by the truck, go and park
   if (B.state === "idle" && B.stillT > 1 && F.state !== "idle"){ B.waitBan = 40; if (!forkAside(S, B, F)) F.asideCool = 2; return; } // a parked or waiting forklift is in the way: it moves (and parks rather than waits by the truck)
   if (F.blockT > 20 && F.state !== "idle" && !forkAside(S, F, B)) F.asideCool = 2;
+}
+function forkParkClear(S, F, others = []){ // a forklift the simulation parks behind the truck keeps out of the zones drawn on the plan (empties, extra cages, heavy pieces), and clear of the forklifts parked already
+  const Z = [S.emptyZone, ...(S.bufZones || []), ...(S.ncyZones || [])].filter(Boolean).map(aabb);
+  const N = S.navF(), hit = (x, y) => { const f = boxPts([x, y, F.ang, F.w/2, F.h/2]); return Z.some(z => boxGap(f, boxPts([z.x + z.w/2, z.y + z.h/2, 0, z.w/2, z.h/2])) < .6); };
+  const near = (x, y) => { const f = boxPts([x, y, F.ang, F.w/2, F.h/2]); return others.some(o => boxGap(f, boxPts([o.pos.x, o.pos.y, o.ang, o.w/2, o.h/2])) < FORK_SOFT + .2); };
+  if (!hit(F.pos.x, F.pos.y) && !near(F.pos.x, F.pos.y)) return; // (or spreading out left it too close to another forklift)
+  let best = null, bd = Infinity;
+  for (let dx = -12; dx <= 12; dx += .5) for (let dy = -12; dy <= 12; dy += .5){ const x = F.pos.x + dx, y = F.pos.y + dy, d = Math.hypot(dx, dy);
+    if (d >= bd || hit(x, y) || near(x, y) || !N.free(x, y) || !inside({x:x - F.w/2, y:y - F.w/2, w:F.w, h:F.w})) continue; best = {x, y}; bd = d; }
+  if (best){ F.pos = best; F.park = {x:best.x, y:best.y, ang:F.ang}; }
 }
 function forkSpread(S, F, others){ // forklifts park at least 2 m apart: side by side if there is room, otherwise one further back
   const N = S.navF();
@@ -2184,7 +2244,7 @@ function forkSpread(S, F, others){ // forklifts park at least 2 m apart: side by
 function forkStep(S, F, dt){
   const x = F.pos.x, y = F.pos.y; F.bt0 = F.blockT || 0; F.blockT = 0; if (F.asideCool > 0) F.asideCool -= dt; if (F.roomCool > 0) F.roomCool -= dt; if (F.escCool > 0) F.escCool -= dt; if (F.waitBan > 0) F.waitBan -= dt;
   forkRun(S, F, dt);
-  F.cor = []; if (F.path.length && !(F.aside && F.aside.there)){ const ps = forkPoses(F); let d = 0; for (let i = 1; i < ps.length && d < 12; i++){ d += Math.hypot(ps[i][0] - ps[i - 1][0], ps[i][1] - ps[i - 1][1]); F.cor.push(ps[i]); } } // where it is about to drive
+  F.cor = []; if (!FORK_FREE && F.path.length && !(F.aside && F.aside.there)){ const ps = forkPoses(F); let d = 0; for (let i = 1; i < ps.length && d < 12; i++){ d += Math.hypot(ps[i][0] - ps[i - 1][0], ps[i][1] - ps[i - 1][1]); F.cor.push(ps[i]); } } // where it is about to drive
   F.stillT = Math.hypot(F.pos.x - x, F.pos.y - y) > 1e-4 ? 0 : (F.stillT || 0) + dt;
   if (!F.blockT) F.blockBy = null;
 }
@@ -2195,19 +2255,21 @@ function forkRun(S, F, dt){
   const moved = o => { if (!o.g) return; const c0 = Math.cos(o.a), s0 = Math.sin(o.a), dx = o.gx - o.x, dy = o.gy - o.y, u = dx*c0 + dy*s0, v = -dx*s0 + dy*c0, c = Math.cos(F.ang), s = Math.sin(F.ang); // the cage on the forks moves with them
     o.g.pos.x = F.pos.x + u*c - v*s; o.g.pos.y = F.pos.y + u*s + v*c; o.g.ang = o.ga + F.ang - o.a; };
   const safe = (fn, hard, free) => { // make a move only if it keeps clear of every other forklift (or at least gets no closer): 3 m driving along, 2 m when manoeuvring
+    if (FORK_FREE){ const o = pose(), res = fn(); moved(o); return {ok:true, res}; } // no distance rule: every move goes ahead
     free = free || !!(F.aside && !F.aside.there && !F.task); // a free forklift getting out of the way may run along the other's route for a moment, as long as it opens the gap
-    const o = pose(), was = forkGap(S, F).d, cw = free ? 0 : corGap(S, F).d, res = fn(); moved(o);
-    const now = forkGap(S, F), lim = hard ? FORK_GAP : FORK_SOFT, cn = free ? {d:Infinity} : corGap(S, F); // and it keeps 3 m off the route just ahead of one with right of way
-    const okF = now.d >= lim || now.d >= was - 1e-6, okC = cn.d >= FORK_SOFT || cn.d >= cw - 1e-6;
-    if (okF && okC) return {ok:true, res};
-    back(o); return {ok:false, who:okF ? cn.who : now.who};
+    const o = pose(), was = forkGap(S, F).d, wr = forkRoomGap(S, F).d, cw = free ? 0 : corGap(S, F).d, res = fn(); moved(o);
+    const now = forkGap(S, F), nr = forkRoomGap(S, F), lim = hard ? FORK_GAP : FORK_SOFT, cn = free ? {d:Infinity} : corGap(S, F); // and it keeps 3 m off the route just ahead of one with right of way
+    const okF = now.d >= lim || now.d >= was - 1e-6, okC = cn.d >= FORK_SOFT || cn.d >= cw - 1e-6, okR = nr.d >= lim || nr.d >= wr - 1e-6; // (and out of the room one in the truck needs to back out)
+    if (okF && okC && okR) return {ok:true, res};
+    back(o); return {ok:false, who:!okF ? now.who : !okC ? cn.who : nr.who};
   };
   const turn = (to, rate) => { safe(() => rawTurn(to, rate), true); };
   const work = fn => { // move the cage in hand only if that keeps 2 m from the other forklifts; if not, wait (and the one in the way makes room)
-    const g = T_.cage, o = {x:g.pos.x, y:g.pos.y, a:g.ang, sc:g.sc}, was = forkGap(S, F).d; fn(); const now = forkGap(S, F);
-    if (now.d >= FORK_GAP || now.d >= was - 1e-6){ F.workT = 0; return true; }
+    if (FORK_FREE){ fn(); F.workT = 0; return true; }
+    const g = T_.cage, o = {x:g.pos.x, y:g.pos.y, a:g.ang, sc:g.sc}, was = forkGap(S, F).d, wr = forkRoomGap(S, F).d; fn(); const now = forkGap(S, F), nr = forkRoomGap(S, F);
+    if ((now.d >= FORK_GAP || now.d >= was - 1e-6) && (nr.d >= FORK_GAP || nr.d >= wr - 1e-6)){ F.workT = 0; return true; }
     g.pos.x = o.x; g.pos.y = o.y; g.ang = o.a; g.sc = o.sc; F.workT = (F.workT || 0) + dt;
-    if (F.workT > 1 && now.who) forkMakeWay(S, now.who, F, dt);
+    const who = now.d >= FORK_GAP || now.d >= was - 1e-6 ? nr.who : now.who; if (F.workT > 1 && who) forkMakeWay(S, who, F, dt);
     return false; };
   const drive = rev => { const p = F.path[0], want = p && Math.atan2(p.y - F.pos.y, p.x - F.pos.x) + (rev ? Math.PI : 0);
     const head = () => { if (p && Math.hypot(p.x - F.pos.x, p.y - F.pos.y) > .5) rawTurn(want); }; // no steering on the last half metre
@@ -2219,7 +2281,7 @@ function forkRun(S, F, dt){
       const N = S.navF(), was = forkGap(S, F).d, d0 = Math.hypot(p.x - F.pos.x, p.y - F.pos.y), mis = Math.abs(Math.atan2(Math.sin(want - F.ang), Math.cos(want - F.ang))) > .3; let best = null;
       for (const ts of [0, .5, -.5, 1, -1]) for (const ms of [1, -1]){ // or, if it has to turn round, ease forward or back to win room for that
         const mv = () => { F.ang += ts*2.2*dt; const v = (ms > 0 ? FORK_V : 1.1)*dt*ms; F.pos.x += Math.cos(F.ang)*v; F.pos.y += Math.sin(F.ang)*v; };
-        const o = pose(), okNav = N.free(F.pos.x, F.pos.y); mv(); moved(o); const g = forkGap(S, F).d, nav = N.free(F.pos.x, F.pos.y) || !okNav, dp = d0 - Math.hypot(p.x - F.pos.x, p.y - F.pos.y); back(o);
+        const o = pose(), dep = navDepth(N, F.pos.x, F.pos.y); mv(); moved(o); const g = forkGap(S, F).d, nav = N.free(F.pos.x, F.pos.y) || navDepth(N, F.pos.x, F.pos.y) <= dep + 1e-6, dp = d0 - Math.hypot(p.x - F.pos.x, p.y - F.pos.y); back(o);
         if (!nav || (g < FORK_SOFT && g < was - 1e-6)) continue;
         const sc = dp > .005 ? dp + (g - was) : mis && g > was + 1e-3 ? (g - was)*3 + dp - 1 : -Infinity;
         if (sc > -Infinity && (!best || sc > best.sc)) best = {sc, mv}; }
@@ -2264,7 +2326,7 @@ function forkRun(S, F, dt){
       if (drive(A.rv) || F.blockT > 8){ A.there = true; F.path = []; } }
     if (A.chk <= 0 && A.t > 2){ A.chk = .5;
       const gone = !S.forks.includes(O);
-      if (gone || A.t > 60 || !forkInWay(S, F, O)){ const keep = F.path;
+      if (gone || A.t > 60 || (!forkInWay(S, F, O) && !(A.lane && forkBacking(O)))){ const keep = F.path; // (pulled over for one working at the truck: until it has backed out)
         if (F.state === "idle"){ F.path = []; F.goal = ""; }
         else if (F.state === "toTruck" || F.state === "toTruckE") toSide(impSlot(T_.truck, T_.slot, D));
         else if (F.state === "toPlace" || F.state === "toPlaceF") route(T_.place, away(T_.place), T_.cage);
@@ -2291,8 +2353,8 @@ function forkRun(S, F, dt){
       // nothing to do: wait beside the truck (its curtain is still being opened, or the next cage is too close to the other forklift), otherwise go and park
       const t = S.truck, busy = t && (t.state === "opening" || t.state === "open") && t.slots.some(g => g && g.state === "truck");
       let w = F.park, key = "park";
-      if (busy && !(F.waitBan > 0)){ const n = t.slots.length, step = Math.max(1, Math.ceil(FORK_SLOT/impSlot(t, 0, D).len)), i = F.idx*step, a = i < n && impSlot(t, i, D);
-        if (a && ![...impBusy(t)].some(([j, o]) => { const b = impSlot(t, j, D); return o !== F && Math.hypot(a.x - b.x, a.y - b.y) < FORK_SLOT; })){ const q = tAt(a, BACK + .6); if (S.navF().free(q.x, q.y)){ w = {x:q.x, y:q.y, ang:Math.atan2(-sd.y, -sd.x)}; key = "wait" + i; } } } // not beside a slot another forklift is working
+      if (busy && !(F.waitBan > 0)){ const n = t.slots.length, step = Math.max(1, Math.ceil((FORK_FREE ? FORK_JOB : FORK_SLOT)/impSlot(t, 0, D).len)), i = F.idx*step, a = i < n && impSlot(t, i, D);
+        if (a && ![...impBusy(t)].some(([j, o]) => { const b = impSlot(t, j, D); return o !== F && Math.hypot(a.x - b.x, a.y - b.y) < (FORK_FREE ? FORK_JOB : FORK_SLOT); })){ const q = tAt(a, BACK + .6); if (S.navF().free(q.x, q.y)){ w = {x:q.x, y:q.y, ang:Math.atan2(-sd.y, -sd.x)}; key = "wait" + i; } } } // not beside a slot another forklift is working
       if (Math.hypot(F.pos.x - w.x, F.pos.y - w.y) > .4){ if (!F.path.length || F.goal !== key){ F.goal = key; F.path = S.navF().path(F.pos, w); } drive(false); }
       else { F.path = []; F.goal = ""; turn(w.ang, 1.2); }
       return;
@@ -2308,7 +2370,7 @@ function forkRun(S, F, dt){
     case "toPlaceF": carry(T_.cage, 1); if (drive(false)){ F.state = "dropP"; const p = T_.place; F.timer = p.ncy ? (p.wall ? impNcyT().sort*.35 : impNcyT().unl*.2) : Math.max(5, impCageMin(S)*.2); } return;
     case "dropP": { const p = T_.place, g = T_.cage, base = p.ang || 0; face(away(p)); if (work(() => settle(g, p, Math.min(1, dt*1.4), base))) F.timer -= dt;
       if (F.timer <= 0){ g.pos = {x:p.x, y:p.y}; g.ang = base; g.state = p.ncy ? (p.wall ? "sorted" : "staged") : p.buf ? "held" : "ready"; g.heldAt = sim.t; g.place = p; p.cage = g; p.res = null; backOff(p, away(p), g); F.state = "back";
-        if (p.wall){ S.ncySorted++; S.navReset(); } } return; } // in the extra zone it waits ("held") until a place at the belt is free; in the drop strip ("staged") until a forklift lines it up by the wall ("sorted")
+        if (p.wall){ S.ncySorted++; S.navReset(); } else if (p.strip && p.strip.pad) S.navReset(); } return; } // in the extra zone it waits ("held") until a place at the belt is free; in the drop strip ("staged") until a forklift lines it up by the wall ("sorted")
     // a full cage waiting in the extra zone: → the free place at the belt
     case "toBuf": if (drive(false)){ F.state = "liftB"; F.timer = T_.kind === "sort" || T_.kind === "unpack" ? impNcyT().sort*.4 : 5; } return; // lining up an L-NCY or pallet: the DOP reposition rate
     case "liftB": { const b = T_.from, g = T_.cage; face(away(b)); if (work(() => carry(g, Math.min(1, dt*1.4)))) F.timer -= dt;
@@ -2320,7 +2382,7 @@ function forkRun(S, F, dt){
     // an empty cage: its place → the empties stack
     case "toPlace": if (drive(false)){ F.state = "liftP"; F.timer = 5; } return;
     case "liftP": { const p = T_.place, g = T_.cage; face(away(p)); if (work(() => carry(g, Math.min(1, dt*1.4)))) F.timer -= dt;
-      if (F.timer <= 0){ g.state = "carried"; p.cage = null; p.res = null; g.place = null; if (p.ncy) impNcyFree(p); backOff(p, away(p), g); F.state = "backP"; } return; }
+      if (F.timer <= 0){ g.state = "carried"; p.cage = null; p.res = null; g.place = null; if (p.ncy){ impNcyFree(p); if (p.strip && p.strip.pad) S.navReset(); } backOff(p, away(p), g); F.state = "backP"; } return; }
     case "backP": carry(T_.cage, 1); if (drive(true)){ T_.dir = sdir(); route(S.stackAt, T_.dir, T_.cage); F.state = "toStackE"; } return;
     case "toStackE": carry(T_.cage, 1); if (drive(false)){ F.state = "dropS"; F.timer = 5; } return;
     case "dropS": { const g = T_.cage, to = stackPos(S.stack.length), base = S.stackAt.zone && T_.dir.x ? Math.PI/2 : 0; face(T_.dir); if (work(() => settle(g, to, Math.min(1, dt*1.4), base))) F.timer -= dt; // in a drawn zone it stays the way round it came
@@ -2346,14 +2408,16 @@ function impNoTruck(S, dt){ // no truck on the plan: cages simply appear at thei
     if (p.cage && p.cage.state === "ready" && !p.cage.q.length && !p.cage.users && S.cans.some(g => g.state === "truck" && g.kind === p.kind)){
       p.wait = (p.wait || 0) + dt; if (p.wait < 15) continue; p.cage.state = "gone"; p.cage = null; }
     if (!p.cage){ const g = S.cans.find(g => g.state === "truck" && g.kind === p.kind); if (!g) continue;
-      g.state = "ready"; g.pos = {x:p.x, y:p.y}; g.ang = 0; g.sc = 1; g.place = p; p.cage = g; p.wait = 0; }
+      g.state = "ready"; g.heldAt = sim.t; g.pos = {x:p.x, y:p.y}; g.ang = 0; g.sc = 1; g.place = p; p.cage = g; p.wait = 0; }
   }
 }
 function impCageEl(S, g){ // a G-can or dox cage you can see filling up and emptying
   if (g.ncy && g.kind !== "ncan"){ const {w, h} = g; let d; // a pallet (wooden base, wrapped load) or a long box (cardboard, tape)
-    if (g.kind === "pal") d = `<rect class="ncy-pb" width="${w}" height="${h}" rx=".04"/><rect class="ncy-pw" x=".1" y=".1" width="${r2(w - .2)}" height="${r2(h - .2)}" rx=".05"/>` +
-      `<path class="ncy-wrap" d="M.18 .32L${r2(w - .32)} ${r2(h - .18)}M.18 ${r2(h*.62)}L${r2(w*.55)} ${r2(h - .18)}M${r2(w*.42)} .18L${r2(w - .18)} ${r2(h*.5)}"/><text class="ncy-t" x="${w/2}" y="${h/2}" font-size=".3">PAL</text>`;
-    else d = `<rect class="ncy-bx" width="${w}" height="${h}" rx=".04"/><rect class="ncy-tape" x=".05" y="${r2(h/2 - .07)}" width="${r2(w - .1)}" height=".14"/><text class="ncy-t" x="${w/2}" y="${r2(h/2)}" font-size=".28">L-NCY</text>`;
+    const v = g.own != null && S.vans[g.own], col = v ? ` style="fill:${destFill(g.own)}"` : "", code = v ? esc(v.code) : ""; // in the colour of the driver it goes to, with their bay number
+    if (g.kind === "pal") d = `<rect class="ncy-pb" width="${w}" height="${h}" rx=".04"/><rect class="ncy-pw" x=".1" y=".1" width="${r2(w - .2)}" height="${r2(h - .2)}" rx=".05"${col}/>` +
+      `<path class="ncy-wrap" d="M.18 .32L${r2(w - .32)} ${r2(h - .18)}M.18 ${r2(h*.62)}L${r2(w*.55)} ${r2(h - .18)}M${r2(w*.42)} .18L${r2(w - .18)} ${r2(h*.5)}"/>` +
+      (v ? `<text class="ncy-t" x="${w/2}" y=".3" font-size=".19">PAL</text><text class="ncy-t ncy-own" x="${w/2}" y="${r2(h/2 + .1)}" font-size=".4">${code}</text>` : `<text class="ncy-t" x="${w/2}" y="${h/2}" font-size=".3">PAL</text>`);
+    else d = `<rect class="ncy-bx" width="${w}" height="${h}" rx=".04"/><rect class="ncy-tape" x=".05" y="${r2(h/2 - (v ? .17 : .07))}" width="${r2(w - .1)}" height="${v ? .34 : .14}"${col}/><text class="ncy-t${v ? " ncy-own" : ""}" x="${w/2}" y="${r2(h/2)}" font-size=".28">L-NCY${v ? " " + code : ""}</text>`;
     g.el = svgG(d); g.el.setAttribute("class", "sim-cage ncy"); g.el.style.display = "none"; S.veh.appendChild(g.el); g.cellEls = []; g.cells = 0;
     g.badge = svgG(""); g.badge.style.display = "none"; S.top.appendChild(g.badge); g.txt = {textContent:""}; return; }
   const fake = {type: g.kind === "dox" ? "doxcage" : "gcan", w:g.w, h:g.h, r:0, label:g.label};
@@ -2565,7 +2629,7 @@ function impPickClearers(S){ // the agents nearest the belt end (not the ones of
 }
 function impOffNext(S, a, dt){
   let best = null, bs = Infinity;
-  for (const g of S.cans){ if (g.state !== "ready" || !g.q.length || g.users) continue; const s = Math.hypot(g.pos.x - a.pos.x, g.pos.y - a.pos.y); if (s < bs){ bs = s; best = g; } } // one agent to a cage
+  for (const g of S.cans){ if (g.state !== "ready" || !g.q.length || g.users) continue; const s = Math.hypot(g.pos.x - a.pos.x, g.pos.y - a.pos.y) - (sim.t - (g.heldAt ?? sim.t))/10; if (s < bs){ bs = s; best = g; } } // one agent to a cage: first come, first served (then the nearest)
   if (best){ const c = sim.cfg, dox = best.kind === "dox", lo = dox ? c.doxMin : c.canMin, hi = dox ? c.doxMax : c.canMax;
     if (best.dur == null){ best.dur = 60*(lo + S.rnd()*Math.max(0, hi - lo)); best.t0 = sim.t; } // this cage takes between the two times
     a.can = best; const p = impPlaces(S, best, best.users++); a.pick = p.pick; a.drop = p.drop; a.bx = p.bx; a.by = p.by;
@@ -2680,7 +2744,7 @@ function impUI(S){ // status, tiles and estimate for the panel
   else if (!S.total){ cls = "warn"; msg = "This shift has no inbound volume. Pick another day or shift in the Planning table, or type in a volume."; }
   else if (!S.places.length){ cls = "bad"; msg = "There is no clear space beside the right end of the belt for the G-cans. Put a G-can there on the plan, or make some room, then press Reset."; }
   else if (!S.agents.length){ cls = "bad"; msg = "There are no operation agents, so nobody can offload the G-cans. Add two from the left panel."; }
-  else if (S.done) msg = `<b>Finished at ${hhmm(impWindow(c).start + sim.t/60)}</b> after ${fmtClock(sim.t)} of shift time` + (sim.t > impWindow(c).raw*3600 ? ` — <b>${fmtClock(sim.t - impWindow(c).raw*3600)} after the sort window ends</b>.` : `, inside the sort window.`) + ` ${fmtN(S.loadedN)} boxes are in the vans` + (mat ? ` and <b>${fmtN(mat)} are waiting on the mats</b> for ${pl(awayV.length, "driver")} who ${awayV.length === 1 ? "is" : "are"} away.` : ".") + (S.missed ? ` ${fmtN(S.missed)} reached the end of the belt and were walked back.` : "") + (S.ncy && S.ncyN ? ` ${fmtN(S.ncySorted)} L-NCY and pallets are lined up by the wall.` : "") + (S.ncyLeft ? ` <b>${fmtN(S.ncyLeft)} stayed on the trucks: the ${esc(S.ncyZone.label)} zone was full.</b>` : "") + (S.ncyStay ? ` <b>${fmtN(S.ncyStay)} wait in the drop strip: no room left by the wall.</b>` : "");
+  else if (S.done) msg = `<b>Finished at ${hhmm(impWindow(c).start + sim.t/60)}</b> after ${fmtClock(sim.t)} of shift time` + (sim.t > impWindow(c).raw*3600 ? ` — <b>${fmtClock(sim.t - impWindow(c).raw*3600)} after the sort window ends</b>.` : `, inside the sort window.`) + ` ${fmtN(S.loadedN)} boxes are in the vans` + (mat ? ` and <b>${fmtN(mat)} are waiting on the mats</b> for ${pl(awayV.length, "driver")} who ${awayV.length === 1 ? "is" : "are"} away.` : ".") + (S.missed ? ` ${fmtN(S.missed)} reached the end of the belt and were walked back.` : "") + (S.ncy && S.ncyN ? ` ${fmtN(S.ncySorted)} L-NCY and pallets are lined up by the wall.` : "") + (S.ncyLeft ? ` <b>${fmtN(S.ncyLeft)} stayed on the trucks: ${S.ncyWhere} ${S.ncy && S.ncy.length > 1 ? "were" : "was"} full.</b>` : "") + (S.ncyStay ? ` <b>${fmtN(S.ncyStay)} wait ${S.ncy.some(A => A.drop) ? "in the drop strip" : "in their NCY G-can"}: no room left by the wall.</b>` : "");
   else if (S.stopped){ cls = "warn"; msg = `<b>Belt stopped:</b> ${S.endQ.length} boxes at its end. The ${S.clearers.size} nearest agent${S.clearers.size === 1 ? " is" : "s are"} taking them to the drivers; the belt starts again when the end is clear.`; }
   else if (S.blocked && S.endQ.length > 20){ cls = "bad"; msg = `<b>The belt is full.</b> Boxes nobody took have backed up from the left end. Put an agent on the empty bays.`; }
   else if (S.uncovered.length){ cls = "bad"; const u = S.uncovered.reduce((t, g) => t.concat(g.vans), []); msg = `<b>Nobody is covering bay${u.length === 1 ? "" : "s"} ${list(u)}.</b> Their boxes ride to the end of the belt. Add ${pl(S.uncovered.length, "operation agent")}, or raise “Empty bays one agent covers”.`; }
@@ -2690,10 +2754,10 @@ function impUI(S){ // status, tiles and estimate for the panel
   else if (tk && (tk.state === "closing" || tk.state === "out")) msg = tk.state === "closing" ? `<b>Truck ${tk.k + 1}</b> is unloaded. Its driver closes the side curtain, then drives out.` + (S.cans.some(g => g.state === "ready" && g.q.length) ? " The agents keep offloading the cages at the belt." : "") : `<b>Truck ${tk.k + 1}</b> is unloaded and driving out.` + (S.cans.some(g => g.state === "ready" && g.q.length) ? " The agents keep offloading the cages at the belt." : "");
   else if (tk && tk.state === "opening") msg = tk.doors > 0 ? `<b>Truck ${tk.k + 1}</b>: the driver pulls the side curtain open. The forklifts wait beside the truck.` : `<b>Truck ${tk.k + 1}</b> is in the bay. The driver gets out and undoes the curtain straps.`;
   else if (tk && tk.state === "open" && tk.slots.some(g => g && (g.state === "booked" || (g.state === "truck" && !(g.ncy && tk.stuck))))){ const all = tk.slots.filter(g => g && g.truck === tk && g.state !== "back").length + tk.slots.filter(g => !g).length, still = tk.slots.filter(g => g && (g.state === "truck" || g.state === "booked")).length;
-    msg = `Forklifts are unloading <b>truck ${tk.k + 1} of ${nT}</b>: ${all - still} of ${all} ${tk.slots.some(g => g && g.ncy) ? "loads" : "cages"} out, from the side of the truck.` + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.ncy) ? ` L-NCY and pallets go to the drop strip of the <b>${esc(S.ncyZone.label)}</b> zone.` : "") + (S.forks.some(F => F.task && F.task.kind === "clear") ? " An empty cage is moved to the empties stack to free its place." : "") + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.buf) ? ` The places at the belt are taken, so the extra cages go to the <b>${esc(S.bufZones[0].label)}</b> zone.` : ""); }
+    msg = `Forklifts are unloading <b>truck ${tk.k + 1} of ${nT}</b>: ${all - still} of ${all} ${tk.slots.some(g => g && g.ncy) ? "loads" : "cages"} out, from the side of the truck.` + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.ncy) ? ` L-NCY and pallets go to ${S.ncyDropTxt}.` : "") + (S.forks.some(F => F.task && F.task.kind === "clear") ? " An empty cage is moved to the empties stack to free its place." : "") + (S.forks.some(F => F.task && F.task.kind === "unload" && F.task.place.buf) ? ` The places at the belt are taken, so the extra cages go to the <b>${esc(S.bufZones[0].label)}</b> zone.` : ""); }
   else if (tk && tk.state === "open" && S.forks.some(F => F.task && F.task.kind === "reload")) msg = `Forklifts are loading the empty cages into <b>truck ${tk.k + 1}</b> to take them away.`;
   else if (S.forks.some(F => F.task && F.task.kind === "refill")) msg = `A forklift brings a full cage from the <b>${esc(S.bufZones[0].label)}</b> zone to the free place at the belt.`;
-  else if (S.ncy && S.forks.some(F => F.task && (F.task.kind === "sort" || F.task.kind === "unpack"))) msg = `Between trucks, a forklift lines up the L-NCY and pallets along the wall of the <b>${esc(S.ncyZone.label)}</b> zone: <b>${S.ncySorted} of ${S.ncyN}</b> done.` + (S.forks.some(F => F.task && F.task.kind === "unpack") ? " It takes the pallets out of an NCY G-can one by one." : "");
+  else if (S.ncy && S.forks.some(F => F.task && (F.task.kind === "sort" || F.task.kind === "unpack"))) msg = `Between trucks, a forklift lines up the L-NCY and pallets along the wall of ${S.ncyWhere}: <b>${S.ncySorted} of ${S.ncyN}</b> done.` + (S.forks.some(F => F.task && F.task.kind === "unpack") ? " It takes the pallets out of an NCY G-can one by one." : "");
   else if (!left && S.boxes.length + mat) msg = "The cages are empty. The last boxes are being sorted and loaded.";
   else if (!tk && S.trucks.some(t => t.state === "wait") && !S.cans.some(g => (g.state === "ready" && g.q.length) || g.state === "held" || g.state === "fetch")){ const nx = S.trucks.find(t => t.state === "wait");
     if (nx.arrive > sim.t + 1){ cls = "warn"; msg = `The cages at the belt are empty. <b>Waiting for truck ${nx.k + 1}</b>, due at ${fmtClock(nx.arrive)}.`; } else msg = `<b>Truck ${nx.k + 1} of ${nT}</b> is arriving.`; }
@@ -2724,14 +2788,14 @@ const IMP_PARAMS = [
   ["#", "Shift — sort window"],
   ["winStart", "Sort window starts", "time", "", "The first truck arrives at this time"],
   ["winEnd", "Sort window ends", "time", "", "Windows of 4 h or more lose a 30 min break (DOP)"],
-  ["eff", "Efficiency", 50, 100, 1, "%", "Typical: 85%"],
+  ["eff", "Efficiency", 50, 100, 1, "%", "DOP standard: 85%"],
   ["#", "Freight — volume"],
   ["trucks", "Inbound trucks", 1, 8, 1, "", ""],
   ["gap", "Time between trucks", 0, 180, 5, "min", ""],
   ["cansPer", "G-cans on each truck", 0, 8, 1, "", "G-cans hold COY (conveyable) boxes"],
-  ["canBoxes", "COY boxes in each G-can", 10, 400, 5, "pcs", ""],
+  ["canBoxes", "COY boxes in each G-can", 10, 400, 5, "pcs", "DOP week 6, Monday: about 115"],
   ["doxPer", "Flyer (Dox) cages on each truck", 0, 4, 1, "", ""],
-  ["doxItems", "Flyers in each Dox cage", 10, 400, 10, "pcs", ""],
+  ["doxItems", "Flyers in each Dox cage", 10, 400, 10, "pcs", "DOP week 6, Monday: about 120"],
   ["ncyLoose", "L-NCY / pallets loose on each truck", 0, 12, 1, "pcs", "Usually 1–2 pallets or a few long boxes. They go to the heavy-weight & NCY zone, not the belt"],
   ["ncyCan", "Pallets packed in one NCY G-can", 1, 8, 1, "pcs", "When a shift has more L-NCY and pallets than the trucks take loose, the rest come in G-cans, about 5–6 each"],
   ["#", "Work standards"],
@@ -2740,7 +2804,7 @@ const IMP_PARAMS = [
   ["doxMin", "One agent offloads a Dox cage in: at least", 1, 60, 1, "min", ""],
   ["doxMax", "…at most", 1, 60, 1, "min", ""],
   ["cansPerAgent", "Cages one agent offloads in a shift", 1, 20, 1, "cages", ""],
-  ["perCover", "Empty bays one agent covers (most)", 1, 8, 1, "bays", ""],
+  ["perCover", "Empty bays one agent covers (most)", 1, 8, 1, "bays", "DOP: COY sort ≈ 4 routes a person"],
   ["truckMin", "Forklift time to unload one truck", 1, 60, 1, "min", "One forklift, all its G-cans and Dox cages"],
   ["stopAt", "Belt stops when its end holds", 0, 100, 1, "boxes", "0 = it never stops"],
   ["clearN", "Agents who clear the belt end", 1, 6, 1, "agents", "The nearest ones go"],
@@ -2789,7 +2853,7 @@ const DOP_DRIVERS = {trucks:"trucks", unloadUnits:"cages + NCY off trucks", nl:"
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const CYC = {a:"IB AM (A-cycle)", b:"IB AM (B-cycle)"};
 function impCfgLoad(){ // saved settings, merged over the standard ones so new settings get their default
-  try { const s = JSON.parse(localStorage.getItem(SIMCFG_KEY) || "null"); if (!s) return; const c = sim.cfgs.import;
+  try { const s = JSON.parse(localStorage.getItem(SIMCFG_KEY) || "null"); if (!s || s.example) return; const c = sim.cfgs.import;
     for (const k in IMP_DEF){ if (s[k] == null || typeof s[k] !== typeof IMP_DEF[k]) continue;
       if (IMP_DEF[k] && typeof IMP_DEF[k] === "object" && !Array.isArray(IMP_DEF[k])) c[k] = Object.assign({}, IMP_DEF[k], s[k]);
       else if (Array.isArray(IMP_DEF[k])) c[k] = Array.isArray(s[k]) && s[k].length === IMP_DEF[k].length ? s[k] : c[k];
@@ -2843,9 +2907,13 @@ function impNcyPlan(c, T){ // L-NCY and pallets (DOP): up to ncyLoose ride loose
   const out = Array.from({length:T}, () => []); if (!T) return out;
   const loose = Math.max(0, Math.round(c.ncyLoose)), per = Math.max(1, Math.round(c.ncyCan));
   let L, P; if (c.src === "dop" && c.canTotal + c.doxTotal){ L = c.ncyL || 0; P = c.ncyPal || 0; } else { L = Math.ceil(loose*T/2); P = loose*T - L; }
-  const extra = Math.max(0, L + P - loose*T), k = extra ? Math.ceil(extra/per) : 0, packed = [];
-  for (let i = 0; i < extra; i++){ if (P > 0){ P--; packed.push("p"); } else { L--; packed.push("l"); } } // pallets go in the G-cans first
-  for (let i = 0, acc = 0, n = L + P; i < n; i++){ acc += L; let x = "p"; if (acc >= n){ acc -= n; x = "l"; } out[i % T].push(x); } // long boxes and pallets mixed, truck after truck
+  const nl = Math.min(L + P, loose*T), extra = L + P - nl, k = extra ? Math.ceil(extra/per) : 0, packed = [];
+  const q = Array.from({length:T}, (_, j) => Math.floor(nl/T) + (j < nl % T ? 1 : 0)), two = q.filter(n => n >= 2).length; // loose pieces on each truck; the trucks with room for one of each
+  const Pl = Math.min(P, nl - Math.min(L, two), Math.max(Math.min(P, two), nl - L)); let Ll = nl - Pl, Pr = Pl; // loose pallets: enough for one on every truck, the rest of the pallets go in the G-cans first
+  for (let i = 0, pp = P - Pl; i < extra; i++){ if (pp > 0){ pp--; packed.push("p"); } else packed.push("l"); }
+  for (let j = 0; j < T; j++) if (q[j] >= 2){ if (Pr){ out[j].push("p"); Pr--; q[j]--; } if (Ll){ out[j].push("l"); Ll--; q[j]--; } } // every truck: a pallet and a long box
+  for (let i = 0, acc = 0, n = Pr + Ll, L0 = Ll, j = 0; i < n; i++){ acc += L0; let x = "p"; if (acc >= n){ acc -= n; x = "l"; } // the rest in the DOP's mix, truck after truck
+    for (let g = 0; g < T && !q[j % T]; g++) j++; out[j % T].push(x); q[j % T]--; j++; }
   for (let j = 0, s0 = 0; j < k; j++){ const m = Math.floor(extra/k) + (j < extra % k ? 1 : 0); out[Math.min(T - 1, Math.floor((j + .5)*T/k))].push(packed.slice(s0, s0 + m)); s0 += m; } // spread over the shift
   return out;
 }
@@ -3018,7 +3086,8 @@ function impNewFork(S, it){ // a forklift joins: the one drawn on the plan, or o
   else { const rd = {x:-D.cab.x, y:-D.cab.y}, pp = {x:-D.cab.y, y:D.cab.x}, s = i % 2 ? -1 : 1, row = Math.floor(i/2);
     x = D.rear.x + rd.x*(7 + row*7) + pp.x*s*3.2; y = D.rear.y + rd.y*(7 + row*7) + pp.y*s*3.2; ang = Math.atan2(D.rear.y - y, D.rear.x - x); }
   const F = {it, idx:i, w:fl.w, h:fl.h, label: it ? it.label : "Forklift " + (i + 1), pos:{x, y}, ang, park:{x, y, ang}, path:[], state:"idle", task:null, timer:0};
-  forkSpread(S, F, S.forks.filter(o => Math.hypot(o.pos.x - o.park.x, o.pos.y - o.park.y) < .5)); // keep 2 m from the ones parked
+  const parked = S.forks.filter(o => Math.hypot(o.pos.x - o.park.x, o.pos.y - o.park.y) < .5);
+  forkSpread(S, F, parked); if (!it) forkParkClear(S, F, S.forks.filter(o => o !== F)); // keep clear of the ones parked, and out of the zones
   const sa = S.stackAt, N = S.navF(), rd = {x:-D.cab.x, y:-D.cab.y};
   for (let k = 0; sa && k < 100 && boxGap(boxPts([sa.x, sa.y, 0, sa.w/2, sa.h/2]), boxPts([F.pos.x, F.pos.y, F.ang, F.w/2, F.h/2])) < FORK_SOFT + 1; k++){ // and clear of the empties stack
     const d = [rd, {x:-rd.x, y:-rd.y}].find(d => N.free(F.pos.x + d.x*.2, F.pos.y + d.y*.2) && Math.hypot(F.pos.x + d.x*.2 - sa.x, F.pos.y + d.y*.2 - sa.y) > Math.hypot(F.pos.x - sa.x, F.pos.y - sa.y)); if (!d) break;
@@ -3073,13 +3142,13 @@ function impScenarioHTML(S){ // the scenario as a sentence; the blue numbers can
         <select class="sc-n sc-s" data-sel="cyc">${Object.entries(CYC).map(([k, v]) => `<option value="${k}"${k === c.cyc ? " selected" : ""}>${v}</option>`).join("")}</select>:
         ${blue(`week.${c.day}.${o}`, row[o], 5)} pieces from ${blue(`week.${c.day}.${o + 1}`, row[o + 1], 0, "time")} to ${blue(`week.${c.day}.${o + 2}`, row[o + 2], 0, "time")}.
         That is <b>${D.gcans}</b> G-cans (about ${c.canBoxesAvg || c.canBoxes} COY boxes each) and <b>${D.dox}</b> Dox cages on <b>${D.trucks}</b> trucks, ${n("gap")} min apart, ${n("cansPer", 1)} G-cans a truck.</p>
-      ${S.ncy ? `<p><b>${D.nl}</b> L-NCY and pallets come too (${blue(`ncyWeek.${c.day}.${o ? 1 : 0}`, D.nl, 3)} in the DOP for this shift: ${D.lncy} long boxes, ${D.pal} pallets). Up to ${n("ncyLoose", 1)} ride loose on each truck; the rest come packed ${n("ncyCan", 1)} to an NCY G-can (<b>${D.ncyCans}</b>). They go to the <b>${esc(S.ncyZone.label)}</b> zone, never to the belt.</p>` : ""}
+      ${S.ncy ? `<p><b>${D.nl}</b> L-NCY and pallets come too (${blue(`ncyWeek.${c.day}.${o ? 1 : 0}`, D.nl, 3)} in the DOP for this shift: ${D.lncy} long boxes, ${D.pal} pallets). Up to ${n("ncyLoose", 1)} ride loose on each truck; the rest come packed ${n("ncyCan", 1)} to an NCY G-can (<b>${D.ncyCans}</b>). They go to ${S.ncyWhere}, never to the belt. Each one shows the colour and bay number of the driver it belongs to.</p>` : ""}
       <p>${n("forks", 1)} forklift(s) unload each truck (about ${(+c.truckMin).toFixed(1)} min with one, from the DOP rates) and put each cage at its place by the belt. Agents start as soon as the first G-can is down.${S.ncy ? ` Between trucks, a forklift with free time lines the L-NCY and pallets up along the wall, one by one (DOP: unload ${fmtN(c.rates.unl)}/h, reposition ${fmtN(c.rates.repN)}/h).` : ""}</p>
       <p>${n("agents", 2)} operation agents work the floor: ${n("offN", 1)} offload (about ${mid(c.canMin, c.canMax)} min a G-can, ${mid(c.doxMin, c.doxMax)} min a Dox cage) and the rest cover empty bays, up to ${c.perCover} bays each.</p>
       <p>The belt stops when ${n("stopAt", 2)} boxes wait at its end. The ${n("clearN", 1)} nearest agents take them to the drivers, then it starts again.</p></div>`;
   }
   return `<div class="sim-scn"><h3>Scenario <small>change the blue numbers</small></h3>
-    <p>${n("trucks", 1)} truck(s) arrive ${n("gap")} min apart, from ${n("winStart")}. Each brings ${n("cansPer", 1)} G-cans of ${n("canBoxes")} COY boxes and ${n("doxPer", 1)} Dox cage(s) of ${n("doxItems")} flyers${S.ncy ? `, plus ${n("ncyLoose", 1)} L-NCY / pallets for the <b>${esc(S.ncyZone.label)}</b> zone` : ""}.</p>
+    <p>${n("trucks", 1)} truck(s) arrive ${n("gap")} min apart, from ${n("winStart")}. Each brings ${n("cansPer", 1)} G-cans of ${n("canBoxes")} COY boxes and ${n("doxPer", 1)} Dox cage(s) of ${n("doxItems")} flyers${S.ncy ? `, plus ${n("ncyLoose", 1)} L-NCY / pallets for ${S.ncyWhere}` : ""}.</p>
     <p>${n("forks", 1)} forklift(s) unload a truck in about ${n("truckMin", 2)} min and put each cage at its place by the belt. Agents start as soon as the first G-can is down.</p>
     <p>${n("agents", 2)} operation agents work the floor: ${n("offN", 1)} offload (one G-can takes ${n("canMin", 2)}–${n("canMax", 2)} min, up to ${n("cansPerAgent", 2)} cages each) and the rest cover empty bays, up to ${n("perCover", 1)} bays each.</p>
     <p>The belt stops when ${n("stopAt", 2)} boxes wait at its end. The ${n("clearN", 1)} nearest agents take them to the drivers, then it starts again.</p></div>`;
@@ -3171,7 +3240,7 @@ function impShiftHTML(){
       ${row("Pieces on a multi-piece pallet", ptNum("mpPal", c.mpPal), "pcs", `= ${D.mp} pallets`)}
       ${row("Empty cages loaded back on trucks", ptNum("empties", c.empties), "cages", "")}
       <tr class="pt-grp"><td colspan="3">Productivity</td></tr>
-      ${row("Efficiency", ptNum("eff", c.eff), "%", "Typical: 85%")}
+      ${row("Efficiency", ptNum("eff", c.eff), "%", "DOP standard 85%")}
     </tbody></table>`;
 }
 function impRatesHTML(){

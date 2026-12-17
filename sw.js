@@ -1,5 +1,5 @@
-// Floor Planner offline cache — version 47f26306d0c8
-const CACHE = "floor-planner-47f26306d0c8";
+// Floor Planner offline cache — version e2f91120ab87
+const CACHE = "floor-planner-e2f91120ab87";
 const FILES = ["./", "index.html", "sem1.html", "sem2.html", "sem1-import.html", "sem2-import.html", "manifest.webmanifest", "sem1-import.webmanifest", "sem2-import.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
