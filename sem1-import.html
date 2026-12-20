@@ -2678,13 +2678,13 @@ function impDriver(S, d, dt){
 function impAgent(S, a, dt){
   const c = sim.cfg, walk = WALK*dt;
   switch (a.state){
-    case "free":
+    case "free": a.mis = false;
       if (a.role !== "off") return impHelpNext(S, a, dt);
       // the far end is filling up and nobody is free: one offloader goes and clears it
       if (a.jam ? !S.stopped && !a.load.length : impJam(S, a)){ a.jam = !a.jam; a.path = []; } // back to the cages once the belt runs again
       return a.jam ? impHelpNext(S, a, dt) : impOffNext(S, a, dt);
     // offloading: G-can → belt
-    case "oGo": if (follow(a, walk)){ if (a.can.state === "ready" && a.can.q.length){ a.state = "oTake"; const g = a.can; a.bud = Math.max(.3, (g.t0 + g.dur - sim.t)/g.q.length); a.timer = Math.max(.2, (a.bud - a.walkT)*.6*(.9 + .2*S.rnd())); } else impLeaveCan(a); } return;
+    case "oGo": if (follow(a, walk)){ if (a.can.state === "ready" && a.can.q.length){ a.state = "oTake"; const g = a.can; a.bud = Math.max(.3, g.users*(g.end - sim.t)/g.q.length); a.timer = Math.max(.2, (a.bud - a.walkT)*.6*(.9 + .2*S.rnd())); } else impLeaveCan(a); } return;
     case "oTake": a.timer -= dt; if (a.timer <= 0){ if (!a.can.q.length){ impLeaveCan(a); return; }
       a.carry = newBox(S, a.can.q.pop(), a.can.kind); S.top.appendChild(a.carry.el); a.state = "oBelt"; go(S, a, a.drop); } return;
     case "oBelt": if (follow(a, walk)){ a.state = "oPlace"; a.timer = Math.max(.15, (a.bud - a.walkT)*.4); a.wait = 0; } return;
@@ -2695,7 +2695,7 @@ function impAgent(S, a, dt){
         const b = a.carry; b.x = a.bx; b.y = clamp(a.by + (S.rnd() - .5)*BELT.h*.28, BELT.y + .3, BELT.y + BELT.h - .3); S.low.appendChild(b.el); S.boxes.push(b); a.carry = null;
         S.onN = (S.onN || 0) + 1; S.onLog.push(sim.t);
         if (!a.can.q.length){ S.canLog.push({k:a.can.kind, min:(sim.t - a.can.t0)/60}); a.cans = (a.cans || 0) + 1; } // that cage is done
-        if (a.can.q.length && a.can.state === "ready" && !impJam(S, a)){ a.state = "oGo"; go(S, a, a.pick); } else impLeaveCan(a); }
+        if (a.can.q.length && a.can.state === "ready" && !impJam(S, a) && !impHelpEnds(S, a)){ a.state = "oGo"; go(S, a, a.pick); } else impLeaveCan(a); }
       return;
     // covering empty bays and walking missed boxes back
     case "toEnd": if (follow(a, walk)){ const b = S.endQ[0]; if (b){ a.cart = true; impTake(S, a, b); } else a.state = "free"; } return;
@@ -2719,7 +2719,36 @@ function impDeliver(S, a){ // walk the boxes in hand (or on the trolley) to thei
   a.load.sort((p, q) => Math.abs(S.vans[p.k].spot.x - a.pos.x) - Math.abs(S.vans[q.k].spot.x - a.pos.x));
   const v = S.vans[a.load[0].k]; a.state = "toMat"; go(S, a, pileStand(v, v.pile.length));
 }
-function impLeaveCan(a){ if (a.can){ a.can.users--; a.can = null; } a.state = "free"; a.path = []; }
+function impLeaveCan(a){ if (a.can){ impCanCrew(a.can, -1); a.can = null; } a.state = "free"; a.path = []; a.helping = false; }
+function impCanCrew(g, d){ // one agent more (d = 1) or fewer (-1) on cage g: they share the boxes left, so it is done sooner (or later)
+  const n = g.users, m = Math.max(0, n + d); g.users = m; if (g.end == null || !g.q.length) return;
+  if (!n && m){ if (g.rest != null){ g.end = sim.t + g.rest; g.rest = null; } } // back to a cage someone had to leave: the work left still takes its time
+  else if (n && !m) g.rest = Math.max(0, g.end - sim.t);
+  else if (n && m) g.end = sim.t + Math.max(0, g.end - sim.t)*n/m;
+}
+function impStartCan(S, a, g, help){ // agent a starts on cage g (help: a mate is already offloading it, a stands beside them)
+  if (g.dur == null){ const c = sim.cfg, dox = g.kind === "dox", lo = dox ? c.doxMin : c.canMin, hi = dox ? c.doxMax : c.canMax;
+    g.dur = 60*(lo + S.rnd()*Math.max(0, hi - lo)); g.t0 = sim.t; g.end = sim.t + g.dur; } // one agent alone takes between the two times
+  const used = S.agents.filter(x => x !== a && x.can === g).map(x => x.slot); let k = 0; while (used.includes(k)) k++;
+  a.can = g; a.slot = k; a.helping = !!help; impCanCrew(g, 1);
+  const p = impPlaces(S, g, k); a.pick = p.pick; a.drop = p.drop; a.bx = p.bx; a.by = p.by;
+  a.cyc = g.dur/g.n0; a.walkT = 2*Math.hypot(p.pick.x - p.drop.x, p.pick.y - p.drop.y)/WALK; a.state = "oGo"; go(S, a, a.pick);
+}
+const IMP_HELP_MIN = 15; // boxes still in a cage that make it worth walking over to help
+const impMisWho = (S, a) => S.agents.filter(x => x !== a && (x.state === "toEnd" || x.cart)).length; // agents already taking missed boxes back to the drivers
+function impToMis(S, a, min){ // walk to the end of the belt and take the boxes nobody took back to their drivers' mats (if they need another pair of hands)
+  if (S.endQ.length < min || impMisWho(S, a)*8 >= S.endQ.length) return false;
+  a.mis = true; a.state = "toEnd"; go(S, a, {x:BELT.x - .55, y:BELT.y + BELT.h/2 + (a.idx % 3 - 1)*.8}); return true;
+}
+function impToHelp(S, a){ // stand beside a mate offloading on their own, at the cage with the most work left
+  let best = null, bs = 0;
+  for (const g of S.cans){ if (g.state !== "ready" || g.users !== 1 || g.q.length < IMP_HELP_MIN || g.dur == null) continue; const w = g.q.length*g.dur/g.n0; if (w > bs){ bs = w; best = g; } }
+  if (!best) return false; impStartCan(S, a, best, true); return true;
+}
+function impHelpEnds(S, a){ // a helper leaves the cage after this box: a new cage is waiting for someone, the missed boxes pile up, or they have bays to look after now
+  if (!a.helping) return false;
+  return a.role === "cover" || (a.role === "off" && S.cans.some(g => g.state === "ready" && g.q.length && !g.users)) || (S.endQ.length >= 6 && !impMisWho(S, a));
+}
 const impJam = (S, a) => S.stopped && S.clearers.has(a);
 function impPickClearers(S){ // the agents nearest the belt end (not the ones offloading, unless nobody else is there)
   const d = a => Math.hypot(a.pos.x - BELT.x, a.pos.y - (BELT.y + BELT.h/2));
@@ -2729,11 +2758,10 @@ function impPickClearers(S){ // the agents nearest the belt end (not the ones of
 function impOffNext(S, a, dt){
   let best = null, bs = Infinity;
   for (const g of S.cans){ if (g.state !== "ready" || !g.q.length || g.users) continue; const s = Math.hypot(g.pos.x - a.pos.x, g.pos.y - a.pos.y) - (sim.t - (g.heldAt ?? sim.t))/10; if (s < bs){ bs = s; best = g; } } // one agent to a cage: first come, first served (then the nearest)
-  if (best){ const c = sim.cfg, dox = best.kind === "dox", lo = dox ? c.doxMin : c.canMin, hi = dox ? c.doxMax : c.canMax;
-    if (best.dur == null){ best.dur = 60*(lo + S.rnd()*Math.max(0, hi - lo)); best.t0 = sim.t; } // this cage takes between the two times
-    a.can = best; const p = impPlaces(S, best, best.users++); a.pick = p.pick; a.drop = p.drop; a.bx = p.bx; a.by = p.by;
-    a.cyc = best.dur/best.n0; a.walkT = 2*Math.hypot(p.pick.x - p.drop.x, p.pick.y - p.drop.y)/WALK; a.state = "oGo"; go(S, a, a.pick); return; }
-  if (S.cans.some(g => g.q.length)){ // the forklifts are bringing the next cage: wait by its place
+  if (best){ impStartCan(S, a, best); return; }
+  if (S.cans.some(g => g.q.length)){ // no cage to start: like a real worker, don't stand and wait
+    if (impToMis(S, a, 4) || impToHelp(S, a) || impToMis(S, a, 1)) return; // missed boxes piling up at the end of the belt first, then help a mate with their cage
+    // nothing to do at all: wait by the place the forklifts bring the next cage to
     const d = S.places[a.idx % Math.max(1, S.places.length)]; if (d){ const w = {x:d.x + (a.idx % 2 ? .7 : -.7), y: d.north ? BELT.y - .55 : BELT.y + BELT.h + .55}; if (Math.hypot(a.pos.x - w.x, a.pos.y - w.y) > .2 && !a.path.length) go(S, a, w); follow(a, WALK*dt); }
     return;
   }
@@ -2760,6 +2788,7 @@ function impHelpNext(S, a, dt){
   if (S.endQ.length && !going && (!g || (quiet && !spare) || (!near && S.endQ.length > 40))){
     a.state = "toEnd"; go(S, a, {x:BELT.x - .55, y:BELT.y + BELT.h/2 + (a.idx % 3 - 1)*.8}); return;
   }
+  if (!g && !clear && impToHelp(S, a)) return; // an agent with no bays and nothing at the end of the belt helps offload a cage
   const base = g ? {x:g.baseX, y:g.edge} : {x:BELT.x - 1.3, y:BELT.y + BELT.h/2 + (a.idx % 3 - 1)*1.2};
   if (Math.hypot(a.pos.x - base.x, a.pos.y - base.y) > .25){ if (!a.path.length) go(S, a, base); follow(a, WALK*dt); } else a.path = [];
 }
@@ -2795,7 +2824,8 @@ function impDraw(S){
       boxXf(b, x + ox + (last ? (q.from.x - x - ox)*p : 0), y + oy + (last ? (q.from.y - y - oy)*p : 0)); });
     if (q.cartEl){ q.cartEl.style.display = q.cart ? "" : "none"; if (q.cart) q.cartEl.setAttribute("transform", `translate(${r2(x)} ${r2(y + .8)})`); }
     if (q.carry){ const p = q.state === "grab" ? clamp(q.timer/q.dur, 0, 1) : 0; boxXf(q.carry, x + (q.state === "grab" ? (q.from.x - x)*p : 0), y + .1 + (q.state === "grab" ? (q.from.y - y - .1)*p : 0)); }
-    if (q.tag){ const t = q.role === "off" && !q.jam ? "OFFLOAD" : q.group ? `BAYS ${codeList(q.group.vans)}` : "HELP"; q.tag.setAttribute("transform", `translate(${r2(x)} ${r2(y > BELT.y + BELT.h ? y + q.it.h/2 + .42 : y - q.it.h/2 - .5)})`);
+    if (q.tag){ const t = q.cart || q.state === "toEnd" ? "MISSORTS" : q.helping ? "HELPING" : q.role === "off" && !q.jam ? "OFFLOAD" : q.group ? `BAYS ${codeList(q.group.vans)}` : "HELP"; const sx = q.can && q.can.users > 1 ? (q.slot % 2 ? .7 : -.7) : 0; // two at one cage: their tags side by side, not on top of each other
+      q.tag.setAttribute("transform", `translate(${r2(x + sx)} ${r2(y > BELT.y + BELT.h ? y + q.it.h/2 + .42 + (q.cart ? 1.2 : 0) : y - q.it.h/2 - .5)})`); // (below the trolley when pushing one)
       if (q.tagLast !== t){ q.tagLast = t; q.tagT.textContent = t; const w = .55 + t.length*.3; q.tagR.setAttribute("width", r2(w)); q.tagR.setAttribute("x", r2(-w/2)); q.tag.setAttribute("class", "sim-role " + q.role); } }
   }
   for (const v of S.vans){
@@ -2997,12 +3027,13 @@ function impCargoPlan(c){ // what each truck carries: [[boxes in each G-can], [f
   if (c.src !== "dop" || !(c.canTotal + c.doxTotal)) out = Array.from({length:c.trucks}, () => [Array(c.cansPer).fill(c.canBoxes), Array(c.doxPer).fill(c.doxItems)]);
   else { const T = Math.max(1, c.trucks), split = (tot, n) => Array.from({length:n}, (_, i) => Math.floor(tot/n) + (i < tot % n ? 1 : 0)); out = Array.from({length:T}, () => [[], []]);
     const cans = split(c.coyTotal, c.canTotal), dox = split(c.flyTotal, c.doxTotal);
-    let t = 0; cans.forEach(n => { while (out[t][0].length >= c.cansPer && t < T - 1) t++; out[t][0].push(n); });
+    const per = c.canTotal >= T ? split(c.canTotal, T) : Array.from({length:T}, (_, i) => Math.ceil((i + 1)*c.canTotal/T) - Math.ceil(i*c.canTotal/T)); // every truck brings G-cans: the DOP's G-cans spread over all the trucks, the odd ones on the first trucks
+    let t = 0; cans.forEach(n => { while (out[t][0].length >= per[t] && t < T - 1) t++; out[t][0].push(n); });
     dox.forEach((n, i) => out[i % T][1].push(n)); }
-  const ncy = impNcyPlan(c, out.length); out.forEach((t, i) => t.push(ncy[i]));
+  const ncy = impNcyPlan(c, out.length, out.map(t => t[0].length)); out.forEach((t, i) => t.push(ncy[i]));
   return out;
 }
-function impNcyPlan(c, T){ // L-NCY and pallets (DOP): up to ncyLoose ride loose on each truck, the rest come packed ncyCan to an NCY G-can
+function impNcyPlan(c, T, cans){ // L-NCY and pallets (DOP): up to ncyLoose ride loose on each truck, the rest come packed ncyCan to an NCY G-can (cans: G-cans already on each truck)
   const out = Array.from({length:T}, () => []); if (!T) return out;
   const loose = Math.max(0, Math.round(c.ncyLoose)), per = Math.max(1, Math.round(c.ncyCan));
   let L, P; if (c.src === "dop" && c.canTotal + c.doxTotal){ L = c.ncyL || 0; P = c.ncyPal || 0; } else { L = Math.ceil(loose*T/2); P = loose*T - L; }
@@ -3013,7 +3044,9 @@ function impNcyPlan(c, T){ // L-NCY and pallets (DOP): up to ncyLoose ride loose
   for (let j = 0; j < T; j++) if (q[j] >= 2){ if (Pr){ out[j].push("p"); Pr--; q[j]--; } if (Ll){ out[j].push("l"); Ll--; q[j]--; } } // every truck: a pallet and a long box
   for (let i = 0, acc = 0, n = Pr + Ll, L0 = Ll, j = 0; i < n; i++){ acc += L0; let x = "p"; if (acc >= n){ acc -= n; x = "l"; } // the rest in the DOP's mix, truck after truck
     for (let g = 0; g < T && !q[j % T]; g++) j++; out[j % T].push(x); q[j % T]--; j++; }
-  for (let j = 0, s0 = 0; j < k; j++){ const m = Math.floor(extra/k) + (j < extra % k ? 1 : 0); out[Math.min(T - 1, Math.floor((j + .5)*T/k))].push(packed.slice(s0, s0 + m)); s0 += m; } // spread over the shift
+  const load = cans ? cans.slice() : Array(T).fill(0);
+  for (let j = 0, s0 = 0; j < k; j++){ const m = Math.floor(extra/k) + (j < extra % k ? 1 : 0); let i = 0; for (let x = 1; x < T; x++) if (load[x] < load[i]) i = x; // each NCY G-can on the truck with the fewest big cages (the earlier one when two are level), so the last trucks never come with pallets only
+    load[i]++; out[i].push(packed.slice(s0, s0 + m)); s0 += m; }
   return out;
 }
 const impNcyT = () => { const c = sim.cfg, r = c.rates || {}, eff = clamp(c.eff, 10, 100)/100, s = v => +v ? 3600/+v/eff : 60; // forklift seconds for one L-NCY or pallet:
@@ -3168,7 +3201,7 @@ function impDropAgent(S, a){ // an agent leaves the floor: whatever it holds goe
   if (a.carry && a.can){ a.can.q.push(a.carry.k); a.carry.el.remove(); a.carry = null; }
   else if (a.carry){ impPut(S, S.vans[a.carry.k], a.carry, true); a.carry = null; }
   a.load.forEach(b => impPut(S, S.vans[b.k], b, true)); a.load = [];
-  if (a.can){ a.can.users--; a.can = null; }
+  if (a.can){ impCanCrew(a.can, -1); a.can = null; }
   [a.cartEl, a.tag].forEach(e => e && e.remove()); S.clearers.delete(a);
   S.agents = S.agents.filter(x => x !== a);
 }
@@ -3236,11 +3269,12 @@ function impScenarioHTML(S){ // the scenario as a sentence; the blue numbers can
     : `<input class="sc-n" data-p="${path}" type="number" min="0" style="width:${w + 2}ch" value="${esc(v)}">`;
   if (c.src === "dop"){
     const row = c.week[c.day] || [], o = c.cyc === "b" ? 3 : 0, Q = impDop(c, 0), D = Q.D, mid = (a, b) => ((a + b)/2).toFixed(1);
+    const lo = D.trucks ? Math.floor(D.gcans/D.trucks) : 0, hi = D.trucks ? Math.ceil(D.gcans/D.trucks) : 0, each = lo ? `every truck brings ${lo === hi ? lo : lo + "–" + hi}` : "they are spread over the trucks"; // the G-cans are shared out over all the trucks
     return `<div class="sim-scn"><h3>Scenario <small>from the DOP sheet · change the blue numbers</small></h3>
       <p><select class="sc-n sc-s" data-sel="day">${DAYS.map((d, i) => `<option value="${i}"${i === c.day ? " selected" : ""}>${d}</option>`).join("")}</select>
         <select class="sc-n sc-s" data-sel="cyc">${Object.entries(CYC).map(([k, v]) => `<option value="${k}"${k === c.cyc ? " selected" : ""}>${v}</option>`).join("")}</select>:
         ${blue(`week.${c.day}.${o}`, row[o], 5)} pieces from ${blue(`week.${c.day}.${o + 1}`, row[o + 1], 0, "time")} to ${blue(`week.${c.day}.${o + 2}`, row[o + 2], 0, "time")}.
-        That is <b>${D.gcans}</b> G-cans (about ${c.canBoxesAvg || c.canBoxes} COY boxes each) and <b>${D.dox}</b> Dox cages on <b>${D.trucks}</b> trucks, ${n("gap")} min apart, ${n("cansPer", 1)} G-cans a truck.</p>
+        That is <b>${D.gcans}</b> G-cans (about ${c.canBoxesAvg || c.canBoxes} COY boxes each) and <b>${D.dox}</b> Dox cages on <b>${D.trucks}</b> trucks, ${n("gap")} min apart, up to ${n("cansPer", 1)} G-cans a truck. The G-cans are shared out, so ${each}.</p>
       ${S.ncy ? `<p><b>${D.nl}</b> L-NCY and pallets come too (${blue(`ncyWeek.${c.day}.${o ? 1 : 0}`, D.nl, 3)} in the DOP for this shift: ${D.lncy} long boxes, ${D.pal} pallets). Up to ${n("ncyLoose", 1)} ride loose on each truck; the rest come packed ${n("ncyCan", 1)} to an NCY G-can (<b>${D.ncyCans}</b>). They go to ${S.ncyWhere}, never to the belt. Each one shows the colour and bay number of the driver it belongs to.</p>` : ""}
       <p>${n("forks", 1)} forklift(s) unload each truck (about ${(+c.truckMin).toFixed(1)} min with one, from the DOP rates) and put each cage at its place by the belt. Agents start as soon as the first G-can is down.${S.ncy ? ` Between trucks, a forklift with free time lines the L-NCY and pallets up along the wall, one by one (DOP: unload ${fmtN(c.rates.unl)}/h, reposition ${fmtN(c.rates.repN)}/h).` : ""}</p>
       <p>${n("agents", 2)} operation agents work the floor: ${n("offN", 1)} offload (about ${mid(c.canMin, c.canMax)} min a G-can, ${mid(c.doxMin, c.doxMax)} min a Dox cage) and the rest cover empty bays, up to ${c.perCover} bays each.</p>
@@ -3327,7 +3361,7 @@ function impShiftHTML(){
       <tr class="pt-grp"><td colspan="3">Packing and trucks</td></tr>
       ${row("COY boxes in a G-can", ptNum("canBoxes", c.canBoxes), "pcs", `= ${D.gcans} G-cans`)}
       ${row("Flyers in a Dox cage", ptNum("doxItems", c.doxItems), "pcs", `= ${D.dox} Dox cages`)}
-      ${row("G-cans a truck carries", ptNum("cansPer", c.cansPer), "", "")}
+      ${row("G-cans a truck carries (most)", ptNum("cansPer", c.cansPer), "", D.trucks && D.gcans >= D.trucks ? `shared out: ${Math.floor(D.gcans/D.trucks)}${D.gcans % D.trucks ? "–" + Math.ceil(D.gcans/D.trucks) : ""} on every truck` : "")}
       ${row("Dox cages a truck carries", ptNum("doxCap", c.doxCap), "", `= ${D.trucks} trucks`)}
       ${row("Time between trucks", ptNum("gap", c.gap, 5), "min", "")}
       ${row("L-NCY / pallets loose on each truck", ptNum("ncyLoose", c.ncyLoose), "pcs", "usually 1–2 pallets or a few long boxes")}
